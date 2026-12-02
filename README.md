@@ -26,7 +26,7 @@ The site is organised as three collections, not a list of files.
 
 ## Conventions
 
-- Every page carries `Copyright Prof Dan M. Mecikovsky` in a footer that stays
+- Every page carries `Created by Prof. Dan Mecikovsky` → https://mecidan-design.github.io/ in a footer that stays
   visible on every screen.
 - Classroom pages never collect student data: no accounts, no logins, nothing
   leaves the browser. The only exception is the opt-in "send my result" button on
