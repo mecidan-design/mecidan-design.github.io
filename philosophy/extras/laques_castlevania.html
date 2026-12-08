@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAQUES — Las Tres Definiciones del Valor [CASTLEVANIA]</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Press Start 2P', monospace;
+  background: #0a0a1a;
+  color: #f0e6c8;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+#game {
+  width: 100%;
+  max-width: 900px;
+  height: 100vh;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ======= FONDO: AGORA ======= */
+.bg-sky {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #04041a 0%, #0c1630 55%, #1a2e5a 100%);
+}
+
+.stars { position: absolute; top: 0; left: 0; right: 0; height: 56%; pointer-events: none; }
+.star { position: absolute; width: 2px; height: 2px; background: #fff; }
+
+.bg-ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42%;
+  background: #1e1408;
+}
+.bg-stone-top {
+  position: absolute; top: 0; left: 0; right: 0; height: 5px;
+  background: #5a4a2a;
+}
+.bg-stone-row {
+  position: absolute; top: 5px; left: 0; right: 0; height: 18px;
+  background: repeating-linear-gradient(90deg, #6a5a3a 0px, #6a5a3a 80px, #5a4a2a 80px, #5a4a2a 160px);
+}
+.bg-stone-row2 {
+  position: absolute; top: 23px; left: 0; right: 0; height: 14px;
+  background: repeating-linear-gradient(90deg, #5a4a2a 0px, #5a4a2a 80px, #6a5a3a 80px, #6a5a3a 160px);
+}
+
+/* Entablamento (friso del templo) */
+.entablature {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 20px;
+  background: #c8b888;
+  box-shadow: 0 4px 0 #9a8860, 0 8px 0 #b0a070;
+  z-index: 2;
+}
+.entablature-metopas {
+  position: absolute; top: 0; left: 0; right: 0; height: 20px;
+  background: repeating-linear-gradient(90deg,
+    #c8b888 0px, #c8b888 52px,
+    #2244aa 52px, #2244aa 82px,
+    #c8b888 82px, #c8b888 82px
+  );
+  opacity: 0.5;
+}
+
+/* Columnas */
+.columns-layer {
+  position: absolute;
+  bottom: 42%;
+  left: 0; right: 0;
+  height: 54%;
+  z-index: 1;
+}
+
+.pixel-col {
+  position: absolute;
+  bottom: 0;
+  width: 30px;
+  height: 130px;
+  background: #cfc0a0;
+  box-shadow: inset -5px 0 0 #a89870, inset 5px 0 0 #e8d8b8;
+}
+.pixel-col::before {
+  content: ''; position: absolute;
+  top: -14px; left: -8px; right: -8px; height: 14px;
+  background: #d8c8a0;
+  box-shadow: 0 -3px 0 #c0b080, inset 0 -4px 0 #b0a070;
+}
+.pixel-col::after {
+  content: ''; position: absolute;
+  bottom: -8px; left: -6px; right: -6px; height: 8px;
+  background: #d8c8a0;
+  box-shadow: 0 4px 0 #a89870;
+}
+
+.col-1 { left: 30px; }
+.col-2 { left: 80px; }
+.col-3 { right: 80px; }
+.col-4 { right: 30px; }
+
+/* Luna */
+.moon {
+  position: absolute;
+  top: 30px; right: 80px;
+  width: 36px; height: 36px;
+  background: #fffacc;
+  border-radius: 0;
+  box-shadow:
+    4px 0 0 #fffacc, -4px 0 0 #fffacc,
+    0 4px 0 #fffacc, 0 -4px 0 #fffacc,
+    4px 4px 0 #fff0a0, -4px 4px 0 #fff0a0,
+    4px -4px 0 #fff0a0, -4px -4px 0 #fff0a0;
+  image-rendering: pixelated;
+}
+
+/* ======= PERSONAJES ======= */
+.chars-layer {
+  position: absolute;
+  bottom: 42%;
+  left: 0; right: 0;
+  height: 38%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 100px;
+  z-index: 3;
+}
+
+.char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease, filter 0.3s ease, opacity 0.3s ease;
+  cursor: default;
+}
+.char.speaking { transform: translateY(-6px) scale(1.06); }
+.char.idle { filter: brightness(0.6); opacity: 0.75; }
+.char.offstage { opacity: 0.3; filter: brightness(0.3); }
+
+/* Canvas sprites - pixel art Castlevania */
+.sprite {
+  position: relative;
+  image-rendering: pixelated;
+}
+.sprite canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Nombre personaje */
+.char-name {
+  font-size: 12px;
+  margin-top: 8px;
+  text-shadow: 1px 1px #000, -1px -1px #000;
+  letter-spacing: 1px;
+}
+.char-role { font-size: 10px; color: #888; margin-top: 3px; }
+
+/* ======= CAJA DE DIÁLOGO ======= */
+#dialog {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 42%;
+  background: #07071a;
+  border-top: 4px solid #f4c430;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 18px 6px;
+  border-bottom: 2px solid #1a1a40;
+}
+
+#speaker-tag {
+  font-size: 16px;
+  padding: 3px 10px;
+  border: 2px solid;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px #000;
+}
+.tag-socrates { border-color: #f4c430; color: #f4c430; }
+.tag-laques   { border-color: #ff6644; color: #ff6644; }
+.tag-nicias   { border-color: #6688ff; color: #6688ff; }
+.tag-narrador { border-color: #aaaaaa; color: #aaaaaa; }
+.tag-sistema  { border-color: #88ff88; color: #88ff88; }
+
+.hp-container {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+}
+.hp-label { font-size: 10px; color: #888; }
+.hp-bar-outer {
+  width: 110px; height: 10px;
+  border: 2px solid #555;
+  background: #111;
+  overflow: hidden;
+}
+.hp-bar-inner {
+  height: 100%;
+  background: #22cc44;
+  transition: width 0.7s ease, background 0.7s ease;
+}
+
+#dialog-body {
+  flex: 1;
+  padding: 10px 18px 6px;
+  font-size: 16px;
+  line-height: 2;
+  overflow: hidden;
+  word-break: break-word;
+}
+#dialog-body.t-definition { color: #88ddff; }
+#dialog-body.t-refutacion { color: #ff9988; }
+#dialog-body.t-narrador   { color: #cccccc; font-size: 14px; line-height: 2.2; }
+#dialog-body.t-dialogo    { color: #f0e6c8; }
+#dialog-body.t-sistema    { color: #aaffaa; font-size: 14px; }
+
+.dialog-footer {
+  padding: 6px 18px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 2px solid #1a1a40;
+}
+#slide-counter { font-size: 10px; color: #444; }
+
+#btn-next {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  background: #f4c430;
+  color: #07071a;
+  border: none;
+  padding: 6px 14px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  image-rendering: pixelated;
+  box-shadow: 3px 3px 0 #9a7a00;
+}
+#btn-next:hover { background: #ffd700; }
+#btn-next:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 #9a7a00; }
+
+/* ======= OVERLAYS ======= */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(4, 4, 20, 0.93);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 24px 30px;
+  text-align: center;
+}
+.overlay.hidden { display: none; }
+
+.px-div {
+  width: 220px; height: 4px;
+  margin: 16px auto;
+  background: repeating-linear-gradient(90deg,
+    #f4c430 0, #f4c430 8px, transparent 8px, transparent 16px);
+}
+.px-div-sm {
+  width: 140px; height: 2px;
+  margin: 10px auto;
+  background: repeating-linear-gradient(90deg,
+    #555 0, #555 6px, transparent 6px, transparent 12px);
+}
+
+.ov-title {
+  font-size: 40px;
+  color: #f4c430;
+  text-shadow: 4px 4px 0 #7a5a00, -1px -1px 0 #000;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+.ov-sub {
+  font-size: 16px; color: #f0e6c8;
+  line-height: 2.2; margin-bottom: 8px;
+}
+.ov-author { font-size: 12px; color: #666; }
+
+.ov-round-num { font-size: 22px; color: #ff8844; margin-bottom: 8px; }
+.ov-round-title { font-size: 22px; color: #f4c430; margin-bottom: 6px; }
+.ov-round-sub { font-size: 16px; color: #88ddff; line-height: 1.8; }
+
+.ov-badge {
+  font-size: 40px;
+  color: #ff4444;
+  text-shadow: 3px 3px 0 #880000;
+  margin: 12px 0;
+}
+.ov-razon { font-size: 14px; color: #f0e6c8; line-height: 2.4; max-width: 400px; margin: 0 auto; }
+.ov-round-label { font-size: 18px; color: #ff8844; }
+
+.ov-aporia-title { font-size: 28px; color: #f4c430; margin-bottom: 10px; }
+.ov-aporia-body { font-size: 14px; color: #f0e6c8; line-height: 2.5; max-width: 460px; margin: 0 auto; }
+.ov-cita { color: #ffdd66; font-size: 14px; line-height: 2; }
+.ov-highlight { color: #88ff88; }
+
+.blink { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.rpg-cursor {
+  display: inline-block;
+  width: 8px; height: 8px;
+  background: #f4c430;
+  vertical-align: middle;
+  margin-left: 6px;
+  animation: blink 0.8s step-end infinite;
+}
+</style>
+</head>
+<body>
+<div id="game">
+
+  <!-- Fondo cielo -->
+  <div class="bg-sky"></div>
+  <div class="stars" id="stars-container"></div>
+  <div class="moon"></div>
+
+  <!-- Entablamento del templo -->
+  <div class="columns-layer">
+    <div class="entablature">
+      <div class="entablature-metopas"></div>
+    </div>
+    <div class="pixel-col col-1"></div>
+    <div class="pixel-col col-2"></div>
+    <div class="pixel-col col-3"></div>
+    <div class="pixel-col col-4"></div>
+  </div>
+
+  <!-- Suelo del ágora -->
+  <div class="bg-ground">
+    <div class="bg-stone-top"></div>
+    <div class="bg-stone-row"></div>
+    <div class="bg-stone-row2"></div>
+  </div>
+
+  <!-- Personajes — sprites canvas Castlevania -->
+  <div class="chars-layer">
+
+    <!-- LAQUES -->
+    <div class="char" id="char-laques">
+      <div class="sprite">
+        <canvas id="sprite-laques" width="48" height="108"></canvas>
+      </div>
+      <div class="char-name" style="color:#ff6644">LAQUES</div>
+      <div class="char-role">stratēgós</div>
+    </div>
+
+    <!-- SÓCRATES -->
+    <div class="char speaking" id="char-socrates">
+      <div class="sprite">
+        <canvas id="sprite-socrates" width="48" height="108"></canvas>
+      </div>
+      <div class="char-name" style="color:#f4c430">SÓCRATES</div>
+      <div class="char-role">philósophos</div>
+    </div>
+
+    <!-- NICIAS -->
+    <div class="char" id="char-nicias">
+      <div class="sprite">
+        <canvas id="sprite-nicias" width="48" height="108"></canvas>
+      </div>
+      <div class="char-name" style="color:#6688ff">NICIAS</div>
+      <div class="char-role">stratēgós</div>
+    </div>
+
+  </div>
+
+  <!-- Caja de diálogo -->
+  <div id="dialog">
+    <div class="dialog-header">
+      <div id="speaker-tag" class="speaker-tag tag-sistema">SISTEMA</div>
+      <div class="hp-container" id="hp-container" style="opacity:0">
+        <div class="hp-label">DEF-HP</div>
+        <div class="hp-bar-outer">
+          <div class="hp-bar-inner" id="hp-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+    <div id="dialog-body" class="dialog-body t-narrador">Cargando...</div>
+    <div class="dialog-footer">
+      <span id="slide-counter"></span>
+      <button id="btn-next">SIGUIENTE ▶</button>
+    </div>
+  </div>
+
+  <!-- Overlay (pantallas de transición) -->
+  <div class="overlay" id="overlay">
+    <div id="overlay-inner"></div>
+  </div>
+
+</div><!-- /game -->
+
+<script>
+/* ================================================
+   LAQUES — LAS TRES DEFINICIONES DEL VALOR
+   Material educativo | Platón, Diálogos Socráticos
+   Versión: sprites Castlevania · Antigua Grecia retrobit
+   ================================================ */
+
+// ========== SPRITES CASTLEVANIA ==========
+(function initSprites() {
+  const S = 3; // scale: cada "pixel" = 3x3 CSS px
+
+  // helper: dibuja un "pixel" en coordenadas de grilla
+  function p(ctx, x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(x * S, y * S, w * S, h * S);
+  }
+
+  /* ───────────────────────────────────────────
+     LAQUES — Hoplita corintio, armadura roja
+     Castlevania: Simon Belmont con chiton griego
+  ─────────────────────────────────────────── */
+  (function drawLaques() {
+    const ctx = document.getElementById('sprite-laques').getContext('2d');
+    const f = (x,y,w,h,c) => p(ctx,x,y,w,h,c);
+
+    // Colores
+    const K   = '#0a0808'; // negro contorno
+    const SK  = '#d4956a'; // piel
+    const SD  = '#9a5535'; // piel sombra
+    const R   = '#cc3322'; // rojo armadura
+    const RD  = '#881500'; // rojo oscuro
+    const RL  = '#ee5544'; // rojo claro/highlight
+    const M   = '#c8c5b8'; // metal claro
+    const MD  = '#707068'; // metal oscuro
+    const ML  = '#e8e5d8'; // metal highlight
+    const BR  = '#d09030'; // bronce
+    const BD  = '#906010'; // bronce oscuro
+    const BL  = '#f0c060'; // bronce claro
+    const PL  = '#ff4422'; // penacho rojo vivo
+    const PD  = '#bb1100'; // penacho oscuro
+
+    // ── PENACHO / CIMERA (Corinthian crest) ──
+    f(6, 0, 4, 1, PL);
+    f(5, 1, 6, 2, PL);
+    f(4, 2, 8, 1, PL);
+    f(5, 3, 6, 1, PD);
+    f(6, 4, 4, 1, BD); // base del penacho en bronce
+
+    // ── CASCO CORINTIO ──
+    f(5, 5, 6, 1, ML);        // cima highlight
+    f(4, 5, 8, 3, M);         // cúpula
+    f(3, 6, 10, 2, M);        // más ancho
+    f(3, 7, 2, 5, M);         // guardacarrillos izq
+    f(11, 7, 2, 5, M);        // guardacarrillos der
+    f(3, 7, 1, 5, MD);        // borde izq oscuro
+    f(12, 7, 1, 5, MD);       // borde der oscuro
+    f(4, 7, 1, 4, MD);        // sombra interior izq
+    f(11, 7, 1, 4, MD);       // sombra interior der
+
+    // ── CARA (ranura angosta del casco corintio) ──
+    f(5, 7, 6, 5, SK);        // piel cara
+    f(5, 7, 1, 5, SD);        // sombra izq cara
+    f(6, 8, 2, 1, K);         // ojo izq
+    f(9, 8, 2, 1, K);         // ojo der
+    f(5, 7, 3, 1, SD);        // ceja / frente izq
+    f(8, 7, 3, 1, SD);        // ceja / frente der
+    f(7, 9, 2, 1, SD);        // nariz
+
+    // ── CUELLO ──
+    f(6, 12, 4, 2, SK);
+    f(6, 12, 1, 2, SD);
+
+    // ── HOMBRERAS (pauldrons de bronce) ──
+    f(2, 13, 4, 3, BR);
+    f(10, 13, 4, 3, BR);
+    f(2, 13, 1, 3, BD);
+    f(13, 13, 1, 3, BD);
+    f(3, 13, 1, 1, BL);       // highlight izq
+    f(10, 13, 1, 1, BL);      // highlight der
+
+    // ── CORAZA PECTORAL (linothorax rojo) ──
+    f(3, 14, 10, 7, R);
+    f(3, 14, 1, 7, RD);       // sombra borde izq
+    f(12, 14, 1, 7, RD);      // sombra borde der
+    f(6, 15, 1, 5, RD);       // línea interior izq
+    f(9, 15, 1, 5, RD);       // línea interior der
+    f(5, 15, 2, 2, RL);       // pectoral izq highlight
+    f(9, 15, 2, 2, RL);       // pectoral der highlight
+    f(7, 14, 2, 1, RL);       // clavícula centro
+
+    // ── CINTO / FAJA (bronce) ──
+    f(3, 21, 10, 2, BR);
+    f(3, 21, 1, 2, BD);
+    f(12, 21, 1, 2, BD);
+    f(4, 21, 1, 1, BL);       // broche
+
+    // ── PTERYGES (faldón de cuero) ──
+    for (let i = 0; i < 5; i++) {
+      f(3 + i * 2, 23, 1, 5, RD);
+      f(4 + i * 2, 23, 1, 5, R);
+    }
+    f(13, 23, 1, 5, RD);
+
+    // ── MUSLOS ──
+    f(4, 28, 3, 2, SK);
+    f(9, 28, 3, 2, SK);
+    f(4, 28, 1, 2, SD);
+    f(11, 28, 1, 2, SD);
+
+    // ── CNÉMIDAS (grebas de metal) ──
+    f(4, 30, 3, 5, M);
+    f(9, 30, 3, 5, M);
+    f(4, 30, 1, 5, MD);       // borde izq
+    f(11, 30, 1, 5, MD);      // borde der
+    f(5, 30, 1, 5, ML);       // highlight izq
+    f(10, 30, 1, 5, ML);      // highlight der
+    f(5, 32, 2, 1, BR);       // rodillera izq
+    f(9, 32, 2, 1, BR);       // rodillera der
+
+    // ── SANDALIAS ──
+    f(3, 35, 4, 1, BR);
+    f(9, 35, 4, 1, BR);
+    f(3, 34, 4, 1, SD);       // correas
+    f(9, 34, 4, 1, SD);
+
+    // ── ESCUDO ARGIVO (brazo izquierdo) ──
+    f(0, 13, 1, 11, '#441100'); // borde oscuro
+    f(1, 13, 2, 11, '#aa4422'); // cara del escudo
+    f(1, 13, 1, 1,  '#dd8855'); // highlight top
+    f(2, 13, 1, 11, '#cc6633'); // cara clara
+    // Emblema: lambda (Λ) simplificada
+    f(1, 17, 1, 1, BL);
+    f(2, 16, 1, 1, BL);
+    f(2, 18, 1, 1, BL);
+    f(1, 19, 3, 1, BL);
+  })();
+
+  /* ───────────────────────────────────────────
+     SÓCRATES — Filósofo en himation dorado
+     Castlevania: tipo Mago anciano / sabio
+  ─────────────────────────────────────────── */
+  (function drawSocrates() {
+    const ctx = document.getElementById('sprite-socrates').getContext('2d');
+    const f = (x,y,w,h,c) => p(ctx,x,y,w,h,c);
+
+    const K   = '#0a0808';
+    const SK  = '#c89060'; // piel más vieja / tostada
+    const SD  = '#7a4028';
+    const GO  = '#c8a030'; // himation dorado
+    const GD  = '#806010'; // dorado oscuro
+    const GL  = '#e8c050'; // dorado claro / highlight
+    const GR  = '#909088'; // cabello gris
+    const GRD = '#606058'; // gris oscuro
+    const W   = '#dcdcd4'; // barba blanca
+    const WD  = '#a8a8a0'; // barba sombra
+    const WT  = '#f0f0e8'; // barba highlight
+
+    // ── CABEZA CALVA ──
+    f(5, 3, 6, 1, SK);         // cima calva
+    f(4, 4, 8, 4, SK);
+    f(4, 4, 1, 4, SD);         // sombra izq
+    f(11, 4, 1, 4, SD);        // sombra der
+
+    // ── FLEQUILLO / CORONA GRIS (alrededor) ──
+    f(3, 4, 2, 4, GR);
+    f(11, 4, 2, 4, GR);
+    f(4, 7, 8, 1, GRD);        // nuca
+
+    // ── CARA ──
+    f(5, 5, 6, 5, SK);
+    f(5, 5, 1, 5, SD);
+    // Arrugas / cejas prominentes
+    f(5, 6, 3, 1, SD);
+    f(8, 6, 3, 1, SD);
+    // Ojos expresivos
+    f(5, 7, 2, 1, K);
+    f(9, 7, 2, 1, K);
+    f(5, 6, 2, 1, GRD);        // ceja izq
+    f(9, 6, 2, 1, GRD);        // ceja der
+    // Nariz chata (rasgo socrático)
+    f(7, 8, 2, 2, SD);
+
+    // ── BARBA SOCRÁTICA (grande, característica) ──
+    f(4, 9, 2, 5, W);          // barba izq
+    f(10, 9, 2, 5, W);         // barba der
+    f(5, 9, 6, 6, W);          // barba central
+    f(5, 9, 1, 6, WD);         // sombra
+    f(6, 13, 4, 2, WT);        // barba inferior highlight
+    f(7, 14, 2, 3, WD);        // punta barba
+    f(5, 10, 1, 1, WT);        // highlight izq
+    f(10, 10, 1, 1, WT);       // highlight der
+
+    // ── HIMATION (manto filósofo - ancho, redondo) ──
+    // Hombros
+    f(3, 15, 10, 2, GO);
+    f(3, 15, 1, 2, GD);
+    f(12, 15, 1, 2, GD);
+    f(4, 15, 1, 1, GL);        // highlight hombro izq
+
+    // Cuerpo del manto (más ancho = figura redondeada)
+    f(2, 17, 12, 9, GO);
+    f(2, 17, 1, 9, GD);
+    f(13, 17, 1, 9, GD);
+    f(3, 17, 1, 9, GL);        // pliegue highlight
+    // Pliegues del himation
+    f(5, 17, 1, 9, GD);
+    f(8, 17, 1, 9, GD);
+    f(11, 17, 1, 9, GD);
+
+    // Parte inferior del manto
+    f(2, 26, 12, 8, GO);
+    f(2, 26, 1, 8, GD);
+    f(13, 26, 1, 8, GD);
+    f(3, 26, 1, 8, GL);
+    f(6, 26, 1, 8, GD);
+    f(10, 26, 1, 8, GD);
+
+    // Dobladillo
+    f(3, 34, 10, 1, GO);
+    f(3, 34, 1, 1, GD);
+    f(12, 34, 1, 1, GD);
+
+    // ── MANO DERECHA (gesto dialéctico: dedo levantado) ──
+    f(13, 21, 2, 4, SK);       // mano visible
+    f(14, 19, 1, 3, SK);       // dedo índice levantado
+    f(13, 21, 1, 4, SD);       // sombra mano
+
+    // ── SANDALIAS ──
+    f(4, 34, 3, 2, GRD);
+    f(9, 34, 3, 2, GRD);
+    f(3, 35, 5, 1, '#504030'); // suela izq
+    f(8, 35, 5, 1, '#504030'); // suela der
+  })();
+
+  /* ───────────────────────────────────────────
+     NICIAS — General con armadura azul
+     Castlevania: tipo Caballero / Captain
+  ─────────────────────────────────────────── */
+  (function drawNicias() {
+    const ctx = document.getElementById('sprite-nicias').getContext('2d');
+    const f = (x,y,w,h,c) => p(ctx,x,y,w,h,c);
+
+    const K   = '#0a0808';
+    const SK  = '#d4956a';
+    const SD  = '#9a5535';
+    const BL  = '#2255cc'; // azul armadura
+    const BD  = '#102288'; // azul oscuro
+    const BLL = '#4477ee'; // azul claro highlight
+    const M   = '#c8c5b8'; // metal
+    const MD  = '#707068';
+    const ML  = '#e8e5d8';
+    const GO  = '#d09030'; // dorado acento
+    const GD  = '#906010';
+    const GL  = '#f0c060';
+    const GR  = '#66aa22'; // verde laurel
+    const GRD = '#337711';
+    const GRL = '#88cc44';
+
+    // ── CORONA DE LAUREL (antes del casco) ──
+    // Hojas izquierdas
+    f(3, 2, 1, 2, GR); f(4, 1, 1, 2, GR); f(5, 0, 2, 2, GR);
+    // Hojas derechas
+    f(9, 0, 2, 2, GR); f(11, 1, 1, 2, GR); f(12, 2, 1, 2, GR);
+    // Base de la corona
+    f(4, 3, 8, 1, GRD);
+    // Highlights hoja
+    f(4, 2, 1, 1, GRL); f(7, 0, 2, 1, GRL); f(11, 2, 1, 1, GRL);
+
+    // ── CASCO ÁTICO (más abierto que el corintio) ──
+    f(5, 4, 6, 1, ML);         // highlight cima
+    f(4, 4, 8, 3, M);          // cúpula
+    f(3, 5, 10, 3, M);         // ancho
+    f(3, 5, 1, 4, MD);         // borde izq
+    f(12, 5, 1, 4, MD);        // borde der
+    // Guardacarrillos cortos (casco ático más abierto)
+    f(3, 7, 2, 3, M);
+    f(11, 7, 2, 3, M);
+    // Banda dorada del casco
+    f(4, 7, 8, 1, GO);
+    f(4, 7, 1, 1, GL);
+
+    // ── CARA (más visible que Laques) ──
+    f(5, 5, 6, 6, SK);
+    f(5, 5, 1, 6, SD);
+    // Cejas prominentes (general serio)
+    f(5, 6, 3, 1, SD);
+    f(8, 6, 3, 1, SD);
+    // Ojos
+    f(5, 7, 2, 1, K);
+    f(9, 7, 2, 1, K);
+    // Pómulos
+    f(5, 8, 1, 2, SD);
+    // Boca firme
+    f(6, 10, 4, 1, SD);
+
+    // ── CUELLO ──
+    f(6, 11, 4, 2, SK);
+    f(6, 11, 1, 2, SD);
+
+    // ── HOMBRERAS (dorado, rango de general) ──
+    f(2, 12, 4, 3, GO);
+    f(10, 12, 4, 3, GO);
+    f(2, 12, 1, 3, GD);
+    f(13, 12, 1, 3, GD);
+    f(3, 12, 1, 1, GL);
+    f(10, 12, 1, 1, GL);
+
+    // ── CORAZA MUSCULADA (azul) ──
+    f(3, 13, 10, 8, BL);
+    f(3, 13, 1, 8, BD);        // sombra izq
+    f(12, 13, 1, 8, BD);       // sombra der
+    // Cuirass muscular detail
+    f(7, 14, 2, 3, BD);        // línea central
+    f(5, 14, 2, 2, BLL);       // pectoral izq
+    f(9, 14, 2, 2, BLL);       // pectoral der
+    f(4, 16, 8, 1, BD);        // línea abdominal
+    f(5, 17, 6, 3, BL);        // abs
+    f(7, 18, 2, 1, BD);        // línea ab centro
+    // Ribete dorado en borde
+    f(3, 20, 1, 1, GO);
+    f(12, 20, 1, 1, GO);
+
+    // ── CINTO DORADO ──
+    f(3, 21, 10, 2, GO);
+    f(3, 21, 1, 2, GD);
+    f(12, 21, 1, 2, GD);
+    f(4, 21, 1, 1, GL);
+
+    // ── PTERYGES AZULES ──
+    for (let i = 0; i < 5; i++) {
+      f(3 + i * 2, 23, 1, 5, BD);
+      f(4 + i * 2, 23, 1, 5, BL);
+    }
+    f(13, 23, 1, 5, BD);
+
+    // ── MUSLOS ──
+    f(4, 28, 3, 2, SK);
+    f(9, 28, 3, 2, SK);
+    f(4, 28, 1, 2, SD);
+    f(11, 28, 1, 2, SD);
+
+    // ── CNÉMIDAS ──
+    f(4, 30, 3, 5, M);
+    f(9, 30, 3, 5, M);
+    f(4, 30, 1, 5, MD);
+    f(11, 30, 1, 5, MD);
+    f(5, 30, 1, 5, ML);
+    f(10, 30, 1, 5, ML);
+    f(5, 32, 2, 1, GO);        // rodillera izq (dorado)
+    f(9, 32, 2, 1, GO);        // rodillera der (dorado)
+
+    // ── SANDALIAS ──
+    f(3, 35, 4, 1, GO);
+    f(9, 35, 4, 1, GO);
+    f(3, 34, 4, 1, SD);
+    f(9, 34, 4, 1, SD);
+
+    // ── LANZA (mano derecha, arma de general) ──
+    f(14, 1, 1, 34, '#b09878');  // asta
+    f(14, 0, 1, 2,  ML);         // punta metálica
+    f(14, 0, 1, 1,  MD);         // sombra punta
+    f(14, 35, 1, 1, '#705030');  // contera
+  })();
+
+})();
+
+// Generar estrellas
+(function() {
+  const c = document.getElementById('stars-container');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;opacity:${0.3+Math.random()*0.7}`;
+    c.appendChild(s);
+  }
+})();
+
+// ========== SLIDES ==========
+const slides = [
+
+  // 0 — PANTALLA DE TÍTULO
+  { type: 'overlay-title' },
+
+  // 1 — NARRADOR
+  { speaker: 'NARRADOR', type: 't-narrador',
+    text: 'El Ágora de Atenas. Noche cerrada.\n\nLisímaco y Melesías consultan a Sócrates, Laques y Nicias sobre cómo educar a sus hijos en la virtud.\n\nSócrates redirige: antes de enseñar virtud, hay que saber qué es.\n\n¿Empezamos por el valor?\n\n' },
+
+  // ─── ROUND 1 ───
+  { type: 'overlay-round', round: 1, title: 'PRIMERA DEFINICIÓN', sub: 'La Definición del Soldado\n(propuesta por Laques)' },
+
+  { speaker: 'SÓCRATES', type: 't-dialogo', hp: 100,
+    text: 'Tratemos de definir con exactitud lo que es el valor. Dime, Laques: ¿qué es el valor?' },
+
+  { speaker: 'LAQUES', type: 't-definition', hp: 100,
+    text: '"El hombre que guarda su puesto en la batalla, que no huye, que rechaza al enemigo —\n\nhé aquí un hombre valiente."' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 70,
+    text: '⚡ Pero, Laques... ¿y los escitas?\n\nCombaten huyendo y atacando al mismo tiempo. Homero llama a Eneas "sabio en huir". ¿No son valientes?' },
+
+  { speaker: 'LAQUES', type: 't-dialogo', hp: 70,
+    text: 'Eso es caballería. La infantería griega combate como yo digo.' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 40,
+    text: '⚡ ¿Y los lacedemonios en Platea?\n\nFingieron huir, rompieron las filas persas, y volvieron para vencer. ¿Eran cobardes?' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 10,
+    text: '⚡ Además: ¿no necesita valor el que enfrenta la enfermedad, la pobreza, sus propias pasiones?\n\nTu definición captura un caso particular. No nos dice qué ES el valor en sí mismo.' },
+
+  { speaker: 'LAQUES', type: 't-dialogo', hp: 10,
+    text: '...Eso es cierto, Sócrates.' },
+
+  { type: 'overlay-result', round: 1,
+    razon: 'DEMASIADO PARTICULAR\n\nConfunde un ejemplo de valor con su definición.\nEl valor no es solo "no huir en batalla":\nse extiende a la enfermedad, la pobreza,\nlas pasiones, los negocios públicos.' },
+
+  // ─── ROUND 2 ───
+  { type: 'overlay-round', round: 2, title: 'SEGUNDA DEFINICIÓN', sub: 'La Definición de la Constancia\n(segunda propuesta de Laques)' },
+
+  { speaker: 'LAQUES', type: 't-definition', hp: 100,
+    text: '"El valor es la constancia del alma —\n\nla firmeza en todas las circunstancias."' },
+
+  { speaker: 'SÓCRATES', type: 't-dialogo', hp: 100,
+    text: 'Mejor. Pero dime: ¿toda constancia merece llamarse valor?' },
+
+  { speaker: 'LAQUES', type: 't-dialogo', hp: 85,
+    text: 'La constancia unida a la razón y la prudencia, sí.' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 55,
+    text: '⚡ Imagina dos hombres en el mar:\nuno es buzo experto, el otro no sabe nadar.\nEl inexperto se lanza al agua con más "firmeza" porque ignora el peligro.\n\n¿Es más valiente?' },
+
+  { speaker: 'LAQUES', type: 't-dialogo', hp: 55,
+    text: 'No... pero su audacia es insensata...' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 15,
+    text: '⚡ ¡Exacto! Según tu definición, quien más ignora sería el más valiente.\n\nPero la audacia insensata no es valor: es algo vergonzoso y perjudicial.\n\nY el valor es algo bello.' },
+
+  { type: 'overlay-result', round: 2,
+    razon: 'DEMASIADO AMPLIA + PARADOJA\n\nInclye la temeridad insensata como "valor".\nGenera un absurdo: quien más ignora\nel peligro sería el más valiente.\nPero el valor es bello; la temeridad, no.' },
+
+  // ─── ROUND 3 ───
+  { type: 'overlay-round', round: 3, title: 'TERCERA DEFINICIÓN', sub: 'La Definición de la Ciencia\n(propuesta por Nicias)' },
+
+  { speaker: 'NICIAS', type: 't-definition', hp: 100,
+    text: '"El valor es la ciencia de las cosas que son de temer y de las que no lo son —\n\nsea en la guerra, sea en todas las demás ocasiones de la vida."' },
+
+  { speaker: 'LAQUES', type: 't-dialogo', hp: 80,
+    text: '¡Los médicos saben lo que es de temer en las enfermedades!\n¿Entonces son valientes?' },
+
+  { speaker: 'NICIAS', type: 't-dialogo', hp: 80,
+    text: 'No, Laques. Saber qué es enfermo no es saber si para ESTE paciente es mejor vivir o morir.\nSolo quien conoce el bien y el mal verdaderos sabe qué es temible.' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 55,
+    text: '⚡ Bien, Nicias. Pero dime:\n¿esta ciencia abarca solo el futuro,\no también el presente y el pasado?' },
+
+  { speaker: 'NICIAS', type: 't-dialogo', hp: 55,
+    text: 'La ciencia siempre es la misma:\njuzga de lo pasado, lo presente y lo porvenir.' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 25,
+    text: '⚡ Entonces tu "ciencia de lo temible" es la ciencia de todos los bienes y todos los males, en todo tiempo.\n\nEso no es una PARTE de la virtud.\n¡Es la virtud ENTERA!' },
+
+  { speaker: 'NICIAS', type: 't-dialogo', hp: 25,
+    text: '...Parece que sí, Sócrates.' },
+
+  { speaker: 'SÓCRATES', type: 't-refutacion', hp: 5,
+    text: '⚡ Pero habíamos acordado que el valor era solo una PARTE de la virtud —\njunto a la justicia, la templanza, la piedad.\n\nTu definición colapsa toda la virtud en el valor.\n\nContradicción.' },
+
+  { type: 'overlay-result', round: 3,
+    razon: 'DEMASIADO AMPLIA (de nuevo)\n\nSi el valor = ciencia del bien y del mal,\nentonces el valor = la virtud ENTERA.\nPero habíamos dicho que era solo una parte.\nContradicción interna.' },
+
+  // ─── APORÍA ───
+  { type: 'overlay-aporia' }
+
+];
+
+// ========== ESTADO ==========
+let current = 0;
+
+const overlay    = document.getElementById('overlay');
+const ovInner    = document.getElementById('overlay-inner');
+const speakerTag = document.getElementById('speaker-tag');
+const dialogBody = document.getElementById('dialog-body');
+const slideCtrl  = document.getElementById('slide-counter');
+const hpBar      = document.getElementById('hp-bar');
+const hpCont     = document.getElementById('hp-container');
+
+const chars = {
+  SÓCRATES: document.getElementById('char-socrates'),
+  LAQUES:   document.getElementById('char-laques'),
+  NICIAS:   document.getElementById('char-nicias'),
+};
+
+// ========== HELPERS ==========
+
+function setHP(val) {
+  hpBar.style.width = val + '%';
+  hpBar.style.background =
+    val > 60 ? '#22cc44' :
+    val > 30 ? '#ffcc00' :
+    val > 10 ? '#ff8800' : '#cc0000';
+}
+
+function setChars(speaker) {
+  Object.entries(chars).forEach(([name, el]) => {
+    el.className = 'char ' + (
+      !speaker ? '' :
+      name === speaker ? 'speaking' : 'idle'
+    );
+  });
+}
+
+function renderOverlay(s) {
+  overlay.classList.remove('hidden');
+  switch (s.type) {
+    case 'overlay-title':
+      ovInner.innerHTML = `
+        <div class="ov-title">⚔ LAQUES ⚔</div>
+        <div class="px-div"></div>
+        <div class="ov-sub">Las Tres Definiciones del Valor</div>
+        <div class="ov-author">Platón — Diálogo Socrático — Atenas, s. V a.C.</div>
+        <div class="px-div-sm"></div>
+        <div class="ov-sub" style="font-size:14px;color:#999;line-height:2.4">
+          Sócrates interroga a Laques y Nicias sobre la naturaleza<br>
+          del valor (andreia). Cada definición propuesta colapsa.<br>
+          ¿Qué es el valor en sí mismo?
+        </div>
+        <div class="px-div"></div>
+        <div class="ov-sub blink" style="font-size:14px;color:#f4c430">▶ CLICK PARA COMENZAR</div>
+      `;
+      setChars(null);
+      hpCont.style.opacity = '0';
+      break;
+
+    case 'overlay-round':
+      ovInner.innerHTML = `
+        <div class="ov-round-num">▷ ROUND ${s.round} / 3</div>
+        <div class="px-div"></div>
+        <div class="ov-round-title">${s.title}</div>
+        <div style="height:10px"></div>
+        <div class="ov-round-sub">${s.sub.replace(/\n/g,'<br>')}</div>
+        <div class="px-div"></div>
+        <div class="ov-sub blink" style="font-size:14px;color:#f4c430">▶ CONTINUAR</div>
+      `;
+      setHP(100);
+      hpCont.style.opacity = '1';
+      setChars(s.round < 3 ? 'LAQUES' : 'NICIAS');
+      break;
+
+    case 'overlay-result':
+      ovInner.innerHTML = `
+        <div class="ov-round-label">DEFINICIÓN ${s.round}</div>
+        <div class="ov-badge">✗ REFUTADA</div>
+        <div class="px-div"></div>
+        <div class="ov-razon">${s.razon.replace(/\n/g,'<br>')}</div>
+        <div class="px-div"></div>
+        <div class="ov-sub blink" style="font-size:14px;color:#f4c430">▶ ${s.round < 3 ? 'SIGUIENTE ROUND' : 'CONCLUSIÓN'}</div>
+      `;
+      setChars(null);
+      setHP(0);
+      break;
+
+    case 'overlay-aporia':
+      ovInner.innerHTML = `
+        <div class="ov-aporia-title">⚠ APORÍA ⚠</div>
+        <div class="px-div"></div>
+        <div class="ov-aporia-body">
+          Las tres definiciones han caído.<br><br>
+          <span class="ov-cita">"Por consiguiente, aún no hemos<br>averiguado lo que es el valor."<br>
+          <span style="font-size:12px;color:#888">— Platón, Laques</span></span><br><br>
+          Pero la aporía no es un fracaso.<br><br>
+          Descubrir que no sabemos lo que creíamos saber<br>
+          es el primer paso real del conocimiento.<br><br>
+          <span class="ov-highlight">"Solo sé que no sé nada."</span><br><br>
+          Y sin embargo... la búsqueda continúa.
+        </div>
+        <div class="px-div"></div>
+        <div class="ov-sub" style="font-size:10px;color:#444">Material para uso educativo — Filosofía 5° año</div>
+      `;
+      setChars(null);
+      hpCont.style.opacity = '0';
+      break;
+  }
+}
+
+function renderSlide(s) {
+  if (s.type.startsWith('overlay')) {
+    renderOverlay(s);
+    return;
+  }
+
+  overlay.classList.add('hidden');
+
+  const tagMap = {
+    SÓCRATES: 'tag-socrates',
+    LAQUES:   'tag-laques',
+    NICIAS:   'tag-nicias',
+    NARRADOR: 'tag-narrador',
+    SISTEMA:  'tag-sistema',
+  };
+  speakerTag.className = 'speaker-tag ' + (tagMap[s.speaker] || 'tag-sistema');
+  speakerTag.textContent = s.speaker || 'SISTEMA';
+
+  dialogBody.className = 'dialog-body ' + (s.type || 't-dialogo');
+  dialogBody.innerHTML = s.text.replace(/\n/g, '<br>');
+
+  if (s.hp !== undefined) {
+    hpCont.style.opacity = '1';
+    setHP(s.hp);
+  }
+
+  setChars(s.speaker);
+
+  const total = slides.length;
+  slideCtrl.textContent = (current + 1) + ' / ' + total;
+}
+
+function next() {
+  current++;
+  if (current >= slides.length) { current = slides.length - 1; return; }
+  renderSlide(slides[current]);
+}
+
+// Controles
+document.getElementById('btn-next').addEventListener('click', next);
+document.getElementById('overlay').addEventListener('click', next);
+document.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') next();
+});
+
+// Inicio
+renderSlide(slides[0]);
+</script>
+<footer style="font:700 14px/1.4 system-ui,sans-serif;text-align:center;color:#d8d2c4;position:fixed;left:8px;top:6px;z-index:1000;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:4px"><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit">Created by Prof. Dan Mecikovsky</a></footer>
+</body>
+</html>

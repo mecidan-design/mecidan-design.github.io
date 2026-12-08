@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Aporías del Movimiento — Zenón de Elea</title>
+<style>
+  :root {
+    --bg: #0f0e17;
+    --bg2: #1a1828;
+    --bg3: #232136;
+    --gold: #e8c96b;
+    --gold2: #f0d98a;
+    --text: #e8e4d9;
+    --muted: #9b96a8;
+    --accent: #7c6fcd;
+    --accent2: #a89de8;
+    --red: #c96b6b;
+    --green: #6bc9a8;
+    --border: rgba(232, 201, 107, 0.2);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(15, 14, 23, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 2rem;
+    height: 56px;
+  }
+  nav .logo {
+    font-size: .85rem;
+    color: var(--gold);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-right: auto;
+    flex-shrink: 0;
+  }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    padding: 0 1rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+  nav a:hover, nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    background: radial-gradient(ellipse at 50% 60%, rgba(124,111,205,.15) 0%, transparent 70%);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(232,201,107,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: .75rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    color: var(--text);
+    max-width: 800px;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold2); }
+  .hero-sub {
+    margin-top: 1.5rem;
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.1rem;
+  }
+  .hero-quote {
+    margin-top: 3rem;
+    padding: 1.5rem 2.5rem;
+    border-left: 3px solid var(--gold);
+    text-align: left;
+    max-width: 580px;
+    background: rgba(232,201,107,.05);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: var(--text);
+  }
+  .hero-quote cite { display: block; margin-top: .5rem; font-size: .85rem; color: var(--muted); font-style: normal; }
+  .scroll-hint {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .1em;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint svg { width: 20px; opacity: .5; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 2rem; max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-size: .72rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.25; margin-bottom: 1.5rem; }
+  h3 { font-size: 1.2rem; margin-bottom: .75rem; color: var(--gold2); }
+  p { color: var(--text); margin-bottom: 1rem; }
+  .lead { font-size: 1.15rem; color: var(--text); }
+
+  /* ── APORIA CARD ── */
+  .aporia-nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+  .aporia-btn {
+    padding: .6rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: .9rem;
+    transition: all .25s;
+  }
+  .aporia-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .aporia-btn.active { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: bold; }
+
+  .aporia-panel { display: none; }
+  .aporia-panel.active { display: block; animation: fadeUp .4s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── ANIMATION BOX ── */
+  .anim-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 180px;
+  }
+  .anim-box h3 { color: var(--gold2); margin-bottom: 1.5rem; font-size: 1rem; letter-spacing: .06em; }
+
+  /* Dichotomy animation */
+  .track {
+    position: relative;
+    height: 60px;
+    margin: 1.5rem 0;
+  }
+  .track-line {
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, rgba(232,201,107,.2) 100%);
+    transform: translateY(-50%);
+    border-radius: 2px;
+  }
+  .track-label {
+    position: absolute;
+    top: 0;
+    font-size: .75rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+  .track-label.a { left: 0; }
+  .track-label.b { right: 0; }
+  .midpoint {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--gold);
+    transform: translate(-50%, -50%);
+    transition: left .6s ease;
+  }
+  .midpoint.p2 { background: var(--accent2); width: 10px; height: 10px; }
+  .midpoint.p3 { background: var(--red); width: 8px; height: 8px; }
+  .midpoint.p4 { background: var(--green); width: 6px; height: 6px; }
+  .midpoint.p5 { background: #fff; width: 5px; height: 5px; }
+  .midpoint.p6 { background: var(--muted); width: 4px; height: 4px; }
+  .midpoint.p7 { background: var(--accent); width: 3px; height: 3px; }
+  .midpoint.p8 { background: var(--red); width: 2px; height: 2px; }
+
+  .dich-counter {
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-top: .5rem;
+  }
+  .dich-counter span { font-size: .9rem; color: var(--muted); }
+
+  /* Achilles animation */
+  .race-track {
+    position: relative;
+    height: 90px;
+    margin: 1rem 0;
+    background: linear-gradient(180deg, transparent 49%, rgba(255,255,255,.06) 50%, transparent 51%);
+  }
+  .runner {
+    position: absolute;
+    bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: left 1s ease;
+  }
+  .runner-icon { font-size: 1.8rem; }
+  .runner-label { font-size: .65rem; color: var(--muted); white-space: nowrap; }
+  #achilles { left: 0%; }
+  #tortoise { left: 30%; }
+  .finish-line {
+    position: absolute;
+    right: 4px;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, #fff 0,#fff 8px,transparent 8px,transparent 16px);
+    opacity: .3;
+  }
+  .gap-marker {
+    position: absolute;
+    top: 4px;
+    height: 12px;
+    background: rgba(232,201,107,.15);
+    border-left: 1px dashed var(--gold);
+    border-right: 1px dashed var(--gold);
+    transition: left .8s ease, width .8s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gap-marker span { font-size: .6rem; color: var(--gold); white-space: nowrap; }
+
+  /* Arrow animation */
+  .instants-track {
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: .5rem 0;
+  }
+  .instant-frame {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: .4;
+    transition: opacity .3s, transform .3s;
+    cursor: pointer;
+  }
+  .instant-frame.lit { opacity: 1; transform: translateY(-4px); }
+  .instant-frame .arrow-svg { width: 100%; height: 28px; }
+  .instant-frame .t-label { font-size: .6rem; color: var(--muted); }
+  .instant-frame .state-label { font-size: .6rem; color: var(--gold); }
+  .instant-highlight {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: .9rem;
+    color: var(--muted);
+    min-height: 2rem;
+    transition: all .3s;
+  }
+
+  /* ── 6-STEP ANALYSIS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  @media(max-width:600px){ .steps-grid { grid-template-columns: 1fr; } }
+  .step-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    position: relative;
+  }
+  .step-num {
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgba(232,201,107,.15);
+    position: absolute;
+    top: .5rem; right: 1rem;
+    line-height: 1;
+    font-family: 'Georgia', serif;
+  }
+  .step-card h4 { color: var(--gold2); font-size: .95rem; margin-bottom: .4rem; }
+  .step-card p { font-size: .85rem; color: var(--muted); margin: 0; }
+
+  /* ── CONTROLS ── */
+  .ctrl-row {
+    display: flex;
+    gap: .75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  button.ctrl {
+    padding: .55rem 1.3rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: .85rem;
+    transition: all .2s;
+  }
+  button.ctrl:hover { border-color: var(--gold); color: var(--gold); }
+  button.ctrl.primary { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: bold; }
+  button.ctrl.primary:hover { background: var(--gold2); }
+
+  /* ── ANALYSIS ACCORDION ── */
+  .analysis {
+    margin-top: 2rem;
+  }
+  .analysis-step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: .75rem;
+    overflow: hidden;
+  }
+  .analysis-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background: var(--bg3);
+    transition: background .2s;
+    user-select: none;
+  }
+  .analysis-header:hover { background: rgba(232,201,107,.08); }
+  .analysis-header .num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .analysis-header .title { font-size: .95rem; color: var(--text); flex: 1; }
+  .analysis-header .chevron { color: var(--muted); font-size: .75rem; transition: transform .25s; }
+  .analysis-header.open .chevron { transform: rotate(180deg); }
+  .analysis-body {
+    display: none;
+    padding: 1.25rem 1.5rem;
+    font-size: .9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: rgba(255,255,255,.02);
+    line-height: 1.7;
+  }
+  .analysis-body.open { display: block; animation: fadeUp .3s ease; }
+
+  /* ── SIGNIFICANCE ── */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .sig-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .sig-card .icon { font-size: 1.5rem; margin-bottom: .75rem; }
+  .sig-card h4 { color: var(--gold2); margin-bottom: .5rem; font-size: .95rem; }
+  .sig-card p { font-size: .85rem; color: var(--muted); margin: 0; }
+
+  /* ── ZENO CONTEXT ── */
+  .context-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin: 2rem 0;
+  }
+  @media(max-width:600px){ .context-box { grid-template-columns: 1fr; } }
+  .context-box .portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .zeno-glyph {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,201,107,.2), rgba(124,111,205,.1));
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  .context-dates { font-size: .8rem; color: var(--muted); text-align: center; letter-spacing: .08em; }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .06em;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── TOOLTIP ── */
+  .tooltip-word {
+    border-bottom: 1px dashed var(--gold);
+    cursor: help;
+    color: var(--gold2);
+  }
+
+  /* ── PROGRESS DOT ── */
+  .progress-dots {
+    display: flex;
+    gap: 6px;
+    margin: 1rem 0;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    transition: background .3s;
+  }
+  .dot.fill { background: var(--gold); }
+
+  /* ── MOBILE ── */
+  @media(max-width:700px){
+    nav a { display: none; }
+    nav a:nth-child(-n+3) { display: flex; font-size:.7rem; padding:0 .5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Zenón de Elea</span>
+  <a href="#zeno" onclick="scrollTo(this)">Contexto</a>
+  <a href="#aporias" onclick="scrollTo(this)">Aporías</a>
+  <a href="#metodo" onclick="scrollTo(this)">Método</a>
+  <a href="#significado" onclick="scrollTo(this)">Significado</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Capítulo III · Adolfo P. Carpio · Principios de Filosofía</div>
+  <h1>Las <em>aporías</em> del movimiento</h1>
+  <p class="hero-sub">Zenón de Elea demostró que el movimiento — lo más evidente — es <em>filosóficamente problemático</em>. ¿Cómo? Mediante argumentos que llevan al absurdo.</p>
+  <div class="hero-quote">
+    «Una aporía es un argumento que conduce a una dificultad sin salida aparente. Zenón no pretendía "ganar": quería mostrar que el movimiento, tal como lo concebimos, envuelve conceptos problemáticos.»
+    <cite>— Carpio, Cap. III</cite>
+  </div>
+  <div class="scroll-hint">
+    <span>Explorá</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10l5 5 5-5"/></svg>
+  </div>
+</div>
+
+<hr class="sep">
+
+<!-- ZENO CONTEXT -->
+<section id="zeno">
+  <div class="section-label">01 · Contexto histórico</div>
+  <h2>Zenón de Elea y el problema del movimiento</h2>
+  <p class="lead">La filosofía surge cuando tomamos distancia de lo cotidiano y preguntamos por aquello que todos creen conocer. El movimiento parece obvio. Zenón demuestra que no lo es.</p>
+
+  <div class="context-box">
+    <div class="portrait">
+      <div class="zeno-glyph">Ζ</div>
+      <strong style="color:var(--gold2)">Zenón de Elea</strong>
+      <div class="context-dates">ca. 490 – 430 a.C.</div>
+      <p style="font-size:.85rem;color:var(--muted);text-align:center">Discípulo de Parménides.<br>Escuela eleática (sur de Italia).</p>
+    </div>
+    <div>
+      <h3>¿Por qué construyó estas aporías?</h3>
+      <p>Su maestro <strong style="color:var(--gold2)">Parménides</strong> sostenía que el movimiento y la multiplicidad son <em>ilusiones</em>: solo existe el Ser, uno e inmóvil.</p>
+      <p>Zenón no afirmó esto directamente. En cambio, demostró que <em>aceptar el movimiento conduce a contradicciones lógicas irresolubles</em>. Si el movimiento existiera, se seguirían absurdos.</p>
+      <p>El método: <span class="tooltip-word" title="Reducir una tesis al absurdo mostrando que sus consecuencias son contradictorias">reducción al absurdo</span>.</p>
+      <p>La aporía (ἀπορία) es una <em>invitación a pensar más profundamente</em>, no un argumento para ganar una discusión.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- APORÍAS -->
+<section id="aporias">
+  <div class="section-label">02 · Las tres aporías</div>
+  <h2>Tres argumentos, un mismo desafío</h2>
+  <p>Cada aporía ataca el movimiento desde un ángulo distinto. Explorá cada una, activá la animación y analizá el argumento paso a paso.</p>
+
+  <div class="aporia-nav">
+    <button class="aporia-btn active" onclick="showAporia('dich')">① La Dicotomía</button>
+    <button class="aporia-btn" onclick="showAporia('ach')">② Aquiles y la Tortuga</button>
+    <button class="aporia-btn" onclick="showAporia('arr')">③ La Flecha en Vuelo</button>
+  </div>
+
+  <!-- ── APORIA 1: DICOTOMÍA ── -->
+  <div class="aporia-panel active" id="panel-dich">
+    <div class="anim-box">
+      <h3>ANIMACIÓN · La Dicotomía</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">
+        Para ir de <strong style="color:var(--gold)">A</strong> a <strong style="color:var(--gold)">B</strong>, primero hay que llegar al punto medio. Pero antes de ese, al medio del medio. Y así hasta el infinito.
+      </p>
+      <div class="track" id="dich-track">
+        <div class="track-line"></div>
+        <div class="track-label a">A</div>
+        <div class="track-label b">B</div>
+        <!-- puntos generados por JS -->
+      </div>
+      <div class="dich-counter">
+        <span>Pasos necesarios:</span> <span id="dich-count">0</span> <span>→ ∞</span>
+      </div>
+      <div class="ctrl-row">
+        <button class="ctrl primary" onclick="dichStep()">Agregar punto medio</button>
+        <button class="ctrl" onclick="dichReset()">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <h3>Análisis filosófico · 6 pasos</h3>
+      <div id="acc-dich"></div>
+    </div>
+  </div>
+
+  <!-- ── APORIA 2: AQUILES ── -->
+  <div class="aporia-panel" id="panel-ach">
+    <div class="anim-box">
+      <h3>ANIMACIÓN · Aquiles y la Tortuga</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:.5rem">
+        Aquiles (10× más veloz) da ventaja a la tortuga. Cuando llega a donde ella estaba, ella ya avanzó. La distancia se reduce pero ¿puede volverse cero?
+      </p>
+      <div class="race-track">
+        <div class="finish-line"></div>
+        <div class="runner" id="achilles">
+          <div class="runner-icon">🏃</div>
+          <div class="runner-label">Aquiles</div>
+        </div>
+        <div class="runner" id="tortoise">
+          <div class="runner-icon">🐢</div>
+          <div class="runner-label">Tortuga</div>
+        </div>
+        <div class="gap-marker" id="gap-marker">
+          <span>brecha</span>
+        </div>
+      </div>
+      <div id="ach-step-label" style="text-align:center;font-size:.85rem;color:var(--gold);margin-top:.75rem;min-height:1.5rem"></div>
+      <div class="progress-dots" id="ach-dots"></div>
+      <div class="ctrl-row">
+        <button class="ctrl primary" onclick="achStep()">Siguiente momento</button>
+        <button class="ctrl" onclick="achReset()">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <h3>Análisis filosófico · 6 pasos</h3>
+      <div id="acc-ach"></div>
+    </div>
+  </div>
+
+  <!-- ── APORIA 3: FLECHA ── -->
+  <div class="aporia-panel" id="panel-arr">
+    <div class="anim-box">
+      <h3>ANIMACIÓN · La Flecha en Vuelo</h3>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:.75rem">
+        En cada instante, la flecha ocupa un lugar determinado. Pero lo que ocupa un lugar igual a sí mismo está en <em>reposo</em>. Tocá cada instante.
+      </p>
+      <div class="instants-track" id="instants-track"></div>
+      <div class="instant-highlight" id="instant-highlight">← Tocá un instante para inspeccionarlo</div>
+    </div>
+
+    <div class="analysis">
+      <h3>Análisis filosófico · 6 pasos</h3>
+      <div id="acc-arr"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- MÉTODO -->
+<section id="metodo">
+  <div class="section-label">03 · Método filosófico</div>
+  <h2>Cómo analiza la filosofía un argumento</h2>
+  <p>Carpio describe 6 pasos que sigue el análisis filosófico crítico. Las aporías de Zenón son un ejemplo paradigmático de este método en acción.</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Identificar el problema</h4>
+      <p>Reconocer que algo "obvio" es filosóficamente problemático. El análisis comienza con la pregunta.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Formular el argumento</h4>
+      <p>Explicitar con precisión las premisas y la conclusión. ¿Qué se afirma y a partir de qué?</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>Examinar los supuestos</h4>
+      <p>Detectar lo que el argumento da por sentado sin justificar. ¿Qué acepta sin prueba?</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h4>Analizar las consecuencias</h4>
+      <p>Derivar lógicamente qué implica el argumento. ¿A dónde conduce si es válido?</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">5</div>
+      <h4>Contrastar con la intuición</h4>
+      <p>Confrontar la conclusión con la experiencia. Si hay contradicción, ¿cuál cede: el argumento o la intuición?</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">6</div>
+      <h4>Evaluar y concluir</h4>
+      <p>Determinar el valor del argumento: ¿revela una paradoja real? ¿Muestra un límite del pensamiento?</p>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- SIGNIFICADO -->
+<section id="significado">
+  <div class="section-label">04 · Significado filosófico</div>
+  <h2>¿Qué nos enseñan estas paradojas?</h2>
+  <p>Las aporías de Zenón no son errores ni acertijos curiosos. Son ejemplos del <em>método filosófico en acción</em>.</p>
+
+  <div class="sig-grid">
+    <div class="sig-card">
+      <div class="icon">🔍</div>
+      <h4>La filosofía problematiza lo evidente</h4>
+      <p>Lo que todos dan por sentado — el movimiento — se revela filosóficamente como un problema cuando se lo examina con rigor.</p>
+    </div>
+    <div class="sig-card">
+      <div class="icon">⚖️</div>
+      <h4>El rigor lógico es necesario pero no suficiente</h4>
+      <p>Un argumento puede ser lógicamente válido y aun así conducirnos a conclusiones paradójicas. Esto obliga a revisar las premisas y los conceptos.</p>
+    </div>
+    <div class="sig-card">
+      <div class="icon">♾️</div>
+      <h4>Los conceptos necesitan análisis</h4>
+      <p>«Infinito», «instante», «movimiento», «continuidad»: estos conceptos parecen claros pero son filosóficamente complejos.</p>
+    </div>
+    <div class="sig-card">
+      <div class="icon">✨</div>
+      <h4>La paradoja es productiva</h4>
+      <p>Una aporía no es un fracaso del pensamiento: es una invitación a pensar más profundamente. El asombro (θαυμάζειν) es el origen de la filosofía.</p>
+    </div>
+    <div class="sig-card">
+      <div class="icon">🧩</div>
+      <h4>Saber sin supuestos</h4>
+      <p>La filosofía, a diferencia de la ciencia, no puede aceptar ningún punto de partida sin examinarlo. Incluso el movimiento y el tiempo son puestos en cuestión.</p>
+    </div>
+    <div class="sig-card">
+      <div class="icon">🔄</div>
+      <h4>Diálogo entre argumento e intuición</h4>
+      <p>La filosofía no descarta la experiencia ni el razonamiento puro: los pone en tensión y examina esa tensión como su objeto propio.</p>
+    </div>
+  </div>
+
+  <div class="hero-quote" style="margin-top:3rem">
+    «La filosofía convierte lo obvio en problema y revela los límites de nuestros conceptos.»
+    <cite>— Carpio, Cap. III · Síntesis</cite>
+  </div>
+</section>
+
+<footer>
+  Filosof · 5.º Año · Educación Secundaria CABA &nbsp;·&nbsp; Adolfo P. Carpio — Principios de Filosofía, Cap. III
+  <br><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit">Created by Prof. Dan Mecikovsky</a>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+
+const ANALYSES = {
+  dich: [
+    {
+      title: "Problema identificado",
+      body: "Para ir de A a B, primero hay que llegar al punto medio. Pero antes de ese punto, hay que llegar al medio del medio. Y así sucesivamente. El movimiento parece imposible."
+    },
+    {
+      title: "Formulación del argumento",
+      body: "<strong>Premisa 1:</strong> Toda distancia es divisible al infinito.<br><strong>Premisa 2:</strong> Para recorrer infinitos puntos se necesita tiempo infinito.<br><strong>Conclusión:</strong> El movimiento es imposible."
+    },
+    {
+      title: "Supuesto examinado",
+      body: "La clave está en el concepto de «infinito»: ¿un número infinito de pasos implica necesariamente una duración infinita? Este supuesto no está justificado en el argumento."
+    },
+    {
+      title: "Consecuencia y paradoja",
+      body: "Si el argumento es válido, nada puede moverse jamás. Pero el movimiento ocurre. Hay una contradicción entre razonamiento y experiencia. ¿Quién tiene razón?"
+    },
+    {
+      title: "Contraste con la intuición",
+      body: "La experiencia dice que podemos llegar de A a B. El argumento dice que es imposible. ¿Falla el argumento o falla nuestra percepción? Este es el momento filosófico central."
+    },
+    {
+      title: "Evaluación filosófica",
+      body: "Zenón no pretendía «ganar»: quería mostrar que el movimiento, tal como lo concebimos, envuelve conceptos problemáticos. La aporía es una invitación a pensar más profundamente."
+    }
+  ],
+  ach: [
+    {
+      title: "Problema identificado",
+      body: "Aquiles (10 veces más veloz) da ventaja a la tortuga. El sentido común dice que la alcanzará. Zenón demuestra que el razonamiento conduce a la conclusión contraria."
+    },
+    {
+      title: "Formulación del argumento",
+      body: "Al llegar Aquiles al punto T₁ (inicio tortuga), ella está en T₂. Al llegar a T₂, ella está en T₃. La serie es <em>infinita</em>. Por tanto, Aquiles nunca alcanza a la tortuga."
+    },
+    {
+      title: "Supuesto clave",
+      body: "Se asume que una suma infinita de términos debe ser infinita. Pero matemáticamente, series infinitas pueden converger a un valor finito: Σ(1/2ⁿ) = 1."
+    },
+    {
+      title: "Paradoja filosófica",
+      body: "Zenón intuye algo real: el espacio y el tiempo son <em>densos</em> (entre dos puntos siempre hay otro). Pero su conclusión confunde densidad con magnitud infinita."
+    },
+    {
+      title: "Contraste con la intuición",
+      body: "Vemos a Aquiles alcanzar a la tortuga en la realidad. Pero el argumento dice que es imposible. Hay algo en nuestros conceptos de «infinito» y «continuidad» que necesita revisión."
+    },
+    {
+      title: "Lección filosófica",
+      body: "No todo argumento lógicamente válido da cuenta de la realidad. A veces los conceptos (infinito, continuidad) necesitan ser revisados filosóficamente."
+    }
+  ],
+  arr: [
+    {
+      title: "Problema identificado",
+      body: "En cada instante del tiempo, la flecha ocupa un espacio determinado, igual a sí misma. Pero lo que ocupa un lugar igual a sí mismo está en reposo. ¿Cuándo se mueve?"
+    },
+    {
+      title: "Formulación del argumento",
+      body: "<strong>Premisa 1:</strong> En cada instante, la flecha ocupa un lugar igual a sí misma.<br><strong>Premisa 2:</strong> Ocupar un lugar igual a sí mismo es estar en reposo.<br><strong>Conclusión:</strong> En cada instante, la flecha está en reposo. Si está en reposo en cada instante, nunca se mueve."
+    },
+    {
+      title: "Supuesto examinado",
+      body: "Zenón asume que el tiempo está compuesto de instantes discretos («ahoras»). Si esto es verdad, el movimiento —que implica cambio— no puede ocurrir en ningún instante."
+    },
+    {
+      title: "La paradoja del instante",
+      body: "El instante no tiene duración. En él no puede haber antes ni después. El movimiento requiere un «antes aquí» y un «después allá». Pero en un instante sin duración, eso es imposible. El instante <em>congela</em> el tiempo."
+    },
+    {
+      title: "Contraste con la intuición",
+      body: "Vemos la flecha moverse. Pero si examinamos cualquier instante aislado, encontramos reposo. ¿El movimiento existe «entre» los instantes? ¿Y qué significa eso?"
+    },
+    {
+      title: "Consecuencia filosófica",
+      body: "Zenón revela que nuestro concepto ordinario de tiempo (como secuencia de instantes) es filosóficamente problemático. La aporía invita a preguntar: ¿qué es el tiempo realmente? (pregunta que San Agustín también se hará)."
+    }
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════
+// APORIA SWITCHER
+// ═══════════════════════════════════════════════════════════
+
+function showAporia(id) {
+  document.querySelectorAll('.aporia-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.aporia-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════
+// ACCORDIONS
+// ═══════════════════════════════════════════════════════════
+
+function buildAccordion(containerId, steps) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = steps.map((s, i) => `
+    <div class="analysis-step">
+      <div class="analysis-header" onclick="toggleAcc(this)">
+        <div class="num">${i+1}</div>
+        <div class="title">${s.title}</div>
+        <div class="chevron">▼</div>
+      </div>
+      <div class="analysis-body">${s.body}</div>
+    </div>
+  `).join('');
+}
+
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  header.closest('.analysis').querySelectorAll('.analysis-body').forEach(b => b.classList.remove('open'));
+  header.closest('.analysis').querySelectorAll('.analysis-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); header.classList.add('open'); }
+}
+
+buildAccordion('acc-dich', ANALYSES.dich);
+buildAccordion('acc-ach', ANALYSES.ach);
+buildAccordion('acc-arr', ANALYSES.arr);
+
+// ═══════════════════════════════════════════════════════════
+// APORIA 1: DICHOTOMY
+// ═══════════════════════════════════════════════════════════
+
+let dichPoints = [];
+let dichStep_ = 0;
+const COLORS = ['#e8c96b','#a89de8','#c96b6b','#6bc9a8','#ffffff','#9b96a8','#7c6fcd','#c96b6b'];
+const SIZES  = [12, 10, 8, 7, 6, 5, 4, 3];
+
+function dichReset() {
+  dichPoints = [];
+  dichStep_ = 0;
+  document.getElementById('dich-count').textContent = '0';
+  document.getElementById('dich-track').querySelectorAll('.midpoint').forEach(e => e.remove());
+}
+
+function dichStep() {
+  if (dichStep_ >= 8) return;
+  const track = document.getElementById('dich-track');
+  const i = dichStep_;
+
+  // position: 50% of remaining right half, from current rightmost point
+  const prev = i === 0 ? 0 : dichPoints[i-1];
+  const pos = prev + (100 - prev) / 2;
+  dichPoints.push(pos);
+
+  const dot = document.createElement('div');
+  dot.className = 'midpoint';
+  dot.style.left = pos + '%';
+  dot.style.background = COLORS[i];
+  dot.style.width = dot.style.height = SIZES[i] + 'px';
+  dot.style.zIndex = 10 - i;
+  dot.title = `Punto ${i+1}: ${pos.toFixed(2)}%`;
+  track.appendChild(dot);
+
+  dichStep_++;
+  document.getElementById('dich-count').textContent = dichStep_;
+}
+
+// ═══════════════════════════════════════════════════════════
+// APORIA 2: ACHILLES
+// ═══════════════════════════════════════════════════════════
+
+// positions as % of track width
+const ACH_STEPS = [
+  { ach: 0,  tor: 30, label: "Inicio: Aquiles en 0%, Tortuga en 30%." },
+  { ach: 30, tor: 36, label: "Aquiles llega a T₁ (30%). La tortuga avanzó a T₂ (36%)." },
+  { ach: 36, tor: 37.8, label: "Aquiles llega a T₂ (36%). La tortuga avanzó a T₃ (37.8%)." },
+  { ach: 37.8, tor: 38.16, label: "Aquiles llega a T₃ (37.8%). La tortuga avanzó a T₄ (38.16%)." },
+  { ach: 38.16, tor: 38.23, label: "Aquiles llega a T₄. La brecha es ínfima: ¿puede volverse cero?" },
+  { ach: 38.23, tor: 38.24, label: "La brecha se acerca a cero... pero según Zenón, siempre hay una nueva distancia." },
+];
+
+let achIdx = 0;
+
+function achReset() {
+  achIdx = 0;
+  updateAch();
+}
+
+function achStep() {
+  if (achIdx < ACH_STEPS.length - 1) achIdx++;
+  updateAch();
+}
+
+function updateAch() {
+  const s = ACH_STEPS[achIdx];
+  // offset runners so they're visible — reserve 10px for icons
+  document.getElementById('achilles').style.left = Math.max(0, s.ach - 4) + '%';
+  document.getElementById('tortoise').style.left = Math.max(0, s.tor - 4) + '%';
+  document.getElementById('ach-step-label').textContent = s.label;
+
+  const gap = document.getElementById('gap-marker');
+  gap.style.left = s.ach + '%';
+  gap.style.width = (s.tor - s.ach) + '%';
+
+  // dots
+  const dotsEl = document.getElementById('ach-dots');
+  dotsEl.innerHTML = ACH_STEPS.map((_, i) => `<div class="dot ${i <= achIdx ? 'fill' : ''}"></div>`).join('');
+}
+
+updateAch();
+
+// ═══════════════════════════════════════════════════════════
+// APORIA 3: ARROW
+// ═══════════════════════════════════════════════════════════
+
+const INSTANT_COUNT = 14;
+const track = document.getElementById('instants-track');
+const highlight = document.getElementById('instant-highlight');
+
+for (let i = 0; i < INSTANT_COUNT; i++) {
+  const pos = 10 + (i / (INSTANT_COUNT - 1)) * 80; // % across
+  const frame = document.createElement('div');
+  frame.className = 'instant-frame';
+  frame.innerHTML = `
+    <svg class="arrow-svg" viewBox="0 0 60 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="2" y1="14" x2="44" y2="14" stroke="#e8c96b" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="44,8 58,14 44,20" fill="#e8c96b"/>
+      <circle cx="4" cy="14" r="3" fill="#7c6fcd" opacity=".7"/>
+    </svg>
+    <div class="t-label">t = ${i}</div>
+    <div class="state-label">reposo</div>
+  `;
+  frame.addEventListener('click', () => {
+    document.querySelectorAll('.instant-frame').forEach(f => f.classList.remove('lit'));
+    frame.classList.add('lit');
+    highlight.innerHTML = `
+      <strong style="color:var(--gold)">Instante t = ${i}</strong>&nbsp;&mdash;&nbsp;
+      La flecha ocupa el espacio ${String.fromCharCode(65+i % 26)}.
+      Está <em>quieta</em> en este instante. ¿Cuándo se mueve?
+    `;
+  });
+  track.appendChild(frame);
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAV ACTIVE STATE
+// ═══════════════════════════════════════════════════════════
+
+const sections = ['zeno','aporias','metodo','significado'];
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 100;
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.offsetTop;
+    const bot = top + el.offsetHeight;
+    const link = document.querySelector(`nav a[href="#${id}"]`);
+    if (link) link.classList.toggle('active', scrollY >= top && scrollY < bot);
+  });
+}, { passive: true });
+
+function scrollTo(el) {
+  event.preventDefault();
+  const id = el.getAttribute('href').replace('#','');
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+</body>
+</html>

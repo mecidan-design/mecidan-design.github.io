@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿QUIÉN LO DIJO? — Presocráticos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8003D;
+    --blue: #0057FF;
+    --yellow: #FFE600;
+    --black: #0A0A0A;
+    --white: #F5F5F0;
+    --magenta: #FF00A8;
+    --cyan: #00E5FF;
+    --green: #00FF88;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--black);
+    font-family: 'Comic Neue', cursive;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* HALFTONE BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, #ffffff18 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NOISE OVERLAY */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.3;
+  }
+
+  .game-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* ═══════════════ HEADER ═══════════════ */
+  .header {
+    text-align: center;
+    padding: 30px 20px 10px;
+    position: relative;
+  }
+
+  .header-eyebrow {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(14px, 3vw, 18px);
+    letter-spacing: 8px;
+    color: var(--yellow);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--black);
+    margin-bottom: 8px;
+  }
+
+  .header-title {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(52px, 12vw, 110px);
+    line-height: 0.9;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow:
+      6px 6px 0 var(--red),
+      12px 12px 0 var(--black);
+    position: relative;
+  }
+
+  .header-title span {
+    color: var(--yellow);
+    -webkit-text-stroke: 3px var(--black);
+  }
+
+  .header-subtitle {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(20px, 5vw, 36px);
+    color: var(--cyan);
+    letter-spacing: 6px;
+    text-shadow: 3px 3px 0 var(--black);
+    margin-top: 6px;
+  }
+
+  .web-deco {
+    position: absolute;
+    font-size: 80px;
+    opacity: 0.12;
+    user-select: none;
+    pointer-events: none;
+  }
+  .web-deco.left  { top: 0; left: -10px; transform: rotate(-20deg); }
+  .web-deco.right { top: 0; right: -10px; transform: rotate(20deg) scaleX(-1); }
+
+  /* ═══════════════ SCORE BAR ═══════════════ */
+  .score-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--black);
+    border: 4px solid var(--yellow);
+    border-radius: 6px;
+    padding: 12px 24px;
+    margin: 20px 0;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .score-item {
+    text-align: center;
+  }
+  .score-label {
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    text-transform: uppercase;
+  }
+  .score-value {
+    font-family: 'Bangers', cursive;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--white);
+    text-shadow: 3px 3px 0 var(--red);
+  }
+
+  .progress-track {
+    flex: 1;
+    min-width: 160px;
+  }
+  .progress-label {
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    margin-bottom: 6px;
+  }
+  .progress-outer {
+    height: 18px;
+    background: #222;
+    border: 3px solid var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    transition: width 0.5s ease;
+    position: relative;
+  }
+  .progress-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 6px, #ffffff22 6px, #ffffff22 12px);
+  }
+
+  /* ═══════════════ PHILOSOPHER LEGENDS ═══════════════ */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .legend-card {
+    border: 3px solid var(--white);
+    border-radius: 6px;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .legend-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, currentColor 1px, transparent 1px);
+    background-size: 8px 8px;
+    opacity: 0.08;
+  }
+  .legend-card.heraclito  { border-color: var(--red);     color: var(--red); }
+  .legend-card.parmenides { border-color: var(--cyan);    color: var(--cyan); }
+  .legend-card.anaximandro{ border-color: var(--magenta); color: var(--magenta); }
+
+  .legend-emoji { font-size: 28px; display: block; margin-bottom: 4px; }
+  .legend-name {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(14px, 3vw, 20px);
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 0 var(--black);
+    color: inherit;
+  }
+  .legend-tagline {
+    font-size: 10px;
+    color: var(--white);
+    opacity: 0.7;
+    margin-top: 3px;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* ═══════════════ CARD AREA ═══════════════ */
+  .card-area {
+    position: relative;
+    margin: 10px 0;
+  }
+
+  .fragment-card {
+    background: var(--white);
+    border: 5px solid var(--black);
+    border-radius: 8px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 8px 8px 0 var(--black);
+  }
+
+  .fragment-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--red) 0, var(--red) 20px, var(--yellow) 20px, var(--yellow) 40px, var(--blue) 40px, var(--blue) 60px);
+  }
+
+  .fragment-num {
+    font-family: 'Bangers', cursive;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #888;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .fragment-text {
+    font-family: 'Comic Neue', cursive;
+    font-size: clamp(17px, 3.5vw, 23px);
+    line-height: 1.55;
+    color: var(--black);
+    font-weight: 700;
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .fragment-text::before {
+    content: '"';
+    position: absolute;
+    left: -8px;
+    top: -10px;
+    font-family: 'Bangers', cursive;
+    font-size: 80px;
+    color: var(--red);
+    line-height: 1;
+    opacity: 0.2;
+  }
+
+  .fragment-source {
+    font-size: 12px;
+    color: #666;
+    margin-top: 16px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* speedlines decoration */
+  .speedlines {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .fragment-card.flash .speedlines { opacity: 0.06; }
+
+  /* ═══════════════ ANSWER BUTTONS ═══════════════ */
+  .answers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .btn-answer {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(16px, 3.5vw, 24px);
+    letter-spacing: 2px;
+    padding: 18px 10px;
+    border: 4px solid var(--black);
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.12s, box-shadow 0.12s;
+    box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .btn-answer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, #ffffff33, transparent 60%);
+    pointer-events: none;
+  }
+
+  .btn-answer:hover:not(:disabled) {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--black);
+  }
+  .btn-answer:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--black);
+  }
+
+  .btn-answer.heraclito  { background: var(--red);     color: var(--white); }
+  .btn-answer.parmenides { background: var(--cyan);    color: var(--black); }
+  .btn-answer.anaximandro{ background: var(--magenta); color: var(--white); }
+
+  .btn-answer:disabled { opacity: 0.5; cursor: not-allowed; transform: none !important; box-shadow: 5px 5px 0 var(--black) !important; }
+
+  .btn-answer.correct {
+    animation: correctPulse 0.5s ease;
+    outline: 5px solid var(--yellow);
+    outline-offset: 3px;
+  }
+  .btn-answer.wrong {
+    animation: wrongShake 0.4s ease;
+    filter: brightness(0.5) saturate(0.3);
+  }
+
+  @keyframes correctPulse {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.08); }
+    70%  { transform: scale(0.96); }
+    100% { transform: scale(1); }
+  }
+  @keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  /* ═══════════════ FEEDBACK SPLAT ═══════════════ */
+  .feedback-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .feedback-overlay.show { opacity: 1; }
+
+  .feedback-splat {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(80px, 20vw, 180px);
+    text-align: center;
+    line-height: 0.9;
+    transform: rotate(-8deg) scale(0.5);
+    transition: transform 0.2s cubic-bezier(.17,.67,.36,1.4);
+    text-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    filter: drop-shadow(0 0 30px currentColor);
+  }
+  .feedback-overlay.show .feedback-splat {
+    transform: rotate(-8deg) scale(1);
+  }
+
+  .feedback-splat.correct-text { color: var(--green); }
+  .feedback-splat.wrong-text   { color: var(--red); }
+
+  /* ═══════════════ HINT BOX ═══════════════ */
+  .hint-area {
+    min-height: 48px;
+    margin: 8px 0;
+  }
+
+  .hint-box {
+    background: #111;
+    border: 3px dashed var(--yellow);
+    border-radius: 6px;
+    padding: 12px 18px;
+    font-size: 14px;
+    color: var(--yellow);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+    animation: fadeIn 0.3s ease;
+  }
+  .hint-box strong { color: var(--white); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ═══════════════ NEXT BUTTON ═══════════════ */
+  .btn-next {
+    display: block;
+    width: 100%;
+    margin: 14px 0;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(22px, 5vw, 34px);
+    letter-spacing: 6px;
+    padding: 16px;
+    background: var(--yellow);
+    color: var(--black);
+    border: 4px solid var(--black);
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.1s, box-shadow 0.1s;
+  }
+  .btn-next.visible {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .btn-next:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--black); }
+  .btn-next:active { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--black); }
+
+  /* ═══════════════ END SCREEN ═══════════════ */
+  .end-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .end-screen.show { display: block; }
+
+  .end-score-big {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(80px, 20vw, 160px);
+    color: var(--yellow);
+    text-shadow: 8px 8px 0 var(--red), 16px 16px 0 var(--black);
+    line-height: 0.9;
+  }
+
+  .end-label {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(24px, 6vw, 48px);
+    color: var(--white);
+    letter-spacing: 6px;
+    text-shadow: 3px 3px 0 var(--black);
+    margin: 16px 0;
+  }
+
+  .end-rank {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(30px, 8vw, 64px);
+    margin: 10px 0;
+    animation: rankBounce 0.8s ease;
+  }
+  @keyframes rankBounce {
+    0%  { transform: scale(0); }
+    60% { transform: scale(1.15); }
+    80% { transform: scale(0.92); }
+    100%{ transform: scale(1); }
+  }
+
+  .btn-restart {
+    margin-top: 24px;
+    font-family: 'Bangers', cursive;
+    font-size: clamp(20px, 5vw, 30px);
+    letter-spacing: 5px;
+    padding: 16px 36px;
+    background: var(--red);
+    color: var(--white);
+    border: 4px solid var(--black);
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 var(--black);
+    transition: transform 0.1s, box-shadow 0.1s;
+  }
+  .btn-restart:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--black); }
+
+  /* ═══════════════ COMBO STREAK ═══════════════ */
+  .streak-display {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-family: 'Bangers', cursive;
+    font-size: 36px;
+    color: var(--yellow);
+    text-shadow: 3px 3px 0 var(--black);
+    z-index: 50;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+
+  /* ═══════════════ RESPONSIVE ═══════════════ */
+  @media (max-width: 600px) {
+    .answers { grid-template-columns: 1fr; }
+    .legend  { grid-template-columns: 1fr; gap: 8px; }
+    .score-bar { justify-content: center; }
+  }
+
+  /* ═══════════════ GLITCH TITLE ═══════════════ */
+  .glitch {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0; left: 0;
+    font-family: 'Bangers', cursive;
+    font-size: inherit;
+    color: var(--red);
+  }
+  .glitch::before {
+    animation: glitch1 3s infinite;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    transform: translate(-4px);
+    color: var(--cyan);
+  }
+  .glitch::after {
+    animation: glitch2 2.5s infinite;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    transform: translate(4px);
+    color: var(--red);
+  }
+  @keyframes glitch1 {
+    0%, 94%, 100% { transform: translate(-4px); clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); }
+    95% { transform: translate(4px); clip-path: polygon(0 50%, 100% 50%, 100% 70%, 0 70%); }
+  }
+  @keyframes glitch2 {
+    0%, 91%, 100% { transform: translate(4px); clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+    92% { transform: translate(-6px); clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="streak-display" id="streakDisplay"></div>
+
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-splat" id="feedbackSplat"></div>
+</div>
+
+<div class="game-wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <span class="web-deco left">🕸️</span>
+    <span class="web-deco right">🕸️</span>
+    <p class="header-eyebrow">⚡ Filosofía Antigua ⚡</p>
+    <h1 class="header-title">
+      <span class="glitch" data-text="¿QUIÉN">¿QUIÉN</span><br>
+      LO DIJO?
+    </h1>
+    <p class="header-subtitle">— Presocráticos Edition —</p>
+  </div>
+
+  <!-- SCORE BAR -->
+  <div class="score-bar">
+    <div class="score-item">
+      <div class="score-label">✅ Correctas</div>
+      <div class="score-value" id="scoreCorrect">0</div>
+    </div>
+    <div class="score-item">
+      <div class="score-label">❌ Errores</div>
+      <div class="score-value" id="scoreWrong">0</div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-label">PROGRESO — PREGUNTA <span id="qNum">1</span> / <span id="qTotal">?</span></div>
+      <div class="progress-outer">
+        <div class="progress-inner" id="progressBar" style="width: 0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHILOSOPHER LEGEND -->
+  <div class="legend">
+    <div class="legend-card heraclito">
+      <span class="legend-emoji">🔥</span>
+      <div class="legend-name">Heráclito</div>
+      <div class="legend-tagline">Éfeso · c. 544–484 a.C.</div>
+    </div>
+    <div class="legend-card parmenides">
+      <span class="legend-emoji">⭕</span>
+      <div class="legend-name">Parménides</div>
+      <div class="legend-tagline">Elea · c. 515–450 a.C.</div>
+    </div>
+    <div class="legend-card anaximandro">
+      <span class="legend-emoji">∞</span>
+      <div class="legend-name">Anaximandro</div>
+      <div class="legend-tagline">Mileto · c. 610–546 a.C.</div>
+    </div>
+  </div>
+
+  <!-- MAIN GAME -->
+  <div id="gameArea">
+    <!-- FRAGMENT CARD -->
+    <div class="card-area">
+      <div class="fragment-card" id="fragmentCard">
+        <svg class="speedlines" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#000" stroke-width="0.5" opacity="0.5">
+            <line x1="200" y1="150" x2="0"   y2="0"/><line x1="200" y1="150" x2="50"  y2="0"/>
+            <line x1="200" y1="150" x2="100" y2="0"/><line x1="200" y1="150" x2="150" y2="0"/>
+            <line x1="200" y1="150" x2="200" y2="0"/><line x1="200" y1="150" x2="250" y2="0"/>
+            <line x1="200" y1="150" x2="300" y2="0"/><line x1="200" y1="150" x2="350" y2="0"/>
+            <line x1="200" y1="150" x2="400" y2="0"/><line x1="200" y1="150" x2="400" y2="75"/>
+            <line x1="200" y1="150" x2="400" y2="150"/><line x1="200" y1="150" x2="400" y2="225"/>
+            <line x1="200" y1="150" x2="400" y2="300"/><line x1="200" y1="150" x2="350" y2="300"/>
+            <line x1="200" y1="150" x2="300" y2="300"/><line x1="200" y1="150" x2="250" y2="300"/>
+            <line x1="200" y1="150" x2="200" y2="300"/><line x1="200" y1="150" x2="150" y2="300"/>
+            <line x1="200" y1="150" x2="100" y2="300"/><line x1="200" y1="150" x2="50"  y2="300"/>
+            <line x1="200" y1="150" x2="0"   y2="300"/><line x1="200" y1="150" x2="0"   y2="225"/>
+            <line x1="200" y1="150" x2="0"   y2="150"/><line x1="200" y1="150" x2="0"   y2="75"/>
+          </g>
+        </svg>
+        <div class="fragment-num" id="fragmentNum">DK — B —</div>
+        <div class="fragment-text" id="fragmentText">Cargando…</div>
+        <div class="fragment-source" id="fragmentSource"></div>
+      </div>
+    </div>
+
+    <!-- HINT AREA -->
+    <div class="hint-area" id="hintArea"></div>
+
+    <!-- ANSWERS -->
+    <div class="answers">
+      <button class="btn-answer heraclito"   onclick="answer('Heráclito')"   id="btnH">🔥 Heráclito</button>
+      <button class="btn-answer parmenides"  onclick="answer('Parménides')"  id="btnP">⭕ Parménides</button>
+      <button class="btn-answer anaximandro" onclick="answer('Anaximandro')" id="btnA">∞ Anaximandro</button>
+    </div>
+
+    <!-- NEXT -->
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+      SIGUIENTE ⚡
+    </button>
+  </div>
+
+  <!-- END SCREEN -->
+  <div class="end-screen" id="endScreen">
+    <p class="header-eyebrow">¡JUEGO TERMINADO!</p>
+    <div class="end-score-big" id="endScore"></div>
+    <p class="end-label">correctas de <span id="endTotal"></span></p>
+    <div class="end-rank" id="endRank"></div>
+    <button class="btn-restart" onclick="restartGame()">↺ JUGAR DE NUEVO</button>
+  </div>
+
+</div><!-- end game-wrapper -->
+
+<script>
+const QUESTIONS = [
+  // ─── HERÁCLITO ─────────────────────────────────────────────────────────
+  {
+    dk: "DK 22 B 91",
+    text: "No es posible bañarse dos veces en el mismo río.",
+    source: "(Plutarco, De E apud Delphos 18)",
+    answer: "Heráclito",
+    hint: "💡 Pista: este filósofo pensaba que la realidad es puro <strong>devenir</strong> — todo cambia, nada permanece."
+  },
+  {
+    dk: "DK 22 B 2",
+    text: "Aunque el logos es común, la mayoría vive como si tuviera una inteligencia propia.",
+    source: "(Sexto Empírico, Adv. Math. VII, 133)",
+    answer: "Heráclito",
+    hint: "💡 Pista: el <em>logos</em> es la razón universal que pocos saben escuchar, según este pensador de Éfeso."
+  },
+  {
+    dk: "DK 22 B 30",
+    text: "Este mundo, el mismo para todos, no lo hizo ninguno de los dioses ni de los hombres, sino que siempre fue, es y será, fuego eternamente viviente, que se enciende según medida y según medida se apaga.",
+    source: "(Clemente de Alejandría, Stromata V, 103, 6)",
+    answer: "Heráclito",
+    hint: "💡 Pista: para este filósofo, el 🔥 fuego no es solo un elemento — es el principio de todo."
+  },
+  {
+    dk: "DK 22 B 53",
+    text: "La guerra [pólemos] es padre de todas las cosas, rey de todas; a unos los revela como dioses, a otros como hombres; a unos los hace esclavos, a otros libres.",
+    source: "(Hipólito, Refutación IX, 9, 4)",
+    answer: "Heráclito",
+    hint: "💡 Pista: la tensión y el conflicto son, para este filósofo, el motor del cosmos."
+  },
+  {
+    dk: "DK 22 B 51",
+    text: "No comprenden cómo lo divergente concuerda consigo mismo: armonía de tensiones opuestas, como la del arco y la lira.",
+    source: "(Hipólito, Refutación IX, 9, 2)",
+    answer: "Heráclito",
+    hint: "💡 Pista: los contrarios no se anulan — se necesitan. Este filósofo lo sabía bien."
+  },
+  {
+    dk: "DK 22 B 123",
+    text: "A la naturaleza le gusta ocultarse.",
+    source: "(Temistio, Discurso V, 69 b)",
+    answer: "Heráclito",
+    hint: "💡 Pista: brevísima sentencia del «Oscuro». La physis (naturaleza) tiene sus secretos."
+  },
+  {
+    dk: "DK 22 B 119",
+    text: "El carácter es para el hombre su destino [êthos anthrópo daímon].",
+    source: "(Estobeo, Antología IV, 40, 23)",
+    answer: "Heráclito",
+    hint: "💡 Pista: este filósofo une ética y ontología: lo que eres determina lo que te pasa."
+  },
+  {
+    dk: "DK 22 B 60",
+    text: "El camino hacia arriba y el camino hacia abajo son uno y el mismo.",
+    source: "(Hipólito, Refutación IX, 10, 4)",
+    answer: "Heráclito",
+    hint: "💡 Pista: el pensador de los contrarios: arriba y abajo, día y noche, vida y muerte son lo mismo."
+  },
+  {
+    dk: "DK 22 B 101",
+    text: "Me investigué a mí mismo.",
+    source: "(Plutarco, Adv. Colotem 20)",
+    answer: "Heráclito",
+    hint: "💡 Pista: la introspección como camino al logos. Solo tres palabras, del filósofo más críptico."
+  },
+
+  // ─── PARMÉNIDES ────────────────────────────────────────────────────────
+  {
+    dk: "DK 28 B 3",
+    text: "Pues lo mismo es pensar y ser.",
+    source: "(Clemente de Alejandría, Stromata VI, 23)",
+    answer: "Parménides",
+    hint: "💡 Pista: para este filósofo, el pensamiento y la realidad son idénticos — solo lo que <em>es</em> puede pensarse."
+  },
+  {
+    dk: "DK 28 B 8 (extracto)",
+    text: "Sólo queda, pues, mencionar un camino: que es. Sobre éste hay muchísimas señales: que el ente es ingénito e imperecedero, entero, único, inmóvil y sin fin; no fue nunca ni será, pues es ahora todo a la vez, uno, continuo.",
+    source: "(Simplicio, In Physica 145, 1)",
+    answer: "Parménides",
+    hint: "💡 Pista: el ente es uno, inmóvil, eterno. El cambio es una ilusión para este filósofo de Elea."
+  },
+  {
+    dk: "DK 28 B 2",
+    text: "Pues bien, yo te diré cuáles son los únicos caminos de investigación que se pueden pensar: el uno, que es y que no es posible no ser, es el sendero de la persuasión (pues sigue a la verdad); el otro, que no es y que es necesario no ser: éste, te advierto, es un camino del todo impracticable.",
+    source: "(Proclo, In Timaeum I, 345)",
+    answer: "Parménides",
+    hint: "💡 Pista: dos caminos — el ser y el no-ser. Solo uno es transitable. ¿Cuál?"
+  },
+  {
+    dk: "DK 28 B 8 (cierre)",
+    text: "Semejante a la masa de una esfera bien redonda, desde el centro equilibrada en todas las direcciones; pues es necesario que no sea en algún aspecto mayor ni menor aquí o allá.",
+    source: "(Simplicio, In Physica 146, 15)",
+    answer: "Parménides",
+    hint: "💡 Pista: la imagen de la ⭕ esfera perfecta: el ente no tiene más aquí que allá, todo es igual."
+  },
+  {
+    dk: "DK 28 B 7",
+    text: "Tú aparta del pensar tu mente de este camino, y no dejes que la costumbre te obligue a usar un ojo sin visión, un oído que resuena y una lengua, sino juzga con la razón [logos] la muy disputada prueba que he pronunciado.",
+    source: "(Sexto Empírico, Adv. Math. VII, 111)",
+    answer: "Parménides",
+    hint: "💡 Pista: los sentidos engañan — solo la razón puede conocer el ente verdadero."
+  },
+
+  // ─── ANAXIMANDRO ───────────────────────────────────────────────────────
+  {
+    dk: "DK 12 B 1",
+    text: "Y aquello desde lo cual hay generación para las cosas que son, es también aquello hacia lo cual sucede su destrucción, según la necesidad; pues se dan mutuamente justicia y recompensa por su injusticia, según el orden del tiempo.",
+    source: "(Simplicio, In Physica 24, 13, citando a Teofrasto)",
+    answer: "Anaximandro",
+    hint: "💡 Pista: este es el único fragmento textual directo de este filósofo. El existir como deuda que se paga."
+  },
+  {
+    dk: "DK 12 A 15",
+    text: "Lo ápeiron […] todo lo rige y todo lo gobierna.",
+    source: "(Aristóteles, Física III, 4, 203 b 10)",
+    answer: "Anaximandro",
+    hint: "💡 Pista: lo ∞ ápeiron = lo indefinido, lo ilimitado. El principio de todo según el discípulo de Tales."
+  },
+  {
+    dk: "DK 12 A 30",
+    text: "Los primeros vivientes nacieron en lo húmedo, envueltos en cortezas espinosas. […] El hombre, en su origen, fue semejante a otro viviente, es decir, a un pez.",
+    source: "(Pseudo-Plutarco, Stromata 2; Censorino, De die natali IV, 7)",
+    answer: "Anaximandro",
+    hint: "💡 Pista: ¡una teoría de evolución 2.400 años antes de Darwin! El hombre desciende del pez."
+  },
+  {
+    dk: "DK 12 A 11",
+    text: "Lo ápeiron es inmortal e imperecedero.",
+    source: "(Hipólito, Refutación I, 6, 1)",
+    answer: "Anaximandro",
+    hint: "💡 Pista: el principio no puede perecer — si muriera, todo acabaría con él. Infinito e imperecedero."
+  },
+  {
+    dk: "DK 12 A 11 (sobre la Tierra)",
+    text: "La Tierra está suspendida, sin estar sostenida por nada, permaneciendo donde está a causa de su equidistancia semejante respecto de todas las cosas. Su forma es curva, redondeada, parecida al tambor de una columna.",
+    source: "(Hipólito, Refutación I, 6, 3)",
+    answer: "Anaximandro",
+    hint: "💡 Pista: este milético fue el primero en decir que la Tierra flota libre en el espacio, sin apoyo."
+  }
+];
+
+let questions = [];
+let currentIdx = 0;
+let scoreCorrect = 0;
+let scoreWrong   = 0;
+let streak = 0;
+let answered = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initGame() {
+  questions = shuffle(QUESTIONS);
+  currentIdx = 0;
+  scoreCorrect = 0;
+  scoreWrong = 0;
+  streak = 0;
+  answered = false;
+  document.getElementById('qTotal').textContent = questions.length;
+  document.getElementById('endScreen').classList.remove('show');
+  document.getElementById('gameArea').style.display = '';
+  updateScore();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[currentIdx];
+
+  document.getElementById('fragmentNum').textContent = q.dk;
+  document.getElementById('fragmentText').textContent = q.text;
+  document.getElementById('fragmentSource').textContent = q.source;
+  document.getElementById('qNum').textContent = currentIdx + 1;
+  document.getElementById('progressBar').style.width = (currentIdx / questions.length * 100) + '%';
+
+  // reset buttons
+  ['btnH', 'btnP', 'btnA'].forEach(id => {
+    const btn = document.getElementById(id);
+    btn.disabled = false;
+    btn.classList.remove('correct', 'wrong');
+  });
+
+  document.getElementById('hintArea').innerHTML = '';
+  document.getElementById('btnNext').classList.remove('visible');
+  document.getElementById('streakDisplay').textContent = '';
+}
+
+function answer(choice) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[currentIdx];
+  const correct = (choice === q.answer);
+
+  // disable all buttons
+  ['btnH', 'btnP', 'btnA'].forEach(id => document.getElementById(id).disabled = true);
+
+  // mark buttons
+  const btnMap = { 'Heráclito': 'btnH', 'Parménides': 'btnP', 'Anaximandro': 'btnA' };
+  if (correct) {
+    document.getElementById(btnMap[choice]).classList.add('correct');
+    scoreCorrect++;
+    streak++;
+  } else {
+    document.getElementById(btnMap[choice]).classList.add('wrong');
+    document.getElementById(btnMap[q.answer]).classList.add('correct');
+    scoreWrong++;
+    streak = 0;
+  }
+
+  updateScore();
+  showFeedback(correct);
+  showHint(q, correct);
+
+  if (streak >= 3) {
+    document.getElementById('streakDisplay').textContent = '🔥 ×' + streak + ' COMBO!';
+  }
+
+  document.getElementById('btnNext').classList.add('visible');
+}
+
+function showFeedback(correct) {
+  const overlay = document.getElementById('feedbackOverlay');
+  const splat   = document.getElementById('feedbackSplat');
+
+  const correctWords = ['¡BOOM!', '¡ÉPALE!', '¡LOGOS!', '¡EXACTO!', '¡FUEGO!'];
+  const wrongWords   = ['¡NOPE!', '¡ERROR!', 'MISS!', '¡FALLÓ!'];
+
+  if (correct) {
+    splat.textContent = correctWords[Math.floor(Math.random() * correctWords.length)];
+    splat.className = 'feedback-splat correct-text';
+  } else {
+    splat.textContent = wrongWords[Math.floor(Math.random() * wrongWords.length)];
+    splat.className = 'feedback-splat wrong-text';
+  }
+
+  overlay.classList.add('show');
+  setTimeout(() => overlay.classList.remove('show'), 900);
+}
+
+function showHint(q, correct) {
+  const hintArea = document.getElementById('hintArea');
+  if (correct) {
+    hintArea.innerHTML = `<div class="hint-box">✅ <strong>${q.answer}</strong> — ${q.hint.replace('💡 Pista: ', '')}</div>`;
+  } else {
+    hintArea.innerHTML = `<div class="hint-box">❌ Era <strong>${q.answer}</strong>. ${q.hint.replace('💡 Pista: ', '')}</div>`;
+  }
+}
+
+function updateScore() {
+  document.getElementById('scoreCorrect').textContent = scoreCorrect;
+  document.getElementById('scoreWrong').textContent   = scoreWrong;
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= questions.length) {
+    showEndScreen();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showEndScreen() {
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('progressBar').style.width = '100%';
+
+  const pct = scoreCorrect / questions.length;
+  let rank, color;
+  if (pct === 1)         { rank = '🏆 ¡LOGOS SUPREMO!';      color = 'var(--yellow)'; }
+  else if (pct >= 0.8)   { rank = '⚡ FILÓSOFO ARAÑA';       color = 'var(--cyan)'; }
+  else if (pct >= 0.6)   { rank = '🔥 DISCÍPULO DEL FUEGO';  color = 'var(--magenta)'; }
+  else if (pct >= 0.4)   { rank = '⭕ EN EL CAMINO';          color = 'var(--white)'; }
+  else                   { rank = '∞ ÁPEIRON (indeterm.)';    color = 'var(--red)'; }
+
+  document.getElementById('endScore').textContent  = scoreCorrect;
+  document.getElementById('endTotal').textContent  = questions.length;
+  document.getElementById('endRank').textContent   = rank;
+  document.getElementById('endRank').style.color   = color;
+  document.getElementById('endScreen').classList.add('show');
+}
+
+function restartGame() {
+  initGame();
+}
+
+// START
+initGame();
+</script>
+<footer style="font:700 14px/1.4 system-ui,sans-serif;text-align:center;color:#d8d2c4;position:relative;z-index:1;padding:16px"><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit">Created by Prof. Dan Mecikovsky</a></footer>
+</body>
+</html>

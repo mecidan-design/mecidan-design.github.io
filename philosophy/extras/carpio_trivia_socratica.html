@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIVIA SOCRÁTICA — Carpio Cap. 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #f4c430;
+    --pale: #e8d89a;
+    --sky1: #0a0a28;
+    --sky2: #1a1050;
+    --stone: #8b7a5a;
+    --stone-dark: #5a4e38;
+    --green: #22cc44;
+    --red: #cc2222;
+    --blue: #4488ff;
+    --white: #f0f0f0;
+    --col-w: 36px;
+  }
+
+  body {
+    font-family: 'Press Start 2P', monospace;
+    background: var(--sky1);
+    color: var(--white);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    image-rendering: pixelated;
+  }
+
+  /* ══ AGORA BACKGROUND ══ */
+  #agora {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #050518 0%, #0d0a30 50%, #1a1040 75%, #2a1a08 100%);
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  #stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    image-rendering: pixelated;
+  }
+
+  /* Moon */
+  #moon {
+    position: absolute;
+    top: 6%;
+    right: 9%;
+    width: 44px;
+    height: 44px;
+    background: #fffce8;
+    border-radius: 0;
+    box-shadow: 4px 0 0 #fffce8, 0 4px 0 #fffce8, 4px 4px 0 #fffce8,
+                8px 0 0 #fffce8, 8px 4px 0 #fffce8,
+                0 8px 0 #fffce8, 4px 8px 0 #fffce8, 8px 8px 0 #fffce8,
+                12px 0 0 #fffce8, 12px 4px 0 #fffce8, 12px 8px 0 #fffce8,
+                16px 4px 0 #fffce8, 16px 8px 0 #fffce8,
+                0 12px 0 #fffce8, 4px 12px 0 #fffce8, 8px 12px 0 #fffce8,
+                12px 12px 0 #fffce8;
+    width: 4px; height: 4px;
+  }
+
+  /* Columns */
+  .col-group {
+    position: absolute;
+    bottom: 28%;
+    display: flex;
+    gap: 0;
+  }
+  .col-group.left  { left: 2%; }
+  .col-group.right { right: 2%; }
+
+  .column {
+    position: relative;
+    width: var(--col-w);
+    margin: 0 6px;
+  }
+  .col-capital {
+    width: 100%;
+    height: 12px;
+    background: #b8a070;
+    position: relative;
+  }
+  .col-capital::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: -6px; right: -6px;
+    height: 8px;
+    background: #c8b080;
+  }
+  .col-capital::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: -2px; right: -2px;
+    height: 4px;
+    background: #a89060;
+  }
+  .col-shaft {
+    width: 100%;
+    height: 160px;
+    background: repeating-linear-gradient(
+      to right,
+      #c8b080 0px, #c8b080 6px,
+      #a89060 6px, #a89060 9px,
+      #c8b080 9px, #c8b080 15px,
+      #b0986a 15px, #b0986a 18px,
+      #c8b080 18px, #c8b080 var(--col-w)
+    );
+  }
+  .col-base {
+    width: 100%;
+    height: 14px;
+    background: #b8a070;
+  }
+  .col-base::after {
+    content: '';
+    display: block;
+    margin: 0 -4px;
+    height: 8px;
+    background: #a89060;
+  }
+
+  /* Floor */
+  #floor {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 28%;
+    background: repeating-linear-gradient(
+      90deg,
+      #6a5a3a 0px, #6a5a3a 2px,
+      #7a6a4a 2px, #7a6a4a 60px,
+      #6a5a3a 60px, #6a5a3a 62px,
+      #5a4a2a 62px, #5a4a2a 64px,
+      #7a6a4a 64px, #7a6a4a 124px
+    );
+    border-top: 4px solid #4a3a1a;
+    box-shadow: 0 -4px 0 #3a2a0a;
+  }
+
+  /* Torch flicker */
+  .torch {
+    position: absolute;
+    bottom: 29%;
+    width: 8px;
+    height: 24px;
+    background: #8b6a30;
+  }
+  .torch::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: -4px;
+    width: 16px;
+    height: 20px;
+    background: radial-gradient(circle at 50% 80%, #ff8800 0%, #ff4400 40%, transparent 70%);
+    animation: flicker 0.3s steps(2) infinite;
+  }
+  @keyframes flicker {
+    0%   { opacity: 1; transform: scaleX(1); }
+    50%  { opacity: 0.8; transform: scaleX(0.85); }
+    100% { opacity: 1; transform: scaleX(1.1); }
+  }
+  .torch.t1 { left: 22%; }
+  .torch.t2 { right: 22%; }
+
+  /* ══ GAME AREA ══ */
+  #game-wrap {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ══ SCREENS ══ */
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── TITLE SCREEN ── */
+  #screen-title {
+    gap: 18px;
+  }
+  #title-box {
+    background: rgba(4,4,20,0.88);
+    border: 4px solid var(--gold);
+    padding: 28px 36px;
+    max-width: 680px;
+    box-shadow: 0 0 0 2px #000, inset 0 0 0 2px rgba(255,255,255,0.05);
+  }
+  .title-owl {
+    font-size: 18px;
+    color: #aaa;
+    margin-bottom: 12px;
+    line-height: 2;
+  }
+  h1.game-title {
+    font-size: clamp(20px, 4vw, 32px);
+    color: var(--gold);
+    line-height: 1.8;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: clamp(12px, 2vw, 18px);
+    color: var(--pale);
+    margin-bottom: 20px;
+    line-height: 1.9;
+  }
+  .blink {
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--green);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ── QUESTION SCREEN ── */
+  #screen-question {
+    gap: 14px;
+    width: 90%;
+    max-width: 760px;
+  }
+
+  /* HUD */
+  #hud {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(4,4,20,0.82);
+    border: 3px solid #555;
+    padding: 8px 14px;
+  }
+  .hud-label { font-size: 14px; color: var(--pale); }
+  .hud-value { font-size: 18px; color: var(--gold); margin-top: 4px; }
+  #lives-display { font-size: 22px; }
+
+  /* Progress bar */
+  #progress-track {
+    width: 100%;
+    height: 8px;
+    background: #333;
+    border: 2px solid #555;
+  }
+  #progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.4s steps(8);
+  }
+
+  /* Question card */
+  #q-card {
+    width: 100%;
+    background: rgba(4,4,20,0.90);
+    border: 4px solid var(--gold);
+    padding: 18px 22px;
+    box-shadow: 0 0 0 2px #000;
+  }
+  #q-category {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  #q-text {
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--white);
+    line-height: 2;
+  }
+
+  /* Options */
+  #options-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .opt-btn {
+    background: rgba(10,10,40,0.92);
+    border: 3px solid #555;
+    color: var(--white);
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(12px, 2vw, 16px);
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.8;
+    transition: border-color 0.1s, background 0.1s;
+    image-rendering: pixelated;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgba(244,196,48,0.12);
+  }
+  .opt-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(34,204,68,0.18) !important;
+    color: var(--green);
+  }
+  .opt-btn.wrong {
+    border-color: var(--red) !important;
+    background: rgba(204,34,34,0.15) !important;
+    color: var(--red);
+    text-decoration: line-through;
+  }
+  .opt-btn:disabled { cursor: default; }
+
+  .opt-key {
+    color: var(--gold);
+    display: inline-block;
+    margin-right: 8px;
+    min-width: 18px;
+  }
+
+  /* Feedback */
+  #feedback-bar {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.9;
+    background: rgba(4,4,20,0.88);
+    border: 3px solid #555;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  #feedback-bar.show { opacity: 1; }
+  #feedback-bar.ok  { border-color: var(--green); color: var(--green); }
+  #feedback-bar.fail { border-color: var(--red);   color: #ff8888; }
+  #feedback-icon { font-size: 28px; flex-shrink: 0; }
+  #continue-hint {
+    font-size: 12px;
+    color: var(--pale);
+    text-align: right;
+    align-self: flex-end;
+    margin-left: auto;
+    flex-shrink: 0;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  /* ── END SCREEN ── */
+  #screen-end {
+    gap: 16px;
+  }
+  #end-box {
+    background: rgba(4,4,20,0.91);
+    border: 4px solid var(--gold);
+    padding: 28px 34px;
+    max-width: 660px;
+    text-align: center;
+  }
+  #end-title {
+    font-size: clamp(20px, 4vw, 30px);
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  #end-score {
+    font-size: clamp(18px, 3vw, 26px);
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  #end-rank {
+    font-size: clamp(14px, 2vw, 20px);
+    color: var(--pale);
+    margin-bottom: 18px;
+    line-height: 2;
+  }
+  #end-msg {
+    font-size: clamp(12px, 2vw, 16px);
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+  .btn-main {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(14px, 2vw, 20px);
+    padding: 12px 20px;
+    background: transparent;
+    border: 3px solid var(--gold);
+    color: var(--gold);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  .btn-main:hover { background: rgba(244,196,48,0.15); }
+
+  /* ── OWL SPRITE ── */
+  .owl {
+    display: inline-block;
+    width: 24px; height: 24px;
+    position: relative;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  /* drawn in ASCII bc why not */
+
+  /* Pixel divider */
+  .px-divider {
+    width: 100%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 10px);
+    margin: 4px 0;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div id="agora">
+  <div id="stars-layer"></div>
+  <div id="moon"></div>
+
+  <!-- Left columns -->
+  <div class="col-group left">
+    <div class="column"><div class="col-capital"></div><div class="col-shaft"></div><div class="col-base"></div></div>
+    <div class="column"><div class="col-capital"></div><div class="col-shaft"></div><div class="col-base"></div></div>
+  </div>
+
+  <!-- Right columns -->
+  <div class="col-group right">
+    <div class="column"><div class="col-capital"></div><div class="col-shaft"></div><div class="col-base"></div></div>
+    <div class="column"><div class="col-capital"></div><div class="col-shaft"></div><div class="col-base"></div></div>
+  </div>
+
+  <div class="torch t1"></div>
+  <div class="torch t2"></div>
+  <div id="floor"></div>
+</div>
+
+<!-- Game -->
+<div id="game-wrap">
+
+  <!-- TITLE -->
+  <div id="screen-title" class="screen active">
+    <div id="title-box">
+      <div class="title-owl">🦉  ATEN△S  ·  SIGLO  V  a.C.  🦉</div>
+      <div class="px-divider"></div>
+      <h1 class="game-title">TRIVIA SOCRÁTICA</h1>
+      <div class="subtitle">
+        Basado en CARPIO<br>
+        Principios de Filosofía · Cap. 4<br>
+        <br>
+        12 preguntas · 3 vidas · Sin tiempo
+      </div>
+      <div class="px-divider"></div>
+      <br>
+      <div class="blink">▶  PRESIONAR CUALQUIER TECLA  ◀</div>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question" class="screen">
+
+    <div id="hud">
+      <div>
+        <div class="hud-label">PREGUNTA</div>
+        <div class="hud-value" id="q-counter">01 / 12</div>
+      </div>
+      <div>
+        <div class="hud-label">VIDAS</div>
+        <div class="hud-value" id="lives-display">♥ ♥ ♥</div>
+      </div>
+      <div>
+        <div class="hud-label">PUNTOS</div>
+        <div class="hud-value" id="score-display">000</div>
+      </div>
+    </div>
+
+    <div id="progress-track"><div id="progress-fill" style="width:0%"></div></div>
+
+    <div id="q-card">
+      <div id="q-category">CATEGORÍA</div>
+      <div id="q-text">Cargando pregunta...</div>
+    </div>
+
+    <div id="options-grid">
+      <button class="opt-btn" id="opt-a" onclick="selectOpt(0)"><span class="opt-key">A)</span><span class="opt-text"></span></button>
+      <button class="opt-btn" id="opt-b" onclick="selectOpt(1)"><span class="opt-key">B)</span><span class="opt-text"></span></button>
+      <button class="opt-btn" id="opt-c" onclick="selectOpt(2)"><span class="opt-key">C)</span><span class="opt-text"></span></button>
+      <button class="opt-btn" id="opt-d" onclick="selectOpt(3)"><span class="opt-key">D)</span><span class="opt-text"></span></button>
+    </div>
+
+    <div id="feedback-bar">
+      <span id="feedback-icon"></span>
+      <span id="feedback-text"></span>
+      <span id="continue-hint">ESPACIO / ENTER ▶</span>
+    </div>
+
+  </div>
+
+  <!-- END -->
+  <div id="screen-end" class="screen">
+    <div id="end-box">
+      <div id="end-title">FIN DEL JUICIO</div>
+      <div class="px-divider"></div>
+      <br>
+      <div id="end-score"></div>
+      <div id="end-rank"></div>
+      <div id="end-msg"></div>
+      <div class="px-divider"></div>
+      <br>
+      <button class="btn-main" onclick="restartGame()">▶ JUGAR DE NUEVO</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Stars ──
+(function(){
+  const layer = document.getElementById('stars-layer');
+  for(let i=0;i<90;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random()<0.7 ? 2 : 4;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*72}%;left:${Math.random()*100}%;opacity:${0.4+Math.random()*0.6}`;
+    layer.appendChild(s);
+  }
+})();
+
+// ── Questions ──
+const questions = [
+  {
+    cat: 'SOFISTAS VS. SÓCRATES',
+    q: '¿Cuál es la diferencia fundamental entre los sofistas y Sócrates según Carpio?',
+    opts: [
+      'Los sofistas buscaban la verdad; Sócrates buscaba el éxito político',
+      'Los sofistas estudiaban la naturaleza; Sócrates estudiaba el alma',
+      'Los sofistas enseñaban retórica para convencer; Sócrates buscaba la verdad mediante el diálogo',
+      'Los sofistas eran ciudadanos atenienses; Sócrates era extranjero'
+    ],
+    correct: 2,
+    exp: 'Los sofistas eran maestros de la persuasión — enseñaban a ganar argumentos, no a encontrar la verdad. Sócrates quería lo opuesto: no convencer, sino examinar juntos.'
+  },
+  {
+    cat: 'SOFISTAS',
+    q: '¿Por qué Sócrates no cobraba por enseñar, a diferencia de los sofistas?',
+    opts: [
+      'Porque era muy pobre y no tenía alumnos ricos',
+      'Porque la sabiduría no se puede vender como una mercancía',
+      'Porque la ley ateniense prohibía el cobro por filosofía',
+      'Porque sus alumnos le pagaban en especie con alimentos'
+    ],
+    correct: 1,
+    exp: 'Para Sócrates, cobrar por la sabiduría la degrada: la convierte en mercancía. El saber genuino surge del diálogo libre, no de la transacción comercial.'
+  },
+  {
+    cat: 'IRONÍA SOCRÁTICA',
+    q: '¿Qué significa la ironía socrática tal como la describe Carpio?',
+    opts: [
+      'Sócrates usaba el humor y el sarcasmo para burlarse de sus interlocutores',
+      'Sócrates fingía no saber para que el interlocutor desarrollara sus propias ideas',
+      'Sócrates hablaba siempre en sentido contrario a lo que realmente pensaba',
+      'Sócrates actuaba como si sus conclusiones fueran las de su interlocutor'
+    ],
+    correct: 1,
+    exp: 'La ironía no es burla: es fingimiento pedagógico. Sócrates se presenta ignorante para que el otro exponga sus creencias — y entonces el elenco puede operar.'
+  },
+  {
+    cat: 'MAYÉUTICA',
+    q: 'La mayéutica socrática recibe su nombre de la profesión de la madre de Sócrates. ¿Cuál era?',
+    opts: [
+      'Tejedora',
+      'Comadrona (partera)',
+      'Sacerdotisa del templo de Apolo',
+      'Maestra de música'
+    ],
+    correct: 1,
+    exp: 'Fenarete era partera. Sócrates dijo que él hacía lo mismo que ella, pero con ideas: no las ponía él — ayudaba al otro a dar a luz lo que ya estaba dentro de sí.'
+  },
+  {
+    cat: 'MAYÉUTICA',
+    q: 'Según Carpio, ¿qué supone filosóficamente la mayéutica sobre el conocimiento?',
+    opts: [
+      'Que el conocimiento se transmite de maestro a alumno como un legado',
+      'Que las ideas son innatas: el alma ya las posee y el diálogo las hace emerger',
+      'Que el conocimiento solo existe en los libros y hay que aprenderlo de memoria',
+      'Que cada uno construye su conocimiento desde cero a través de la experiencia'
+    ],
+    correct: 1,
+    exp: 'La mayéutica implica que el alma ya sabe — la reminiscencia platónica está en el fondo. El maestro no enseña: asiste el parto de lo que ya está adentro.'
+  },
+  {
+    cat: 'ELENCO',
+    q: '¿Qué es el elenco (élenchos) socrático?',
+    opts: [
+      'La lista oficial de alumnos inscritos en la escuela de Sócrates',
+      'El examen crítico que refuta las opiniones del interlocutor mostrando sus contradicciones',
+      'Una técnica de teatro aplicada a los debates filosóficos públicos',
+      'El registro escrito de las conclusiones alcanzadas en cada diálogo'
+    ],
+    correct: 1,
+    exp: 'Élenchos: refutación. Sócrates interroga hasta que el interlocutor contradice sus propias afirmaciones. No destruye — muestra que el otro no sabía lo que creía saber.'
+  },
+  {
+    cat: 'TÍ ESTI',
+    q: 'La pregunta "tí esti" que guía los diálogos socráticos pregunta:',
+    opts: [
+      '"¿Por qué esto es así y no de otra manera?"',
+      '"¿Cómo debo comportarme ante esto?"',
+      '"¿Qué es esto?" — busca la definición esencial, no ejemplos',
+      '"¿Quién creó esto y con qué propósito?"'
+    ],
+    correct: 2,
+    exp: 'Tí esti = "¿qué es?" No basta dar ejemplos de valentía — hay que decir qué ES la valentía en sí. Eso distingue a Sócrates del sentido común: busca la esencia, no los casos.'
+  },
+  {
+    cat: 'VIRTUD Y CONOCIMIENTO',
+    q: 'Para Sócrates, la virtud (areté) es conocimiento. Esto significa que:',
+    opts: [
+      'Solo los filósofos pueden ser virtuosos porque son los únicos que estudian',
+      'Quien verdaderamente sabe qué es el bien, no puede dejar de actuar bien',
+      'La virtud es una habilidad técnica que se aprende con práctica repetida',
+      'El conocimiento de la virtud garantiza la felicidad en la otra vida'
+    ],
+    correct: 1,
+    exp: 'Intelectualismo moral socrático: el mal es siempre ignorancia. Nadie hace el mal queriendo — quien actúa mal es porque no sabe realmente qué es el bien.'
+  },
+  {
+    cat: 'EL DAIMON',
+    q: '¿Qué era el daimon de Sócrates según él mismo describía?',
+    opts: [
+      'Un demonio que lo tentaba a abandonar la filosofía',
+      'El espíritu de sus antepasados que lo guiaba en sueños',
+      'Una voz interior que lo disuadía de ciertas acciones — nunca lo impulsaba, solo frenaba',
+      'La personificación de la razón filosófica que lo acompañaba visiblemente'
+    ],
+    correct: 2,
+    exp: 'El daimon solo decía "no". Nunca ordenaba ni aconsejaba positivamente: era una señal de prohibición divina. Sócrates lo tomaba como signo de los dioses — sin explicarlo racionalmente.'
+  },
+  {
+    cat: 'ORÁCULO DE DELFOS',
+    q: 'El Oráculo de Delfos declaró que no había nadie más sabio que Sócrates. ¿Cómo interpretó esto?',
+    opts: [
+      'Con orgullo: era la confirmación de su superioridad filosófica sobre los sofistas',
+      'Con desconfianza: el oráculo a veces mentía y había que ponerlo a prueba',
+      'Con ironía: era el más sabio porque sabía que no sabía nada — los demás ni eso',
+      'Con humildad: debía buscar al verdadero sabio para superarlo y anular el oráculo'
+    ],
+    correct: 2,
+    exp: 'Sócrates fue a interrogar a políticos, poetas y artesanos — todos creían saber. Al final: él sabe que no sabe; ellos no saben que no saben. Esa diferencia es su sabiduría.'
+  },
+  {
+    cat: 'MUERTE DE SÓCRATES',
+    q: '¿De qué fue acusado Sócrates en el juicio que terminó en su condena a muerte?',
+    opts: [
+      'De cobrar dinero por enseñar y comportarse como un sofista',
+      'De revelar secretos militares a los enemigos de Atenas',
+      'De corromper a los jóvenes y no honrar a los dioses de la ciudad',
+      'De proclamarse más sabio que los dioses y blasfemar en el ágora'
+    ],
+    correct: 2,
+    exp: 'Las acusaciones formales: asebeia (impiedad — introducir dioses nuevos) y corrupción de los jóvenes. El verdadero motivo: Sócrates había hecho quedar mal a demasiada gente importante.'
+  },
+  {
+    cat: 'LA APORÍA',
+    q: 'Muchos diálogos socráticos terminan en aporía. ¿Qué significa esto?',
+    opts: [
+      'Que Sócrates finalmente revela la definición correcta que buscaba',
+      'Que el interlocutor abandona el diálogo enojado con Sócrates',
+      'Que se llega a un callejón sin salida — la pregunta queda sin respuesta definitiva',
+      'Que los participantes alcanzan un acuerdo y firman un documento filosófico'
+    ],
+    correct: 2,
+    exp: 'Aporía = sin camino. El diálogo demuele las certezas pero no construye la respuesta. Eso era el punto: quien sale de la aporía ya sabe que no sabía. Es el umbral del filosofar.'
+  }
+];
+
+// ── State ──
+let currentQ = 0;
+let score    = 0;
+let lives    = 3;
+let answered = false;
+let shuffled = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function restartGame() {
+  currentQ = 0; score = 0; lives = 3; answered = false;
+  shuffled = shuffle(questions);
+  showScreen('screen-question');
+  renderQuestion();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const optBtns = [
+  document.getElementById('opt-a'),
+  document.getElementById('opt-b'),
+  document.getElementById('opt-c'),
+  document.getElementById('opt-d'),
+];
+
+function renderQuestion() {
+  answered = false;
+  const q = shuffled[currentQ];
+
+  // HUD
+  document.getElementById('q-counter').textContent =
+    String(currentQ+1).padStart(2,'0') + ' / ' + questions.length;
+  document.getElementById('score-display').textContent =
+    String(score).padStart(3,'0');
+  updateLives();
+
+  // Progress
+  document.getElementById('progress-fill').style.width =
+    (currentQ / questions.length * 100) + '%';
+
+  // Card
+  document.getElementById('q-category').textContent = '⟐ ' + q.cat + ' ⟐';
+  document.getElementById('q-text').textContent = q.q;
+
+  // Options — randomize which slot gets which option
+  const indices = shuffle([0,1,2,3]);
+  optBtns.forEach((btn, i) => {
+    const optIdx = indices[i];
+    btn.querySelector('.opt-text').textContent = q.opts[optIdx];
+    btn.dataset.optIdx = optIdx;
+    btn.className = 'opt-btn';
+    btn.disabled = false;
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar';
+  fb.style.opacity = '0';
+}
+
+function selectOpt(btnPos) {
+  if (answered) return;
+  answered = true;
+  const q = shuffled[currentQ];
+  const btn = optBtns[btnPos];
+  const chosenIdx = parseInt(btn.dataset.optIdx);
+  const correct   = chosenIdx === q.correct;
+
+  // Mark all buttons
+  optBtns.forEach(b => {
+    b.disabled = true;
+    const idx = parseInt(b.dataset.optIdx);
+    if(idx === q.correct) b.classList.add('correct');
+    else if(b === btn && !correct) b.classList.add('wrong');
+  });
+
+  // Feedback
+  const fb   = document.getElementById('feedback-bar');
+  const icon = document.getElementById('feedback-icon');
+  const txt  = document.getElementById('feedback-text');
+
+  if(correct) {
+    score += 100;
+    fb.className = 'feedback-bar show ok';
+    icon.textContent = '✔';
+    txt.textContent = q.exp;
+    document.getElementById('score-display').textContent = String(score).padStart(3,'0');
+  } else {
+    lives--;
+    updateLives();
+    fb.className = 'feedback-bar show fail';
+    icon.textContent = '✘';
+    txt.textContent = q.exp;
+  }
+}
+
+function updateLives() {
+  const hearts = ['♥','♥','♥'].map((h,i) => i < lives ? h : '♡').join(' ');
+  document.getElementById('lives-display').textContent = hearts;
+}
+
+function nextQuestion() {
+  if(!answered) return;
+  currentQ++;
+  if(currentQ >= questions.length || lives <= 0) {
+    showEnd();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showEnd() {
+  showScreen('screen-end');
+  const pct = Math.round(score / (questions.length * 100) * 100);
+  document.getElementById('end-score').textContent =
+    'PUNTOS: ' + String(score).padStart(3,'0') + ' / ' + (questions.length*100);
+
+  let rank, msg;
+  if(lives <= 0) {
+    rank = '☠ CONDENADO A MUERTE ☠\n\nComo Sócrates — aunque por razones distintas.';
+    msg  = 'Regresa al ágora. El diálogo no ha terminado.';
+  } else if(pct >= 90) {
+    rank = '🦉 FILÓSOFO\n\nEl oráculo de Delfos asiente.';
+    msg  = '"Sé que no sé nada." — Y sin embargo, algo sabías.';
+  } else if(pct >= 70) {
+    rank = '📜 ESTUDIANTE DEL ÁGORA\n\nLa mayéutica hizo su trabajo.';
+    msg  = 'El elenco te mostró qué sabías. Sigue.';
+  } else if(pct >= 50) {
+    rank = '🏛 CIUDADANO CURIOSO\n\nPreguntabas bien. Las respuestas, más o menos.';
+    msg  = 'La aporía es un buen punto de partida.';
+  } else {
+    rank = '🎭 SOFISTA\n\nConvencías sin saber.';
+    msg  = 'Regresa al diálogo. Sin retórica esta vez.';
+  }
+
+  document.getElementById('end-rank').textContent = rank;
+  document.getElementById('end-msg').textContent  = msg;
+  document.getElementById('progress-fill').style.width = '100%';
+}
+
+// ── Input ──
+document.addEventListener('keydown', e => {
+  const activeScreen = document.querySelector('.screen.active').id;
+
+  if(activeScreen === 'screen-title') {
+    restartGame(); return;
+  }
+  if(activeScreen === 'screen-question') {
+    if(!answered) {
+      if(e.key==='a'||e.key==='A'||e.key==='1') selectOpt(0);
+      if(e.key==='b'||e.key==='B'||e.key==='2') selectOpt(1);
+      if(e.key==='c'||e.key==='C'||e.key==='3') selectOpt(2);
+      if(e.key==='d'||e.key==='D'||e.key==='4') selectOpt(3);
+    }
+    if(answered && (e.key===' '||e.key==='Enter'||e.key==='ArrowRight')) {
+      e.preventDefault(); nextQuestion();
+    }
+  }
+  if(activeScreen === 'screen-end') {
+    if(e.key===' '||e.key==='Enter') restartGame();
+  }
+});
+
+// Click feedback-bar or anywhere on question screen to advance
+document.getElementById('feedback-bar').addEventListener('click', () => {
+  if(answered) nextQuestion();
+});
+</script>
+<footer style="font:700 14px/1.4 system-ui,sans-serif;text-align:center;color:#d8d2c4;position:fixed;left:8px;top:6px;z-index:1000;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:4px"><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit">Created by Prof. Dan Mecikovsky</a></footer>
+</body>
+</html>
