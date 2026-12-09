@@ -1,357 +1,1010 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Philosophy, made walkable</title>
-<meta name="description" content="Classroom tools for secondary school philosophy: a complete Descartes unit, a political philosophy module on Hobbes, the Leviathan frontispiece, the role playing game Terra, and standalone lessons on Plato and early modernity.">
-<link rel="canonical" href="https://mecidan-design.github.io/philosophy/">
-<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La pantalla en la mesa · Dan Mecikovsky</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b1e15'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23c4461d'/%3E%3C/svg%3E">
+<meta name="description" content="Bitácora interactiva de Filosofía (5.º año) asistida con IA por Dan Mecikovsky: de las primeras trivias y Umbral hasta Proyecto Terra.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Philosophy, made walkable">
-<meta property="og:description" content="Philosophy lessons students walk through, not memorise. A Descartes unit, a Hobbes module, an escape room and a role playing game. Free, no accounts.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="La pantalla en la mesa · Dan Mecikovsky">
+<meta property="og:description" content="Bitácora interactiva de Filosofía (5.º año) asistida con IA: de las primeras trivias y Umbral hasta Proyecto Terra.">
 <meta property="og:url" content="https://mecidan-design.github.io/philosophy/">
-<meta property="og:image" content="https://mecidan-design.github.io/assets/og.png">
+<meta property="og:image" content="https://mecidan-design.github.io/philosophy/assets/og-portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M5 8h6v5h6v5h-6v6' fill='none' stroke='%238FC7FF' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' transform='translate(3 0)'/%3E%3Cpath d='M17 18h6v-5h4' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' transform='translate(-1 0)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&family=Open+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="cutouts.css">
+<meta name="twitter:title" content="La pantalla en la mesa · Dan Mecikovsky">
+<meta name="twitter:description" content="Bitácora interactiva de Filosofía (5.º año) asistida con IA: de las primeras trivias y Umbral hasta Proyecto Terra.">
+<meta name="twitter:image" content="https://mecidan-design.github.io/philosophy/assets/og-portada.jpg">
 <style>
-  html[data-lang="en"] [data-l="es"],
-  html[data-lang="es"] [data-l="en"]{display:none !important}
-  .hero-grid{display:grid;gap:48px;align-items:center}
-  .stage{margin:0;padding:8px}
-  .stage canvas{width:100%;aspect-ratio:560/340;background:var(--bg)}
-  .stage figcaption{padding:16px;font-size:.875rem;line-height:1.25rem;color:var(--muted)}
-  .note{max-width:680px;font-size:.875rem;line-height:1.25rem;color:var(--muted)}
-  @media(min-width:1024px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-  @media(max-width:420px){.brand{display:none}}
+/* Capa común: escenario, cámara y terminación de papel */
+:root {
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --tinta: #1e1a17;
+  --acento: #c4461d;
+  --acento-pantalla: #f2b35c;
+  --canto: #f6f1e6;
+  --canto-w: 3px;
+  --sombra: rgba(52, 28, 6, .55);
+  --card: #f6f1e6;
+  --card-tinta: #1e1a17;
+  --fondo: #2b1e15;
+  --ui-claro: #f4efe8;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--fondo); color: var(--tinta); font-family: var(--sans); }
+body { overflow-x: hidden; }
+#alto { width: 1px; }
+.ancla { height: 100vh; }
+
+/* tema Estudio */
+.fondo-pared { background: radial-gradient(ellipse 1700px 1100px at 1100px 760px, #93694b, #6a4a34 50%, #3b2a1e 85%); }
+.penumbra { background: radial-gradient(ellipse at 48% 52%, rgba(0, 0, 0, 0) 45%, rgba(52, 28, 10, .45) 100%); }
+.luz { background: radial-gradient(circle at 18% 72%, rgba(255, 214, 150, .16), rgba(255, 200, 130, .05) 35%, transparent 60%); }
+
+/* ---------- escena y cámara ---------- */
+#escena { position: fixed; inset: 0; overflow: hidden; background: var(--fondo); }
+#mundo { position: absolute; left: 0; top: 0; width: 2400px; height: 1500px; transform-origin: 0 0; will-change: transform; }
+.capa { position: absolute; inset: 0; pointer-events: none; }
+.capa > * { pointer-events: auto; }
+.capa > .fondo-pared, .capa > .estante, .capa > .contacto, .capa > .cable, .capa > .pantalla, .capa > .pz.mesa, .capa > .pizarra, .capa > .plaquita { pointer-events: none; }
+.fondo-pared { position: absolute; left: -600px; top: -400px; width: 3600px; height: 2300px; }
+.estante { position: absolute; left: 0; width: 2400px; height: 160px; background: url(assets/estante.png) no-repeat 0 0 / 2400px 160px;
+  filter: drop-shadow(0 18px 14px var(--sombra)); }
+
+/* ---------- piezas ---------- */
+.pz { position: absolute; display: block; padding: 0; border: 0; background: none; }
+.pz img { display: block; height: 100%; width: auto; }
+.pz.mesa img { filter: drop-shadow(0 -6px 10px rgba(40, 20, 4, .35)); }
+.pj { cursor: pointer; }
+.pj:focus-visible { outline: 4px solid var(--acento); outline-offset: 6px; }
+.pj:hover img { transform: translateY(-6px); transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.contacto { position: absolute; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(38, 18, 2, .55), rgba(38, 18, 2, .25) 55%, transparent); }
+
+/* láminas pegadas en la pared */
+.lamina { position: absolute; background: var(--canto); padding: 9px;
+  box-shadow: 0 16px 22px -8px var(--sombra), 0 2px 3px rgba(0, 0, 0, .25); }
+.lamina img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lamina::before { content: ""; position: absolute; top: -14px; left: 50%; width: 92px; height: 28px; margin-left: -46px;
+  background: rgba(233, 220, 184, .85); transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+
+/* pantallas */
+.pantalla { position: absolute; overflow: hidden; background: #0e0c0b; }
+.pantalla img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cursor { animation: titila 1.05s steps(1) infinite; }
+@keyframes titila { 50% { opacity: 0; } }
+
+/* pantalla del celular: invitación de contacto */
+.pantalla-cel { background: #1e1814; }
+.cel-mail { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px 10px; text-align: center; background: #211a15; color: #f4efe8; }
+.cel-mail .ico { font: 400 34px/1 var(--sans); color: var(--acento-pantalla, #f2b35c); }
+.cel-mail b { font: 700 18px/1.15 var(--sans); letter-spacing: -.01em; color: #f4efe8; }
+.cel-mail span { font: 600 11px/1.2 var(--mono); color: #d4c4ae; letter-spacing: .04em; text-transform: lowercase; }
+
+/* el punto que viaja */
+.punto { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  background: var(--acento); box-shadow: 3px 6px 6px var(--sombra); pointer-events: none;
+  transition: left .9s cubic-bezier(.16, 1, .3, 1), top .9s cubic-bezier(.65, 0, .35, 1); }
+
+/* globo de historieta */
+.globo { position: absolute; width: 300px; pointer-events: none; z-index: 5; transform-origin: 54px calc(100% + 36px); }
+.globo a { pointer-events: auto; display: inline-block; margin-top: 4px; padding: 4px 6px; font: 600 15px/1.2 var(--mono); color: var(--acento); }
+.globo small { display: block; margin-top: 4px; font: 600 13px/1.2 var(--mono); color: #6a4a34; }
+.globo svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; display: block; }
+.globo b { display: block; font: 700 17px/1.2 var(--sans); }
+.globo span { display: block; font: italic 400 18px/1.25 var(--serif); }
+.globo .cuerpo { position: relative; background: #fff; border: 4px solid #1e1e23; border-radius: 46px / 40px; }
+.globo .cuerpo::before { content: ""; position: absolute; inset: -4px; transform: translate(9px, 9px); z-index: -1; border-radius: inherit;
+  background: radial-gradient(circle, #1e1e23 1.6px, transparent 1.9px) 0 0 / 6px 6px; }
+.globo .cuerpo p { position: static; padding: 14px 24px 14px; text-align: center; color: #1e1e23; }
+.globo .cola { position: absolute; top: auto; left: 46px; bottom: -36px; width: 46px; height: 40px; overflow: visible; }
+.globo.grande { transform: scale(1.7); }
+
+.luz, .penumbra { position: fixed; inset: 0; pointer-events: none; }
+
+/* ---------- capa de papel encima de todo ---------- */
+.fibra { position: fixed; inset: 0; pointer-events: none; opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='1641'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .38 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+
+/* ---------- interfaz ---------- */
+#panel { position: fixed; left: 40px; bottom: 44px; max-width: 440px; padding: 22px 26px 24px;
+  background: var(--card); color: var(--card-tinta); box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .55);
+  opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .5s cubic-bezier(.16, 1, .3, 1); }
+#panel.visible { opacity: 1; transform: none; }
+#panel .hash { font: 600 16px/1 var(--mono); color: var(--acento-texto, var(--acento)); margin-bottom: 10px; letter-spacing: .02em; }
+#panel h2 { font: 700 34px/1.12 var(--sans); letter-spacing: -.015em; }
+#panel h2 em { font: italic 400 1.1em/1 var(--serif); color: var(--acento-texto, var(--acento)); letter-spacing: 0; }
+#panel p:not(.hash) { font: 400 18px/1.4 var(--sans); margin-top: 10px; }
+.barra { position: fixed; top: 18px; right: 18px; display: flex; gap: 10px; align-items: center; }
+#mirar { min-width: 44px; min-height: 44px; padding: 0 18px; border: 0; cursor: pointer;
+  font: 600 16px/1 var(--mono); background: var(--card); color: var(--card-tinta); box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5); }
+#mirar:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+#cuenta { font: 600 16px/1 var(--mono); color: var(--ui-claro, #f4efe8); padding: 8px 10px; background: rgba(30, 22, 16, .82); }
+.marca { position: fixed; top: 22px; left: 24px; font: 600 16px/1 var(--mono); color: var(--ui-claro, #f4efe8); background: rgba(30, 22, 16, .82); padding: 8px 10px; }
+footer { position: fixed; right: 16px; bottom: 10px; font: 400 14px/1 var(--sans); color: var(--ui-claro, #f4efe8); opacity: .85; }
+footer a { color: inherit; text-decoration: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 699px) {
+  #panel { left: 12px; right: 12px; bottom: 40px; max-width: none; padding: 16px 18px 18px; }
+  #panel h2 { font-size: 26px; }
+  #panel p:not(.hash) { font-size: 16px; }
+  .marca { display: none; }
+  .barra { top: 12px; right: 12px; }
+  footer { left: 12px; right: auto; bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #panel, .punto, .pj:hover img { transition: none; }
+  .cursor { animation: none; }
+}
+
+/* ---------- lo que se puede tocar ---------- */
+.clic { cursor: pointer; }
+a.pz, button.pz, .lamina { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+a.pz:hover, button.pz:hover, a.pz:focus-visible, button.pz:focus-visible { transform: translateY(-5px); }
+.lamina:hover, .lamina:focus-visible { transform: rotate(0deg) scale(1.03) !important; }
+a.pz:focus-visible, button.pz:focus-visible, .lamina:focus-visible { outline: 4px solid var(--acento); outline-offset: 6px; }
+.rotulo { position: absolute; left: 14px; bottom: -18px; transform: rotate(1.5deg); white-space: nowrap;
+  padding: 5px 10px; background: #fbf8f2; color: #1e1a17; font: 600 15px/1 var(--mono); box-shadow: 0 4px 8px var(--sombra); }
+
+/* la pizarra: los pasos y el cuadro con la bitácora */
+.tablero { position: absolute; left: 666px; top: 424px; width: 1068px; height: 216px; color: #263a7a; }
+.pasos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 26px; height: 100%; align-content: start; }
+.paso-q { grid-column: 1 / -1; }
+.paso { display: block; width: 100%; text-align: left; border: 0; border-top: 3px solid currentColor; background: none; color: inherit;
+  padding: 4px 4px 2px; cursor: pointer; font: inherit; min-height: 44px; }
+.paso b { display: block; font: 600 14px/1.2 var(--mono); }
+.paso span { display: block; font: 600 22px/1.15 var(--sans); }
+.paso-q .paso { border: 0; padding: 0; min-height: 36px; }
+.paso-q .paso span { font: italic 400 28px/1.1 var(--serif); color: #a3271b; }
+.paso:hover span, .paso.activo span { color: var(--acento); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.paso:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.tablero.abierto .pasos { display: flex; flex-direction: column; gap: 0; width: 31%; }
+.tablero.abierto .paso { border-top-width: 1px; padding: 2px 0; min-height: 0; }
+.tablero.abierto .paso b { display: none; }
+.tablero.abierto .paso span, .tablero.abierto .paso-q .paso span { font: 600 14px/1.18 var(--sans); }
+.cuadro { position: absolute; left: 34%; top: -14px; width: 67%; padding: 16px 44px 18px 20px;
+  background: #fbf8f2; color: #1e1a17; box-shadow: 0 14px 22px -8px var(--sombra), 0 0 0 1px rgba(0, 0, 0, .08);
+  animation: aparece .35s cubic-bezier(.16, 1, .3, 1); }
+.cuadro h3, #hoja h3 { font: 700 22px/1.15 var(--sans); margin: 2px 0 8px; }
+.cuadro p, #hoja p { font: 400 15px/1.42 var(--sans); }
+.cuadro p + p, #hoja p + p { margin-top: 6px; }
+.cuadro-f { font: 600 13px/1 var(--mono) !important; color: var(--acento); letter-spacing: .02em; }
+.cerrar { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; cursor: pointer;
+  font: 400 30px/1 var(--sans); color: #1e1a17; }
+.cerrar:focus-visible { outline: 3px solid var(--acento); }
+@keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* hoja de lectura en pantalla (celular) */
+#hoja { position: fixed; left: 10px; right: 10px; bottom: 10px; max-height: 70vh; overflow: auto; z-index: 20;
+  padding: 18px 52px 20px 18px; background: #fbf8f2; color: #1e1a17; box-shadow: 0 -10px 30px rgba(0, 0, 0, .45);
+  animation: aparece .35s cubic-bezier(.16, 1, .3, 1); }
+#hoja p { font-size: 16px; }
+#hoja h4 { font: 600 14px/1 var(--mono); color: var(--acento); margin: 12px 0 4px; }
+#hoja ul, .ficha ul { list-style: none; padding: 0; }
+#hoja li a, .ficha li a { display: block; padding: 10px 0; min-height: 44px; color: #1e1a17; font: 600 16px/1.3 var(--sans); }
+
+/* cable monitor–laptop */
+.cable { position: absolute; left: 0; top: 0; width: 2400px; height: 1500px; pointer-events: none; overflow: visible; }
+.cable path { fill: none; stroke-linecap: round; }
+.cable .canto { stroke: var(--canto); stroke-width: 11; }
+.cable .cuerda { stroke: #1a1512; stroke-width: 6; filter: drop-shadow(3px 5px 3px rgba(40, 20, 4, .5)); }
+
+/* laptop: despliegue animado */
+.term { height: 100%; padding: 10px 14px; background: #171312; color: #e6e7e4; font: 400 11.5px/1.32 var(--mono); overflow: hidden; }
+.term.reposo { font-size: 20px; line-height: 1.4; display: flex; flex-direction: column; justify-content: center; }
+.term.reposo p:first-child { color: var(--acento-pantalla, #f2b35c); }
+.term .h { color: var(--acento-pantalla, #f2b35c); margin-top: 4px; }
+.term .h:first-child { margin-top: 0; }
+.term.despliegue { column-count: 2; column-gap: 16px; column-fill: auto; padding: 10px 12px; }
+.term.despliegue .h { break-after: avoid; }
+.despliegue p { opacity: 0; animation: teclea .35s steps(8) forwards; }
+@keyframes teclea { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.despliegue .cursor { animation: teclea .35s steps(8) forwards, titila 1.05s steps(1) infinite .4s; }
+
+/* libros: lomos con su autor y fichas con las clases */
+.lomo { position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 8px; overflow: hidden;
+  color: #1e1a17; white-space: nowrap; }
+.lomo b { font: 700 15px/1 var(--sans); }
+.lomo i { font: italic 400 14px/1 var(--serif); }
+.libro-btn { position: absolute; border: 0; background: none; cursor: pointer; padding: 0; }
+.libro-btn:hover { background: rgba(255, 220, 160, .12); }
+.libro-btn:focus-visible { outline: 3px solid var(--acento); }
+.ficha { position: absolute; width: 320px; padding: 14px 44px 14px 16px; background: #fbf8f2; color: #1e1a17; z-index: 6;
+  box-shadow: 0 14px 22px -8px var(--sombra); animation: aparece .3s cubic-bezier(.16, 1, .3, 1); }
+.ficha h3 { font: 700 20px/1.15 var(--sans); margin: 2px 0 6px; }
+.ficha p { font: 400 14px/1.4 var(--sans); }
+.ficha li a { font-size: 15px; padding: 6px 0; min-height: 0; }
+
+/* anotador: texto sobre los renglones y página que vuela */
+.nota { position: absolute; text-align: left; color: #24316e; font-family: var(--serif); font-style: italic; pointer-events: none; }
+.nota b { display: block; font: 700 1em/inherit var(--mono); font-style: normal; color: #a3271b; }
+.nota span { display: block; }
+.nota em { display: block; font: 400 .8em/inherit var(--mono); font-style: normal; color: #8d7766; }
+.nota small { display: block; font: 400 .8em/inherit var(--sans); font-style: normal; color: #6a4a34; }
+.hoja-vuela { position: absolute; inset: 4% 26% 3% 3%; background: #f7f4ee; transform-origin: 50% 0;
+  animation: vuela .65s cubic-bezier(.65, 0, .35, 1) forwards; pointer-events: none; box-shadow: 0 6px 10px var(--sombra); }
+.hoja-vuela .nota { left: 2% !important; }
+@keyframes vuela { to { transform: perspective(900px) rotateX(-100deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .despliegue p, .despliegue .cursor { animation: none; opacity: 1; }
+  .hoja-vuela { display: none; }
+  .cuadro, #hoja, .ficha { animation: none; }
+}
+
+/* plaquitas del estante */
+.plaquita { position: absolute; transform: translateX(-50%) rotate(-1deg); white-space: nowrap; padding: 5px 10px;
+  background: #fbf8f2; color: #1e1a17; font: 600 14px/1 var(--mono); box-shadow: 0 5px 8px var(--sombra); }
+.plaquita::before { content: ""; position: absolute; left: 50%; top: -22px; width: 2px; height: 22px; background: #3d3737; }
+
+/* la lámpara apagada */
+.luz, .penumbra { transition: opacity .6s, background .6s; }
+body.apagada .luz { opacity: 0; }
+body.apagada .penumbra { background: radial-gradient(ellipse at 55% 55%, rgba(40, 22, 10, .55), rgba(18, 10, 5, .82)) !important; }
+
+/* pasos de la línea en el panel (celular) */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips button { min-height: 44px; padding: 6px 10px; border: 1px solid #263a7a; background: #fbf8f2; color: #263a7a;
+  font: 600 14px/1.15 var(--sans); cursor: pointer; text-align: left; }
+.chips button:focus-visible { outline: 3px solid var(--acento); }
+
+/* variantes del cartel */
+#panel.chico { max-width: 380px; padding: 14px 18px 16px; }
+#panel.chico h2 { font-size: 24px; }
+#panel.chico p:not(.hash) { font-size: 16px; margin-top: 6px; }
+.volver { margin-top: 12px; min-height: 44px; padding: 0 16px; border: 0; cursor: pointer; background: var(--acento); color: #fbf8f2;
+  font: 600 16px/1 var(--mono); }
+.volver:focus-visible { outline: 3px solid var(--card-tinta); outline-offset: 2px; }
+@media (min-width: 700px) { #panel.arriba { top: 70px; bottom: auto; } }
+#panel.menor { max-width: 306px; padding: 10px 13px 12px; }
+#panel.menor .hash { font-size: 14px; margin-bottom: 6px; }
+#panel.menor h2 { font-size: 17px; }
+#panel.menor .volver { font-size: 14px; margin-top: 8px; }
+@media (min-width: 700px) { #panel.arriba.callado { opacity: 0; pointer-events: none; } }
+@media (min-width: 700px) { #panel.arriba.derecha { left: auto; right: 40px; } }
+@media (min-width: 700px) { #panel.chico.ancho { max-width: 600px; } }
+
+/* video del monitor */
+.pantalla-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0e0c0b; display: none; }
+.pantalla-video.sonando video { display: block; }
+.pantalla-video .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 18px/1.2 var(--sans); color: #f4efe8; background: rgba(23, 19, 18, .45); }
+.pantalla-video.sonando .play { display: none; }
+.toque-pantalla { position: absolute; border: 0; background: none; cursor: pointer; padding: 0; }
+.toque-pantalla:focus-visible { outline: 3px solid var(--acento); }
+.controles { position: absolute; height: 40px; display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  background: rgba(23, 19, 18, .82); opacity: 0; pointer-events: none !important; transition: opacity .3s; }
+.controles.activa { opacity: 1; pointer-events: auto !important; }
+.controles button { width: 32px; height: 32px; border: 0; background: #f4efe8; color: #1e1a17; cursor: pointer; font: 600 14px/1 var(--sans); }
+.controles button:focus-visible, .controles input:focus-visible { outline: 3px solid var(--acento); }
+.controles input { flex: 1; min-width: 0; accent-color: var(--acento); }
+
+/* señales para descubrir lo que se toca */
+@keyframes brillo { 0%, 100% { filter: none; } 25%, 75% { filter: drop-shadow(0 0 14px rgba(255, 214, 150, .95)) drop-shadow(0 0 4px rgba(255, 240, 200, .9)); } 50% { filter: none; } }
+@keyframes brillo-marco { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 214, 150, 0); } 25%, 75% { box-shadow: 0 0 0 4px rgba(255, 214, 150, .95), 0 0 18px 4px rgba(255, 214, 150, .6); } 50% { box-shadow: 0 0 0 0 rgba(255, 214, 150, 0); } }
+.brilla img { animation: brillo 2.4s ease-in-out; }
+.lamina.brilla { animation: brillo 2.4s ease-in-out; }
+.brilla-marco { animation: brillo-marco 2.4s ease-in-out; }
+.doblez { position: absolute; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 6% 6% 0; color: #a3271b;
+  background: linear-gradient(135deg, transparent 50%, #e9e2d2 50%, #d8cfbb 100%); box-shadow: -2px -2px 4px rgba(52, 28, 6, .25);
+  font-family: var(--sans); font-weight: 700; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .brilla img, .lamina.brilla, .brilla-marco { animation: none; } }
 </style>
-<script>document.documentElement.className+=' js';try{if(localStorage.getItem('site-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 </head>
-<body id="top">
-<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="es">Saltar al contenido</span></a>
+<body class="estudio">
+<div id="escena"><div id="mundo"></div></div>
+<div class="fibra"></div>
+<p class="marca">## la-pantalla-en-la-mesa.md</p>
+<div class="barra"><span id="cuenta"></span><button id="mirar" type="button" aria-pressed="false">mirar ▸</button></div>
+<div id="panel" aria-live="polite"></div>
+<div id="hoja" hidden></div>
+<article id="leer" class="sr"></article>
+<div id="alto"></div>
+<footer><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener">Created by Prof. Dan Mecikovsky</a></footer>
+<script>
+window.TEMA = { nombre: 'estudio' };
+window.MEDIDAS = {"figurita-aristoteles":{"w":554,"h":760,"bb":[78,78,475,682]},"figurita-hobbes":{"w":448,"h":760,"bb":[78,78,370,682]},"figurita-laques":{"w":402,"h":760,"bb":[88,86,314,675]},"figurita-lechuza":{"w":724,"h":760,"bb":[105,103,619,662]},"figurita-nicias":{"w":382,"h":760,"bb":[88,86,294,673]},"figurita-rousseau":{"w":428,"h":760,"bb":[79,78,349,682]},"objeto-anotador":{"w":1160,"h":920,"bb":[102,107,1009,826]},"objeto-celular":{"w":720,"h":1160,"bb":[103,83,617,1081],"hueco":[168,168,556,936]},"objeto-lampara":{"w":920,"h":1160,"bb":[99,228,775,1066]},"objeto-laptop":{"w":1160,"h":840,"bb":[92,95,1068,756],"hueco":[228,144,932,564]},"objeto-libros-6":{"w":1160,"h":920,"bb":[95,91,1067,829]},"objeto-mate":{"w":1160,"h":1260,"bb":[163,103,1039,1171]},"objeto-mesa":{"w":2400,"h":560,"bb":[0,11,2400,560]},"objeto-monitor":{"w":1160,"h":1000,"bb":[91,93,1069,910],"hueco":[184,184,980,620]},"objeto-pizarra":{"w":2560,"h":780,"bb":[87,90,2476,686]},"personaje-cyborgs-reposo":{"w":542,"h":1360,"bb":[84,84,457,1275]},"personaje-fangs-reposo":{"w":748,"h":1360,"bb":[85,85,664,1275]},"personaje-genio-maligno-reposo":{"w":780,"h":1360,"bb":[197,93,582,1271]},"personaje-heraclito-reposo":{"w":680,"h":1360,"bb":[113,101,602,1259]},"personaje-humanos-reposo":{"w":718,"h":1360,"bb":[87,86,628,1275]},"personaje-leviatan-reposo":{"w":908,"h":1360,"bb":[85,87,819,1275]},"personaje-meditador-reposo":{"w":720,"h":1360,"bb":[177,99,565,1247]},"personaje-meditador-sospecha-der":{"w":720,"h":1360,"bb":[177,99,565,1247]},"personaje-meditador-sospecha-frente":{"w":720,"h":1360,"bb":[177,99,565,1247]},"personaje-meditador-sospecha-izq":{"w":720,"h":1360,"bb":[177,99,565,1247]},"personaje-platon-reposo":{"w":1080,"h":1360,"bb":[173,136,908,1259]},"personaje-socrates-reposo":{"w":680,"h":1360,"bb":[113,101,567,1259]},"personaje-zenon-reposo":{"w":680,"h":1360,"bb":[113,101,602,1259]}};
+window.FRASES = {
+ "Sócrates": [
+  "No escribí nada y me citan todos. La máquina escribe todo y no la cita nadie.",
+  "Tres turnos preguntándole al modelo qué sabe. Siempre sabe. Me preocupa.",
+  "Una vida sin examen no vale la pena. Un examen hecho por el chat, tampoco."
+ ],
+ "Platón": [
+  "Sombras en la pared, sombras en la pantalla. Y ahora sombras en el lenguaje.",
+  "Desconfiaba de las copias de copias. Ahora entrenan modelos con eso y le llaman verdad.",
+  "Salí de la caverna y afuera había otra pantalla."
+ ],
+ "Nicias": [
+  "Valor es saber qué temer. El modelo lo sabe todo y no se anima a nada.",
+  "Mi definición creció hasta abarcar todo y se murió. Como un prompt de tres páginas.",
+  "Si el valor es ciencia, entrenen un modelo valiente. Yo miro desde una distancia prudente."
+ ],
+ "Laques": [
+  "Dos padres nos consultaron cómo educar a sus hijos. Hoy consultan al chat, que nos leyó.",
+  "Sócrates me dejó sin respuesta y me la banqué. Hoy cualquier chat te da la razón al toque.",
+  "Constancia del alma: seguir leyendo cuando la máquina ya te hizo el resumen."
+ ],
+ "El meditador": [
+  "Yo soy, yo existo, cada vez que lo pienso. El modelo, ¿cada vez que alguien le escribe?",
+  "La cera pasó por el fuego y sigue siendo cera. Mi texto pasó por la IA. ¿Sigue siendo mío?",
+  "Seis pisos derribando certezas. Lo difícil fue no pedirle al chat que me diera una."
+ ],
+ "El genio maligno": [
+  "Antes me costaba engañarte. Ahora te armo una cita falsa con fuente, página y todo.",
+  "Sin cara, voz amable, responde todo con seguridad. No, no soy yo. Pero me halaga.",
+  "Me acusan de fabricar un mundo entero. Hoy se hace con un prompt y nadie dice maligno."
+ ],
+ "El Leviatán": [
+  "Mi cuerpo está hecho de personas. El de la IA también, pero a ellas nadie les preguntó.",
+  "Todos cedieron algo para que yo decidiera. Con la IA cedimos todo sin leer el contrato.",
+  "Me llamaron dios mortal. Lo nuevo no es dios, no se muere y no firmó ningún pacto."
+ ],
+ "Últimos Humanos": [
+  "La voluntad general no se delega. Ni en un representante ni en un modelo de lenguaje.",
+  "El primero que cercó un terreno arruinó todo. Ahora cercan datos y les dicen nube.",
+  "Le preguntamos a la máquina y después nos sentamos en ronda a ver si tenía razón."
+ ],
+ "Rousseau": [
+  "El hombre nace libre y en todas partes está logueado.",
+  "Me ganaba la vida copiando partituras. Ahora copia la máquina, y gratis. Me ofende.",
+  "Quería que Emilio aprendiera de las cosas, no de los libros. Imaginate de un chat."
+ ],
+ "Fangs": [
+  "Ya somos mitad máquina. El problema nunca fue el implante: es quién manda sobre él.",
+  "Cerrás la casa con llave y el celular con huella. ¿Y me decís que confiás en la gente?",
+  "Sin poder común, la vida es breve. Con implantes sin soporte técnico, más breve todavía."
+ ],
+ "Hobbes": [
+  "La autoridad, no la verdad, hace la ley. Se nota que el algoritmo leyó mi libro.",
+  "Abrí mi libro con autómatas y un hombre artificial. Recién ahora me prestan atención.",
+  "El súbdito es autor de lo que hace el soberano. Si el modelo actúa por vos, ¿quién firma?"
+ ],
+ "Cyborgs": [
+  "Somos políticos porque hablamos. ¿Una máquina que habla en una plaza digital es ciudadana digital?",
+  "Un joven puede ser genio en geometría y no ser prudente: le falta vida. La máquina, igual.",
+  "Gobernar para uno mismo es desvío. Un algoritmo que te retiene, ¿para quién gobierna?"
+ ],
+ "Aristóteles": [
+  "Clasifiqué cientos de animales. Me traen uno que habla, no come y no duerme. ¿Dónde va?",
+  "La virtud se hace haciendo. Nadie se vuelve lector pidiendo resúmenes.",
+  "Entre no usar nunca IA y usarla para todo hay un punto medio. Encontrarlo no se delega."
+ ],
+ "El búho de Minerva": [
+  "Levanto vuelo al anochecer. Con lo que pasó este año, llego a entenderlo para marzo.",
+  "La IA contesta al instante. Yo llego tarde, cuando ya pasó todo. Por eso me creen.",
+  "Agua a ochenta grados: si hierve, quema la yerba. Las respuestas instantáneas, igual."
+ ],
+ "Heráclito": [
+  "No te bañás dos veces en el mismo río. Ni el chat te contesta dos veces lo mismo.",
+  "Dije que todo es fuego. Los servidores me tomaron demasiado en serio.",
+  "La guerra es padre de todo. Humano contra máquina: ya veremos qué hijo sale."
+ ],
+ "Zenón": [
+  "Probé que Aquiles nunca alcanza a la tortuga. A la máquina nadie le avisó.",
+  "La flecha está quieta en cada instante. El chat avanza de a una palabra. Y llega. ¿Adónde?",
+  "Pedí el resumen del resumen, y el de ese. Infinitas mitades: nunca llegué al libro."
+ ]
+};
+(function () {
+  'use strict';
+  var PZ = 'assets/piezas/';
+  function margen(n) { return n === 'objeto-mesa' ? 0 : 80; }
+  var TERRA = 'assets/terra/';
+  var PORTADAS = 'assets/portadas/';
+  var VIDEO_TERRA = 'assets/video/terra-v3-16x9.mp4';
+  var M = window.MEDIDAS || {};
+  var T = window.TEMA || {};
+  var W = 2400;
+  var URL_TERRA = 'https://proyect-terra.web.app';
+  var URL_EDIFICIO = 'https://mecidan-design.github.io/el-edificio/';
+  var MAIL_ASUNTO = 'Interés en tus trabajos';
+  var MAIL_CUERPO = 'Hola Dan: vi tu bitácora "La pantalla en la mesa" y me interesan tus trabajos. Me gustaría contactarte para trabajar juntos o saber más al respecto. Saludos,';
+  var URL_MAIL = 'mailto:meci.dan@gmail.com?subject=' + encodeURIComponent(MAIL_ASUNTO) + '&body=' + encodeURIComponent(MAIL_CUERPO);
+  function yt(id) { return 'https://www.youtube.com/watch?v=' + id; }
 
-<div class="nav">
-  <div class="pill">
-    <a class="brand" href="../" aria-label="Dan M. Mecikovsky, portfolio home">Dan M. Mecikovsky</a>
-    <div class="lang" role="group" aria-label="Language / Idioma">
-      <button type="button" data-set="es" aria-pressed="false">ES</button>
-      <button type="button" data-set="en" aria-pressed="true">EN</button>
-    </div>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr">Menu</b></button>
-  </div>
-</div>
+  /* ---------- el mundo ---------- */
+  var mundo = document.getElementById('mundo');
+  var capas = {};
+  ['pared', 'mesa', 'frente'].forEach(function (n) {
+    var c = document.createElement('div'); c.className = 'capa capa-' + n; mundo.appendChild(c); capas[n] = c;
+  });
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function img(src) {
+    var i = new Image(); i.alt = ''; i.draggable = false; i.src = src; return i;
+  }
 
-<nav class="menu" id="menu" aria-label="Main">
-  <ul>
-    <li><a href="../"><span data-l="en">Portfolio home</span><span data-l="es">Inicio del portfolio</span></a></li>
-    <li><a href="./" aria-current="page"><span data-l="en">Philosophy collection</span><span data-l="es">Colección de filosofía</span></a></li>
-    <li><a href="terra/">Proyecto Terra</a></li>
-    <li><a href="#descartes"><span data-l="en">Descartes unit</span><span data-l="es">Unidad de Descartes</span></a></li>
-    <li><a href="#politica"><span data-l="en">Political philosophy</span><span data-l="es">Filosofía política</span></a></li>
-    <li><a href="#sueltas"><span data-l="en">Single lessons</span><span data-l="es">Clases sueltas</span></a></li>
-    <li><a href="#faq"><span data-l="en">Questions</span><span data-l="es">Preguntas</span></a></li>
-  </ul>
-</nav>
+  function pieza(capa, nombre, x, bottom, h, cls, tag) {
+    var d = el(tag || 'div', 'pz ' + (cls || ''));
+    var m = M[nombre], pd = margen(nombre);
+    if (m) {
+      var kk = h / (m.h - 2 * pd);
+      d.style.left = (x - pd * kk) + 'px'; d.style.top = (bottom - h - pd * kk) + 'px';
+      d.style.height = (m.h * kk) + 'px'; d.style.width = (m.w * kk) + 'px';
+    } else { d.style.left = x + 'px'; d.style.top = (bottom - h) + 'px'; d.style.height = h + 'px'; }
+    d.appendChild(img(PZ + nombre + '.png'));
+    capas[capa].appendChild(d);
+    return d;
+  }
+  function k(nombre, h) { return h / (M[nombre].h - 2 * margen(nombre)); }
+  function sombra(capa, cx, y, w) {
+    var s = el('div', 'contacto');
+    s.style.left = (cx - w / 2) + 'px'; s.style.top = (y - w * 0.07) + 'px';
+    s.style.width = w + 'px'; s.style.height = (w * 0.14) + 'px';
+    capas[capa].appendChild(s);
+  }
+  function enlace(e, url, etiqueta) {
+    e.href = url; e.target = '_blank'; e.rel = 'noopener'; e.setAttribute('aria-label', etiqueta);
+  }
+  function lamina(src, x, y, w, h, rot, url, etiqueta, rotulo) {
+    var d = el('a', 'lamina clic');
+    d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;transform:rotate(' + rot + 'deg)';
+    d.appendChild(img(src));
+    d.appendChild(el('span', 'rotulo', rotulo));
+    enlace(d, url, etiqueta);
+    capas.pared.appendChild(d);
+    return d;
+  }
 
-<main id="main">
+  /* pared y estante */
+  capas.pared.appendChild(el('div', 'fondo-pared'));
+  var EST_Y = 336;
+  var est = el('div', 'estante'); est.style.top = (EST_Y - 8) + 'px'; capas.pared.appendChild(est);
 
-  <!-- HERO -->
-  <header class="hero cut-host">
+  /* ---------- la pizarra ---------- */
+  var PASOS = [
+    { f: '', t: '¿Qué hace legítimo al poder?', p: ['¿Qué hace legítimo al poder? Así abre la unidad de filosofía política que doy en un quinto año de Master College, escuela secundaria de CABA. Proyecto Terra online es su cierre y, para mí, la consumación de esta diplomatura. Terra no es un jueguito de filosofía: es una unidad de seis a ocho semanas, con exposición, lectura de tres guías, juego y vuelta. Pasar la palabra filosófica por el cuerpo y el juego es el recorrido completo.'] },
+    { f: 'marzo a julio', t: 'La pregunta', p: ['Terra nació en papel en el 2018 como parte de las prácticas de pedagogía especial para la carrera del profesorado en filosofía. Originalmente estaba pensado para ser una sesión de rol situada en aula y sin dispositivos electrónicos. Este año decidí retomar la idea y darle una vuelta de tuerca. Hubo varias versiones hasta encontrar la versión final. En marzo lo pensé como un juego de rol de ocho sesiones.'] },
+    { f: 'julio → 15/10', t: 'La IA sale del aula', p: ['En julio pasó a dos apps que opera el docente, y en un piloto una facción la jugaba Claude en vivo. Lo dejé. Pesó la clase de Flavia Costa, que ubica la educación entre los usos de alto riesgo de la IA (Costa, 2026a), y las ganas de generar contenidos con IA sin que lxs estudiantes la usaran de forma directa.'] },
+    { f: '5 al 15/10', t: 'Curar la fuente', p: ['NotebookLM confeccionó las tres guías en octubre, a partir del recorte de temas y capítulos de cada autor que le pedí yo. Esas semanas, Ferrarelli le puso nombre a ese modo de trabajo, el acoplamiento: usar la IA «para todo menos para que lea y escriba por nosotros» (Ferrarelli, 2026a, 0:19:01), porque «somos nosotros quienes leemos antes» (Ferrarelli, 2026c, 0:33:03). Las guías son la única fuente filosófica del juego.'] },
+    { f: '15/10', t: 'El cuerpo en la mesa', p: ['Terra online es la versión definitiva, nace sin IA en vivo: las guías de estudio están generadas de antemano por NotebookLM y revisadas por mí. El cuerpo se queda en la mesa: tres estudiantes por notebook discuten en voz alta. La notebook es lo público; el celular, lo privado, donde cada uno decide en secreto si cumple el pacto o lo rompe. Ferrarelli (2026b) citó un informe del MIT: lxs estudiantes dejan de estudiar con otros porque le preguntan a la IA. Terra los sienta juntos.'] },
+    { f: '17 al 24/10', t: 'Una mirada propia', p: ['Con la imagen, primero mi recorte: referencias propias y una editorial antes de cualquier prompt. Angresano nos había pedido buscarlas «para evitar los lugares comunes y construir una mirada propia» (Angresano, 2026a, 0:22:02). Aun así, el 24 de octubre rechacé las láminas por «muy Slop y poco diverso», y salió un casting nuevo.'] },
+    { f: '18 al 31/10', t: 'Un equipo y una sala', p: ['Cada agente tiene un oficio y una única fuente de verdad: el filósofo etiqueta todo desde las guías. Aprendí a hacer skills que armé desde el proyecto. La sala de control nació el 25 de octubre porque me perdía en todo lo que había que hacer: un HTML con el plan, las tareas y las decisiones.'] },
+    { f: '31/10 al 3/11', t: 'Vigilar a la máquina', p: ['El momento crítico fue el 31 de octubre. Un revisor externo, un agente con contexto limpio, jugó Terra y dijo que «el índice mide intuición más que lectura». Respondí con un principio rector, «cada jugador parte de su autor», y con un ajuste filosófico. El 3 de noviembre, Mónaco y Sganga (2026) le dieron nombre a lo que yo venía haciendo: vigilancia epistemológica.'] },
+    { f: '5/11', t: 'La clase y la vuelta', p: ['Terra se jugó en una clase de 50 minutos, en cinco mesas, 24 estudiantes en total. Tres llegaron al final; las otras dos perecieron en el juego. De las nueve sociedades que terminaron, cuatro cumplieron su objetivo. La coherencia promedió 50 %, de 38 a 57 %: deja ver cuánto falta leer. Hubo tres finales: <i>El pacto roto</i>, <i>La red manda</i> y <i>Los que quedaron</i>.'] },
+    { f: '6 al 28/11', t: 'Contar cómo se hizo', p: ['Para docentes e instituciones que no conocen Terra hice un video y un reel que cuentan la construcción como una hibridación: diseño y criterio humano, construcción con IA.', 'Costa lo pide para el uso cotidiano: «sea transparente, diga de dónde lo sacó, qué hizo con él» (Costa, 2026a, 0:21:00). Esta bitácora intenta eso, y es co-escrita: un agente la armó con los registros del proyecto, lo trabajado, los logs de ida y vuelta, y yo la edité.'] }
+  ];
+  var PIZ_H = 300, PIZ_X = 620, PIZ_B = 700;
+  pieza('pared', 'objeto-pizarra', PIZ_X, PIZ_B, PIZ_H, 'pizarra');
+  var tablero = el('div', 'tablero');
+  var lista = el('ol', 'pasos');
+  PASOS.forEach(function (p, i) {
+    var li = el('li', i === 0 ? 'paso-q' : '');
+    var b = el('button', 'paso', (p.f ? '<b>' + p.f + '</b>' : '') + '<span>' + p.t + '</span>');
+    b.type = 'button'; b.dataset.i = i;
+    li.appendChild(b); lista.appendChild(li);
+  });
+  tablero.appendChild(lista);
+  var cuadro = el('section', 'cuadro'); cuadro.hidden = true;
+  cuadro.setAttribute('aria-live', 'polite');
+  tablero.appendChild(cuadro);
+  capas.pared.appendChild(tablero);
 
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 class="display rv" data-d="80">
-          <span data-l="en">Philosophy lessons students walk through, not memorise.</span>
-          <span data-l="es">Filosofía que los alumnos recorren, no memorizan.</span>
-        </h1>
-        <p class="sub rv" data-d="160" data-l="en">A complete Descartes unit, a Hobbes module and standalone lessons for fifth year secondary philosophy in Buenos Aires. The same text comes back read, simulated, argued and played. Everything is in Spanish, and most pieces run in a school browser with no accounts.</p>
-        <p class="sub rv" data-d="160" data-l="es">Una unidad completa de Descartes, un módulo de Hobbes y clases sueltas para Filosofía de 5.º año del secundario, en Buenos Aires. El mismo texto vuelve leído, simulado, discutido y jugado. Todo está en español y casi todas las piezas corren en el navegador de una escuela, sin cuentas.</p>
-        <div class="actions rv" data-d="240">
-          <a class="btn btn-primary" href="descartes/"><span data-l="en">Start with the Descartes unit</span><span data-l="es">Empezar con la unidad de Descartes</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </div>
-        <div class="stats rv" data-d="320">
-          <div class="stat"><b>5</b><span data-l="en">lessons in the Descartes unit</span><span data-l="es">clases en la unidad de Descartes</span></div>
-          <div class="stat"><b>6</b><span data-l="en">floors in the escape room</span><span data-l="es">pisos en el escape room</span></div>
-          <div class="stat"><b>0</b><span data-l="en">accounts needed</span><span data-l="es">cuentas necesarias</span></div>
-        </div>
-      </div>
-      <figure class="stage card rv" data-d="200">
-        <canvas id="walk" width="560" height="340" role="img" aria-label="Animation: a group of peripatetic philosophers walking in circles, thinking and discussing"></canvas>
-        <figcaption data-l="en">The Peripatetics, Aristotle's school, thought while walking: they paced the covered colonnade (<em>peripatos</em>) of the Lyceum, arguing as they went.</figcaption>
-        <figcaption data-l="es">Los peripatéticos, la escuela de Aristóteles, pensaban caminando: recorrían el paseo cubierto (<em>peripatos</em>) del Liceo discutiendo mientras andaban.</figcaption>
-      </figure>
-    </div>
-  </header>
+  /* hoja de lectura (celular) */
+  var hoja = document.getElementById('hoja');
+  function esCel() { return window.innerWidth < 700; }
+  function abrirHoja(html) {
+    hoja.innerHTML = '<button type="button" class="cerrar" aria-label="Cerrar">×</button>' + html;
+    hoja.hidden = false;
+  }
+  function cerrarHoja() { hoja.hidden = true; hoja.innerHTML = ''; }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    cerrarHoja(); if (typeof cerrarCuadro === 'function') cerrarCuadro();
+    if (window.maqueta && window.maqueta.cerrarTodo) window.maqueta.cerrarTodo();
+  });
+  hoja.addEventListener('click', function (e) { if (e.target.closest('.cerrar')) cerrarHoja(); });
 
-  <!-- BIGGEST ACHIEVEMENT: TERRA -->
-  <section class="sec" id="terra" style="padding-block:0 64px">
-      <div class="cut" data-side="l" style="--top:16px;--td:1.1s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img src="../assets/cutouts/socrates.webp" alt="" width="600" height="700" loading="lazy">
-        </div></div>
-      </div>
-      <div class="cut talks" data-side="r" style="--top:40px;--jaw:56%;--td:2.2s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/rousseau.webp" alt="" width="600" height="700">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/rousseau.webp" alt="" width="600" height="700">
-        </div></div>
-      </div>
+  function abrirPaso(i) {
+    var p = PASOS[i];
+    var html = '<p class="cuadro-f">' + (p.f ? p.f + ' · ' : '') + 'de la bitácora</p><h3>' + p.t + '</h3>' +
+      p.p.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    Array.prototype.forEach.call(lista.querySelectorAll('.paso'), function (b) { b.classList.toggle('activo', +b.dataset.i === i); });
+    if (esCel()) { abrirHoja(html); return; }
+    cuadro.innerHTML = '<button type="button" class="cerrar" aria-label="Cerrar">×</button>' + html;
+    cuadro.hidden = false; tablero.classList.add('abierto');
+  }
+  function cerrarCuadro() {
+    cuadro.hidden = true; tablero.classList.remove('abierto');
+    Array.prototype.forEach.call(lista.querySelectorAll('.paso'), function (b) { b.classList.remove('activo'); });
+  }
+  tablero.addEventListener('click', function (e) {
+    if (e.target.closest('.cerrar')) { cerrarCuadro(); return; }
+    var b = e.target.closest('.paso'); if (b) abrirPaso(+b.dataset.i);
+  });
 
-    <div class="wrap">
-      <a class="card tile gold lift rv" href="https://proyect-terra.web.app/" style="border-color:var(--gold-line)">
-        <div>
-          <h2 class="h2" style="margin-bottom:12px">Proyecto Terra</h2>
-          <span class="label"><span data-l="en">Biggest achievement so far · role playing game · online</span><span data-l="es">Mi mayor logro hasta ahora · juego de rol · en línea</span></span>
-          <p data-l="en" style="font-size:1rem;line-height:1.5rem">A crisis management game for political philosophy. The classroom notebook shows the board, each faction's students play from their phones with secret objectives and hidden cards, and the teacher runs the table from a control panel. The class argues Aristotle, Hobbes and Rousseau while the world's cohesion rises or falls. In Spanish.</p>
-          <p data-l="es" style="font-size:1rem;line-height:1.5rem">Un juego de gestión de crisis para filosofía política. La notebook del aula muestra el tablero, los alumnos de cada facción juegan desde el celular con objetivos secretos y cartas ocultas, y el docente conduce la mesa desde un panel. El curso discute a Aristóteles, Hobbes y Rousseau mientras la cohesión del mundo sube o baja.</p>
-        </div>
-        <span class="open"><span data-l="en">Play Terra</span><span data-l="es">Jugar Terra</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-      </a>
-    </div>
-  </section>
+  /* ---------- láminas en la pared ---------- */
+  lamina(TERRA + 'portada.png', 130, 410, 440, 246, -2.5, URL_TERRA, 'Abrir Proyecto Terra', '↗ jugar Terra');
+  lamina(PORTADAS + 'edificio-portada.png', 1815, 380, 430, 268, 2, URL_EDIFICIO, 'Abrir Umbral, la última versión', '↗ jugar Umbral');
 
-  <!-- TAGLINE REVEAL -->
-  <section class="tagline cut-host" aria-label="Core idea">
-      <div class="cut talks" data-side="l" style="--top:24px;--jaw:43%;--td:0.9s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/aristoteles.webp" alt="" width="600" height="700">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/aristoteles.webp" alt="" width="600" height="700">
-        </div></div>
-      </div>
-      <div class="cut talks" data-side="r" style="--top:-24px;--jaw:54%;--td:0.7s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/nietzsche.webp" alt="" width="600" height="700">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/nietzsche.webp" alt="" width="600" height="700">
-        </div></div>
-      </div>
+  /* ---------- el elenco ---------- */
+  var HP = 250, HF = 150;
+  function pj(n, f, h) { return { n: n, f: f, h: h }; }
+  var M_DEF = { w: 520, h: 1200, bb: [48, 35, 473, 1165] };
+  function med(f) { return M[f] || M_DEF; }
+  function anchoUtil(p) { var m = med(p.f); return p.h * (m.bb[2] - m.bb[0]) / (m.bb[3] - m.bb[1]); }
+  function ponerPj(p, cx) {
+    var m = med(p.f), kk = p.h / (m.bb[3] - m.bb[1]);
+    var cxImg = (m.bb[0] + m.bb[2]) / 2;
+    var d = el('button', 'pz pj'); d.type = 'button';
+    d.setAttribute('aria-label', p.n + ': abrir su globo');
+    d.style.left = (cx - cxImg * kk) + 'px'; d.style.top = (EST_Y - m.bb[3] * kk) + 'px';
+    d.style.width = (m.w * kk) + 'px'; d.style.height = (m.h * kk) + 'px';
+    d.appendChild(img(PZ + p.f + '.png'));
+    d.dataset.nombre = p.n;
+    d.dataset.cabeza = (EST_Y - p.h);
+    d.dataset.cx = cx; d.dataset.w = anchoUtil(p);
+    capas.pared.appendChild(d);
+    p.el = d;
+  }
+  var PAR = 18;
+  function colocar(grupos, desde, sentido, gaps) {
+    var x = desde, extremos = [];
+    var gs = sentido > 0 ? grupos : grupos.slice().reverse();
+    gs.forEach(function (g, gi) {
+      x += sentido * gaps[gi];
+      var ini = x;
+      var ps = sentido > 0 ? g : g.slice().reverse();
+      ps.forEach(function (p, pi) {
+        var w = anchoUtil(p);
+        ponerPj(p, x + sentido * w / 2);
+        x += sentido * (w + (pi < ps.length - 1 ? PAR : 0));
+      });
+      extremos.push([Math.min(ini, x), Math.max(ini, x)]);
+    });
+    return sentido > 0 ? extremos : extremos.reverse();
+  }
+  function sospechar(p) {
+    var im = p.el && p.el.querySelector('img'); if (!im) return;
+    var base = PZ + 'personaje-meditador-', S = [['reposo', 2200], ['sospecha-frente', 450], ['sospecha-der', 1100], ['sospecha-frente', 280],
+      ['sospecha-izq', 950], ['sospecha-frente', 250], ['sospecha-der', 1150], ['sospecha-frente', 350], ['reposo', 6000]];
+    S.forEach(function (x) { var pre = new Image(); pre.src = base + x[0] + '.png'; });
+    var i = 0;
+    (function sig() { im.src = base + S[i][0] + '.png'; var t = S[i][1]; i = (i + 1) % S.length; setTimeout(sig, t); })();
+  }
+  var lev = pj('El Leviatán', 'personaje-leviatan-reposo', 280);
+  ponerPj(lev, W / 2);
+  var lw = anchoUtil(lev);
+  var izq = colocar([
+    [pj('Heráclito', 'personaje-heraclito-reposo', HP), pj('Zenón', 'personaje-zenon-reposo', HP)],
+    [pj('Sócrates', 'personaje-socrates-reposo', HP), pj('Platón', 'personaje-platon-reposo', HP)],
+    [pj('Nicias', 'figurita-nicias', HF), pj('Laques', 'figurita-laques', HF)],
+    [pj('El meditador', 'personaje-meditador-reposo', HP), pj('El genio maligno', 'personaje-genio-maligno-reposo', HP)]
+  ], W / 2 - lw / 2, -1, [80, 130, 48, 48]);
+  var der = colocar([
+    [pj('Últimos Humanos', 'personaje-humanos-reposo', HP), pj('Rousseau', 'figurita-rousseau', HF)],
+    [pj('Fangs', 'personaje-fangs-reposo', HP), pj('Hobbes', 'figurita-hobbes', HF)],
+    [pj('Cyborgs', 'personaje-cyborgs-reposo', HP), pj('Aristóteles', 'figurita-aristoteles', HF)]
+  ], W / 2 + lw / 2, 1, [64, 64, 64]);
 
-    <div class="wrap">
-      <p data-l="en" data-words>An argument is something a student should have to use, not something to memorise. So the same text comes back four ways: read, simulated, argued and played.</p>
-      <p data-l="es" data-words>Un argumento es algo que el alumno tiene que usar, no algo para memorizar. Por eso el mismo texto vuelve de cuatro maneras: leído, simulado, discutido y jugado.</p>
-    </div>
-  </section>
+  function plaquita(x0, x1, texto) {
+    var p = el('span', 'plaquita', texto);
+    p.style.left = ((x0 + x1) / 2) + 'px'; p.style.top = (EST_Y + 30) + 'px';
+    capas.pared.appendChild(p);
+  }
+  plaquita(izq[0][0], izq[2][1], 'las trivias · primer semestre');
+  plaquita(izq[3][0], izq[3][1], 'Descartes · el juego y las guías');
+  plaquita(W / 2 - lw / 2, der[2][1], 'Terra · el proyecto de la diplomatura');
+  var medEl = capas.pared.querySelector('.pj[data-nombre="El meditador"]');
+  if (medEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) sospechar({ el: medEl });
 
-  <!-- DESCARTES -->
-  <section class="sec" id="descartes">
-      <div class="cut talks" data-side="l" style="--top:80px;--jaw:30%;--td:1.8s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/descartes.webp" alt="" width="600" height="700">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/descartes.webp" alt="" width="600" height="700">
-        </div></div>
-      </div>
-      <div class="cut talks" data-side="r" style="--top:80px;--jaw:70%;--td:0.6s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/kant.webp" alt="" width="600" height="700" loading="lazy">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/kant.webp" alt="" width="600" height="700" loading="lazy">
-        </div></div>
-      </div>
+  var FRASES = window.FRASES || {};
+  var GH = 'https://mecidan-design.github.io/';
+  var FIJO = {
+    'Heráclito': [null, GH + 'philosophy/extras/presocraticos_game.html', '↗ jugar los presocráticos'],
+    'Zenón': [null, GH + 'philosophy/extras/aporias-zenon.html', '↗ las aporías de Zenón'],
+    'Sócrates': ['Fuimos los primeros: las trivias de la unidad 1.', GH + 'philosophy/extras/carpio_trivia_socratica.html', '↗ jugar la trivia'],
+    'Platón': ['Fuimos los primeros: las trivias de la unidad 1.', GH + 'interactive-lessons/caverna-platon.html', '↗ entrar a la caverna'],
+    'Laques': [null, GH + 'philosophy/extras/laques_castlevania.html', '↗ jugar el Laques'],
+    'El meditador': ['Umbral y las guías de Descartes.', GH + 'philosophy/descartes/', '↗ ir a Descartes'],
+    'El genio maligno': ['Umbral y las guías de Descartes.', 'https://mecidan-design.github.io/escape-cartesiano/', '↗ jugar Umbral v5'],
+    'El Leviatán': ['El Leviatán y Terra: el proyecto de la diplomatura.', GH + 'Filosofia-Politica/', '↗ filosofía política'],
+    'Hobbes': [null, 'https://drive.google.com/file/d/1fiMhhEl5ow84U4Ckw1dOZWFp4FGQImue/view?usp=drive_link', '↗ guía de lectura'],
+    'Rousseau': [null, 'https://drive.google.com/file/d/1DfYY0lNtg_MOZHDUgioYwxLlm8oAOn3o/view?usp=drive_link', '↗ guía de lectura'],
+    'Aristóteles': [null, 'https://drive.google.com/file/d/1Nsl9FdkM5aCGyggUUNP96-zqlw2MSZto/view?usp=drive_link', '↗ guía de lectura']
+  };
+  var turno = {};
 
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 class="h2"><span data-l="en">A complete unit: Descartes' <em>Meditations</em></span><span data-l="es">Una unidad completa: las <em>Meditaciones</em> de Descartes</span></h2>
-      </div>
-      <div class="grid2">
-        <a class="card tile flag lift rv" href="descartes/">
-          <div>
-            <h3 class="h3">Descartes: <em>Meditaciones metafísicas</em></h3>
-            <span class="label"><span data-l="en">The unit · five lessons</span><span data-l="es">La unidad · cinco clases</span></span>
-            <p data-l="en">Five scrollytelling lessons that follow a single staircase: doubt goes all the way down demolishing everything, and then knowledge climbs back up recovering what fell. Doubt and the evil demon, the cogito and the wax, the proofs of God, the origin of error, and the return of the world. Start here, because the pieces below hang off this unit.</p>
-            <p data-l="es">Cinco clases de scrollytelling que siguen una sola escalera: la duda baja hasta el fondo demoliendo todo, y después el conocimiento sube recuperando lo que cayó. La duda y el genio maligno, el cogito y la cera, las pruebas de Dios, el origen del error y el regreso del mundo. Empezá por acá: las piezas de abajo cuelgan de esta unidad.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the unit</span><span data-l="es">Abrir la unidad</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" href="../interactive-lessons/linea-tiempo-feudalismo-modernidad.html">
-          <div>
-            <h3 class="h3"><span data-l="en">Feudalism to modernity</span><span data-l="es">Del feudalismo a la modernidad</span></h3>
-            <span class="label"><span data-l="en">Timeline</span><span data-l="es">Línea de tiempo</span></span>
-            <p data-l="en">A chronological map of authority, crisis, paradigm shifts and early modern method: the context a student needs before the <em>Meditations</em> make sense.</p>
-            <p data-l="es">Un mapa cronológico de la autoridad, la crisis, los cambios de paradigma y el método moderno temprano: el contexto que un alumno necesita para que las <em>Meditaciones</em> tengan sentido.</p>
-          </div>
-          <span class="open"><span data-l="en">Open lesson</span><span data-l="es">Abrir la clase</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" data-d="80" href="../interactive-lessons/demolicion-descartes.html">
-          <div>
-            <h3 class="h3"><span data-l="en">The demolition</span><span data-l="es">La demolición</span></h3>
-            <span class="label">Scrollytelling</span>
-            <p data-l="en">From the Renaissance to Descartes: why the old building had to come down before anyone could look for a first certainty.</p>
-            <p data-l="es">Del Renacimiento a Descartes: por qué había que derribar el edificio viejo antes de buscar una primera certeza.</p>
-          </div>
-          <span class="open"><span data-l="en">Open lesson</span><span data-l="es">Abrir la clase</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" href="https://mecidan-design.github.io/el-edificio/">
-          <div>
-            <h3 class="h3">El Edificio</h3>
-            <span class="label"><span data-l="en">Escape room · six floors</span><span data-l="es">Escape room · seis pisos</span></span>
-            <p data-l="en">The building Descartes demolishes, walked floor by floor. Each door opens by using the argument, not by recalling a definition. Art, voice over and every puzzle ship inside one HTML file, so it runs offline.</p>
-            <p data-l="es">El edificio que Descartes demuele, recorrido piso por piso. Cada puerta se abre usando el argumento, no recitando una definición. El arte, la voz en off y todos los acertijos viajan dentro de un solo archivo HTML, así que funciona sin conexión.</p>
-          </div>
-          <span class="open"><span data-l="en">Play the escape room</span><span data-l="es">Jugar el escape room</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" data-d="80" href="descartes/simulacion-la-cera.html">
-          <div>
-            <h3 class="h3"><span data-l="en">The wax and the understanding</span><span data-l="es">La cera y el entendimiento</span></h3>
-            <span class="label"><span data-l="en">3D simulation</span><span data-l="es">Simulación 3D</span></span>
-            <p data-l="en">The Second Meditation's wax experiment in four moments: the wax with its qualities, the fire that takes them away, imagination running out of room, and what is left. Rotate it with the mouse.</p>
-            <p data-l="es">El experimento de la cera de la Segunda Meditación en cuatro momentos: la cera con sus cualidades, el fuego que se las quita, la imaginación que se queda sin lugar y lo que queda. Se gira con el mouse.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the simulation</span><span data-l="es">Abrir la simulación</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" href="descartes/tribunal-genio-vs-cogito.html">
-          <div>
-            <h3 class="h3"><span data-l="en">The tribunal: demon vs. cogito</span><span data-l="es">El tribunal: genio vs. cogito</span></h3>
-            <span class="label"><span data-l="en">Argument game</span><span data-l="es">Juego de argumentación</span></span>
-            <p data-l="en">The evil demon prosecutes, the cogito defends. The class splits into two benches and an objection is only won with an argument from the text.</p>
-            <p data-l="es">El genio maligno acusa, el cogito defiende. El curso se divide en dos bancos y una objeción solo se gana con un argumento sacado del texto.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the game</span><span data-l="es">Abrir el juego</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-      </div>
-    </div>
-  </section>
+  /* ---------- la mesa y lo que hay encima ---------- */
+  var MESA_Y = 1050;
+  pieza('mesa', 'objeto-mesa', 0, MESA_Y + 560, 560, 'mesa');
+  function pantalla(capa, nombre, x, bottom, h, contenido, cls) {
+    var m = M[nombre], pd = margen(nombre), kk = h / (m.h - 2 * pd), hu = m.hueco.map(function (v) { return v - pd; });
+    var sc = el('div', 'pantalla ' + (cls || ''), contenido);
+    sc.style.left = (x + hu[0] * kk) + 'px'; sc.style.top = (bottom - h + hu[1] * kk) + 'px';
+    sc.style.width = ((hu[2] - hu[0]) * kk) + 'px'; sc.style.height = ((hu[3] - hu[1]) * kk) + 'px';
+    capas[capa].appendChild(sc);
+    return sc;
+  }
 
-  <!-- POLITICAL PHILOSOPHY -->
-  <section class="sec" id="politica" style="padding-top:0">
-      <div class="cut talks" data-side="l" style="--top:60px;--jaw:58%;--td:0.4s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img class="cut-top" src="../assets/cutouts/hobbes.webp" alt="" width="600" height="700">
-        <span class="cut-mouth"></span>
-        <img class="cut-jaw" src="../assets/cutouts/hobbes.webp" alt="" width="600" height="700">
-        </div></div>
-      </div>
-      <div class="cut" data-side="r" style="--top:60px;--td:1.4s" aria-hidden="true">
-        <div class="cut-body"><div class="cut-sway">
-        <img src="../assets/cutouts/leviatan.webp" alt="" width="600" height="700" loading="lazy">
-        </div></div>
-      </div>
+  /* reproductor con play/pausa y volumen para el monitor */
+  function reproductor(scr, fuentes, etiqueta) {
+    var v = document.createElement('video');
+    v.setAttribute('playsinline', ''); v.preload = 'metadata';
+    fuentes.forEach(function (f) { var so = document.createElement('source'); so.src = f; so.type = 'video/mp4'; v.appendChild(so); });
+    scr.appendChild(v);
+    var barra = el('div', 'controles');
+    barra.innerHTML = '<button type="button" class="c-play" aria-label="Reproducir ' + etiqueta + '">▶</button>' +
+      '<button type="button" class="c-mudo" aria-label="Silenciar">🔊</button>' +
+      '<input type="range" class="c-vol" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen">';
+    scr.appendChild(barra);
+    var bp = barra.querySelector('.c-play'), bm = barra.querySelector('.c-mudo'), vol = barra.querySelector('.c-vol');
+    v.volume = 0.8;
+    function alternar() { if (v.paused) v.play(); else v.pause(); }
+    v.addEventListener('play', function () { scr.classList.add('sonando'); barra.classList.add('activa'); bp.textContent = '❚❚'; bp.setAttribute('aria-label', 'Pausar ' + etiqueta); });
+    v.addEventListener('pause', function () { bp.textContent = '▶'; bp.setAttribute('aria-label', 'Reproducir ' + etiqueta); });
+    bp.addEventListener('click', function (e) { e.stopPropagation(); alternar(); });
+    bm.addEventListener('click', function (e) { e.stopPropagation(); v.muted = !v.muted; bm.textContent = v.muted ? '🔇' : '🔊'; bm.setAttribute('aria-label', v.muted ? 'Activar sonido' : 'Silenciar'); });
+    vol.addEventListener('input', function (e) { e.stopPropagation(); v.volume = +vol.value; if (v.muted && v.volume > 0) { v.muted = false; bm.textContent = '🔊'; } });
+    vol.addEventListener('click', function (e) { e.stopPropagation(); });
+    return { video: v, alternar: alternar };
+  }
 
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 class="h2"><span data-l="en">Political philosophy</span><span data-l="es">Filosofía política</span></h2>
-      </div>
-      <div class="grid2">
-        <a class="card tile flag lift rv" href="https://mecidan-design.github.io/Filosofia-Politica/">
-          <div>
-            <h3 class="h3">Filosofía política</h3>
-            <span class="label"><span data-l="en">The module</span><span data-l="es">El módulo</span></span>
-            <p data-l="en">The front door of the unit: Aristotle, Hobbes and Rousseau as paper cutouts in the style of Terry Gilliam. The head opens on a hinge, an emblem pops out, the jaw talks and the quotation appears on a strip of paper. Hobbes is ready; the other two are still being built.</p>
-            <p data-l="es">La puerta de entrada de la unidad: Aristóteles, Hobbes y Rousseau como recortes de papel a lo Terry Gilliam. La cabeza se abre con bisagra, sale un emblema, la mandíbula habla y la cita aparece en una tira de papel. Hobbes está listo; los otros dos están en preparación.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the module</span><span data-l="es">Abrir el módulo</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" href="https://mecidan-design.github.io/Filosofia-Politica/leviatan/">
-          <div>
-            <h3 class="h3"><span data-l="en">The Leviathan frontispiece</span><span data-l="es">El frontispicio del Leviatán</span></h3>
-            <span class="label"><span data-l="en">Interactive engraving</span><span data-l="es">Grabado interactivo</span></span>
-            <p data-l="en">The 1651 engraving as a map you can step through. Each stop zooms in on one figure, draws marks over the picture and puts the political philosophy of Hobbes in the margin. Zoom freely with the wheel. Built to project, with a remote control.</p>
-            <p data-l="es">El grabado de 1651 como un mapa para recorrer. Cada parada hace zoom sobre una figura, dibuja marcas sobre la imagen y pone al costado la filosofía política de Hobbes. Zoom libre con la rueda. Pensado para proyectar, con control remoto.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the frontispiece</span><span data-l="es">Abrir el frontispicio</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="card tile lift rv" data-d="80" href="https://mecidan-design.github.io/Filosofia-Politica/hobbes-leviatan.html">
-          <div>
-            <h3 class="h3">Hobbes · <em>Leviatán</em></h3>
-            <span class="label"><span data-l="en">Class slides</span><span data-l="es">Filminas de clase</span></span>
-            <p data-l="en">The state of nature, natural right and natural law, persons, authors and things, and the conditions of the commonwealth: the argument of the <em>Leviathan</em> laid out slide by slide.</p>
-            <p data-l="es">El estado de naturaleza, el derecho natural y la ley natural, personas, autores y cosas, y las condiciones del Estado: el argumento del <em>Leviatán</em> expuesto filmina por filmina.</p>
-          </div>
-          <span class="open"><span data-l="en">Open the slides</span><span data-l="es">Abrir las filminas</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-      </div>
-    </div>
-  </section>
+  /* monitor (versión pública: solo el video 16:9 de Terra, sin post-it ni enlace al Drive) */
+  var MON = { x: 1200, b: 1160, h: 470 };
+  sombra('mesa', 1480, 1160, 600);
+  var monScr = pantalla('mesa', 'objeto-monitor', MON.x, MON.b, MON.h, '<img src="' + TERRA + 'leviatan.png" alt=""><span class="play">▶<br>el video de Terra</span>', 'pantalla-monitor pantalla-video');
+  pieza('mesa', 'objeto-monitor', MON.x, MON.b, MON.h, 'monitor');
+  var vMon = reproductor(monScr, [VIDEO_TERRA], 'el video de Terra');
+  var km = k('objeto-monitor', MON.h);
+  var btnMon = el('button', 'toque-pantalla'); btnMon.type = 'button'; btnMon.setAttribute('aria-label', 'Reproducir o pausar el video de Terra');
+  btnMon.style.cssText = 'left:' + monScr.style.left + ';top:' + monScr.style.top + ';width:' + monScr.style.width + ';height:' + (parseFloat(monScr.style.height) - 40) + 'px';
+  btnMon.addEventListener('click', function () { vMon.alternar(); });
+  capas.mesa.appendChild(btnMon);
+  var barraMon = monScr.querySelector('.controles'); capas.mesa.appendChild(barraMon);
+  barraMon.style.cssText = 'left:' + monScr.style.left + ';top:' + (parseFloat(monScr.style.top) + parseFloat(monScr.style.height) - 40) + 'px;width:' + monScr.style.width;
 
-  <!-- SINGLE LESSONS -->
-  <section class="sec" id="sueltas" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 class="h2"><span data-l="en">Single lessons</span><span data-l="es">Clases sueltas</span></h2>
-      </div>
-      <div class="grid3">
-        <a class="card tile lift rv" href="../interactive-lessons/caverna-platon.html">
-          <div>
-            <h3 class="h3"><span data-l="en">Plato's cave</span><span data-l="es">La caverna de Platón</span></h3>
-            <span class="label"><span data-l="en">Guided sequence</span><span data-l="es">Secuencia guiada</span></span>
-            <p data-l="en">A compact interactive path through appearance, education and intelligible reality. The allegory walked rather than narrated.</p>
-            <p data-l="es">Un recorrido interactivo y compacto por la apariencia, la educación y la realidad inteligible: la alegoría caminada en lugar de narrada.</p>
-          </div>
-          <span class="open"><span data-l="en">Open lesson</span><span data-l="es">Abrir la clase</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
-        </a>
-      </div>
-    </div>
-  </section>
+  /* cable monitor–laptop */
+  var ns = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'cable'); svg.setAttribute('viewBox', '0 0 2400 1500');
+  var cx0 = MON.x + 830 * km, cy0 = MON.b - MON.h + 792 * km;
+  var dCable = 'M' + cx0 + ' ' + cy0 + ' C ' + (cx0 + 60) + ' ' + (cy0 + 10) + ', ' + (cx0 + 40) + ' 1196, ' + (cx0 - 120) + ' 1198' +
+    ' S 1240 1190, 1150 1168';
+  ['canto', 'cuerda'].forEach(function (c) {
+    var p = document.createElementNS(ns, 'path'); p.setAttribute('d', dCable); p.setAttribute('class', c); svg.appendChild(p);
+  });
+  capas.mesa.appendChild(svg);
 
-  <!-- FAQ -->
-  <section class="sec" id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head rv">
-        <h2 class="h2"><span data-l="en">What teachers ask before they try it.</span><span data-l="es">Lo que preguntan los docentes antes de probarlo.</span></h2>
-      </div>
-      <div class="faq rv">
-        <details data-l="en"><summary>Do students need accounts or an internet connection? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">No accounts. Most pieces are self contained HTML files with the art, voice over and puzzles inside, so they run offline in a school browser. The role playing game Terra is the exception and runs online.</p></details>
-        <details data-l="es"><summary>¿Los alumnos necesitan cuenta o conexión a internet? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">No hacen falta cuentas. Casi todas las piezas son archivos HTML autocontenidos, con el arte, la voz en off y los acertijos adentro, así que corren sin conexión en el navegador de una escuela. El juego de rol Terra es la excepción y funciona en línea.</p></details>
+  /* laptop */
+  var LAP = { x: 520, b: 1180, h: 435 };
+  sombra('mesa', LAP.x + 320, LAP.b, 660);
+  var lapScr = pantalla('mesa', 'objeto-laptop', LAP.x, LAP.b, LAP.h, '', 'pantalla-laptop');
+  var lap = pieza('mesa', 'objeto-laptop', LAP.x, LAP.b, LAP.h, 'laptop clic', 'button');
+  lap.type = 'button'; lap.setAttribute('aria-label', 'Ver con qué herramientas, modelos y skills se hizo');
+  var STACK = [
+    ['h', '## herramientas'],
+    ['', 'NotebookLM · las tres guías'], ['', 'Gemini · láminas, cartas y portada'],
+    ['', 'Claude Code · diseño, motor, contenido y video'], ['', 'Wispr · dictar mis devoluciones'],
+    ['h', '## modelos'],
+    ['', 'Fable 5.2 · orquesta'], ['', 'Opus 5.5 · los subagentes'], ['', 'Sonnet 5.5 · tareas sueltas'], ['', 'Antigravity Neon · diseño'],
+    ['h', '## agentes (8)'],
+    ['', 'director de arte · artista técnico · filósofo de las guías · narrador de finales'],
+    ['', 'diseñador de sistemas · guionista · backend y QA · revisor externo'],
+    ['h', '## skills propias'],
+    ['', 'sala de control · equipo-de-agentes · imagenes-con-gemini · juego-de-aula-online'],
+    ['h', '## de otros'],
+    ['', 'grill-me (Matt Pocock) · handoff · kinetograph']
+  ];
+  function reposoLaptop() {
+    lapScr.innerHTML = '<div class="term reposo"><p>&gt; ¿con qué herramientas trabajé?</p><p class="cursor">&gt; tocá para ver_</p></div>';
+  }
+  function desplegarLaptop() {
+    var html = '<div class="term despliegue">' + STACK.map(function (l, i) {
+      return '<p class="' + l[0] + '" style="animation-delay:' + (i * 0.11).toFixed(2) + 's">' + l[1].replace(/ · /g, '\u00a0· ') + '</p>';
+    }).join('') + '<p class="cursor" style="animation-delay:' + (STACK.length * 0.11).toFixed(2) + 's">&gt; _</p></div>';
+    lapScr.innerHTML = '';
+    void lapScr.offsetWidth;
+    lapScr.innerHTML = html;
+    if (esCel()) abrirHoja('<p class="cuadro-f">cómo se usó la IA · de la bitácora</p><h3>Con qué herramientas trabajé</h3>' +
+      STACK.map(function (l) { return l[0] === 'h' ? '<h4>' + l[1].replace('## ', '') + '</h4>' : '<p>' + l[1] + '</p>'; }).join(''));
+  }
+  reposoLaptop();
+  lap.addEventListener('click', desplegarLaptop);
 
-        <details data-l="en"><summary>What language are the lessons in? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Spanish. The lessons are written for fifth year secondary philosophy in Buenos Aires. This page switches between Spanish and English so you can find your way around.</p></details>
-        <details data-l="es"><summary>¿En qué idioma están las clases? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">En español. Las clases están escritas para Filosofía de 5.º año del secundario en Buenos Aires. Esta página cambia entre español e inglés para que puedas ubicarte.</p></details>
+  /* lámpara */
+  sombra('mesa', 300, 1160, 300);
+  var lamp = pieza('mesa', 'objeto-lampara', 90, 1160, 560, 'lampara clic', 'button');
+  lamp.type = 'button'; lamp.setAttribute('aria-label', 'Apagar la lámpara'); lamp.setAttribute('aria-pressed', 'false');
+  lamp.addEventListener('click', function () {
+    var off = document.body.classList.toggle('apagada');
+    lamp.setAttribute('aria-pressed', off ? 'true' : 'false');
+    lamp.setAttribute('aria-label', off ? 'Prender la lámpara' : 'Apagar la lámpara');
+  });
 
-        <details data-l="en"><summary>Where should I start? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">With the Descartes unit. Its five lessons are the spine, and the wax simulation, the tribunal game and the escape room all hang off it.</p></details>
-        <details data-l="es"><summary>¿Por dónde empiezo? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Por la unidad de Descartes. Sus cinco clases son la columna, y la simulación de la cera, el tribunal y el escape room cuelgan de ella.</p></details>
+  /* pila de seis libros */
+  var LIB = { x: 1840, b: 1160, h: 334 };
+  sombra('mesa', LIB.x + 220, LIB.b, 460);
+  var libros = pieza('mesa', 'objeto-libros-6', LIB.x, LIB.b, LIB.h, 'libros');
+  var kl = k('objeto-libros-6', LIB.h);
+  var FUENTES = [
+    { y: [46, 158], r: [196, 68, 788, 136], autor: 'Flavia Costa', obra: 'Clases 1 y 2',
+      links: [['Clase 1 (última parte), 11/8', yt('PpehguZAhaE')], ['Clase 2, 18/8', yt('zlkKwapBDzg')]] },
+    { y: [158, 272], r: [148, 180, 808, 250], autor: 'Mariana Ferrarelli', obra: 'Clases 8 y 9',
+      links: [['Clase 8 (primera parte), 29/9', yt('GlI-cC4ql7Y')], ['Clase 8 (segunda parte), 29/9', yt('s7UlxncrHGc')], ['Clase 9, 6/10', yt('I7Zo8KZW72E')]] },
+    { y: [272, 386], r: [176, 294, 846, 364], autor: 'Sebastián Angresano', obra: 'Clases 10 y 11',
+      links: [['Clase 10, 13/10', yt('j0jwcQ4tc6c')], ['Clase 11 (primera parte), 20/10', yt('BAr5OJbiTCY')]] },
+    { y: [386, 502], r: [138, 408, 834, 480], autor: 'Mónaco y Sganga', obra: 'Clase 13',
+      links: [['Clase 13: Hacia el Trabajo Final, 3/11', yt('rcGuPHRHEPk')]] },
+    { y: [502, 620], r: [166, 524, 864, 596], autor: 'CABA e ITBA', obra: 'Tiempo de pantalla (2026)',
+      links: [['Monitoreo de tiempo de pantalla y salud mental en estudiantes de nivel secundario de la Ciudad de Buenos Aires', 'https://bde-ueicee.bue.edu.ar/documentos/880/download']] },
+    { y: [620, 740], r: [148, 644, 842, 716], autor: 'Stefano Gualeni', obra: 'El videojuego del mundo',
+      links: [], ref: 'Gualeni, S. (2026). <i>El videojuego del mundo</i> (A. Miravalles, Trad.). Adriana Hidalgo Editora. (Trabajo original publicado en 2024)' }
+  ];
+  var ficha = el('div', 'ficha'); ficha.hidden = true; capas.frente.appendChild(ficha);
+  FUENTES.forEach(function (f, i) {
+    var lomo = el('span', 'lomo', '<b>' + f.autor + '</b><i>' + f.obra + '</i>');
+    lomo.style.cssText = 'left:' + ((f.r[0] + margen('objeto-libros-6')) * kl) + 'px;top:' + ((f.r[1] + margen('objeto-libros-6')) * kl) + 'px;width:' + ((f.r[2] - f.r[0]) * kl) + 'px;height:' + ((f.r[3] - f.r[1]) * kl) + 'px';
+    libros.appendChild(lomo);
+    var b = el('button', 'libro-btn'); b.type = 'button';
+    b.setAttribute('aria-label', f.autor + ': ver las fuentes');
+    b.style.cssText = 'left:' + (LIB.x) + 'px;top:' + (LIB.b - LIB.h + f.y[0] * kl) + 'px;width:' + (1000 * kl) + 'px;height:' + ((f.y[1] - f.y[0]) * kl) + 'px';
+    b.addEventListener('click', function (e) { e.stopPropagation(); abrirFuente(i); });
+    capas.mesa.appendChild(b);
+  });
+  function htmlFuente(f) {
+    return '<p class="cuadro-f">fuente</p><h3>' + f.autor + '</h3>' +
+      (f.links.length ? '<ul>' + f.links.map(function (l) {
+        return '<li><a href="' + l[1] + '" target="_blank" rel="noopener">▶ ' + l[0] + '</a></li>';
+      }).join('') + '</ul>' : '<p>' + f.ref + '</p>');
+  }
+  function abrirFuente(i) {
+    var f = FUENTES[i];
+    if (esCel()) { abrirHoja(htmlFuente(f)); return; }
+    ficha.innerHTML = '<button type="button" class="cerrar" aria-label="Cerrar">×</button>' + htmlFuente(f);
+    ficha.style.left = (LIB.x - 350) + 'px'; ficha.style.top = (LIB.b - LIB.h) + 'px';
+    ficha.hidden = false;
+    var g = ficha.getBoundingClientRect(), c = panel.getBoundingClientRect();
+    if (g.left < c.right && g.right > c.left && g.top < c.bottom && g.bottom > c.top) panel.classList.add('callado');
+  }
+  ficha.addEventListener('click', function (e) { if (e.target.closest('.cerrar')) { ficha.hidden = true; panel.classList.remove('callado'); } });
 
-        <details data-l="en"><summary>How does Terra work in a classroom? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">The classroom notebook shows the board. Students of each faction play from their phones with secret objectives and hidden cards, and the teacher runs the table from a control panel.</p></details>
-        <details data-l="es"><summary>¿Cómo funciona Terra en el aula? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">La notebook del aula muestra el tablero. Los alumnos de cada facción juegan desde el celular con objetivos secretos y cartas ocultas, y el docente conduce la mesa desde un panel de control.</p></details>
+  /* celular (versión pública: abre correo mailto para contactar a Dan) */
+  var CEL = { x: 1690, b: 1400, h: 300 };
+  sombra('frente', CEL.x + 84, CEL.b, 200);
+  pantalla('frente', 'objeto-celular', CEL.x, CEL.b, CEL.h, '<div class="cel-mail"><span class="ico" aria-hidden="true">✉</span><b>escribime</b><span>contacto</span></div>', 'pantalla-cel');
+  var cel = pieza('frente', 'objeto-celular', CEL.x, CEL.b, CEL.h, 'celular clic', 'a');
+  cel.href = URL_MAIL;
+  cel.setAttribute('aria-label', 'Escribir un correo a Dan Mecikovsky');
 
-        <details data-l="en"><summary>Is there a version for projecting in class? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Yes. The Leviathan frontispiece is built to project, with a remote control, and the Hobbes slides lay out the argument one slide at a time.</p></details>
-        <details data-l="es"><summary>¿Hay una versión para proyectar en clase? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Sí. El frontispicio del Leviatán está pensado para proyectar, con control remoto, y las filminas de Hobbes exponen el argumento de a una por vez.</p></details>
+  /* anotador */
+  var NOTAS = [
+    { f: '24/10', t: '«si son todos iguales en las imágenes, se siente muy Slop y poco diverso»', c: 'Devolución de arte, cuando rechacé las láminas de Terra.' },
+    { f: '31/10', t: '«el índice mide intuición más que lectura». Respondí: «cada jugador parte de su autor».', c: 'Lo dijo un revisor externo, un agente con contexto limpio, que jugó Terra.' },
+    { f: '6/11', t: '«Se compenetraron. Discutieron pactos. Se identificaron con la facción que representaban.»', c: 'Lo que se logró, al día siguiente de la clase.' },
+    { f: '13/11', t: '«¿Cómo hacés para que adolescentes lean y discutan Hobbes?»', c: 'La primera línea del guion del video de Terra.' },
+    { f: '14/11', t: '«sigue sintiéndose slop, average. Be bold, be ambitious.»', c: 'Devolución a las escenas del video.' },
+    { f: '23/11', t: '«Proyecto Terra es más que un juego.»', c: 'Del borrador del statement del proyecto.' },
+    { f: '30/11', t: '«pasar por el cuerpo y el juego la palabra filosófica es el recorrido total.»', c: 'Sobre qué quería mostrar en el trabajo final.' }
+  ];
+  var ANO = { x: 1230, b: 1440, h: 327 };
+  sombra('frente', ANO.x + 215, ANO.b, 440);
+  var ano = pieza('frente', 'objeto-anotador', ANO.x, ANO.b, ANO.h, 'anotador clic', 'button');
+  ano.type = 'button'; ano.setAttribute('aria-label', 'Pasar la página del anotador');
+  var ka = k('objeto-anotador', ANO.h), RENGLON = 42.1 * ka;
+  function pagina(i) {
+    var n = NOTAS[i];
+    var p = el('div', 'nota');
+    p.style.cssText = 'left:' + ((70 + margen('objeto-anotador')) * ka) + 'px;top:' + ((126 + margen('objeto-anotador')) * ka) + 'px;width:' + (600 * ka) + 'px;' +
+      'font-size:' + (0.74 * RENGLON) + 'px;line-height:' + RENGLON + 'px';
+    p.innerHTML = '<b>' + n.f + '</b><span>' + n.t + '</span><small>— ' + n.c + '</small>';
+    return p;
+  }
+  var pag = 0, notaEl = pagina(0); ano.appendChild(notaEl);
+  var doblez = el('span', 'doblez', '→'); doblez.setAttribute('aria-hidden', 'true');
+  var pa = margen('objeto-anotador');
+  doblez.style.cssText = 'left:' + ((640 + pa) * ka) + 'px;top:' + ((622 + pa) * ka) + 'px;width:' + (62 * ka) + 'px;height:' + (62 * ka) + 'px;font-size:' + (30 * ka) + 'px';
+  ano.appendChild(doblez);
+  ano.addEventListener('click', function () {
+    var vieja = notaEl;
+    var hojaVieja = el('span', 'hoja-vuela'); hojaVieja.appendChild(vieja.cloneNode(true));
+    ano.appendChild(hojaVieja);
+    pag = (pag + 1) % NOTAS.length;
+    var nueva = pagina(pag); ano.replaceChild(nueva, vieja); notaEl = nueva;
+    setTimeout(function () { hojaVieja.remove(); }, 700);
+  });
 
-        <details data-l="en"><summary>Where do the sources come from? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Sources and argument reconstructions follow the Modern Philosophy course materials at the University of Buenos Aires, cited inside each lesson. Everything was written with Claude Code and used in class.</p></details>
-        <details data-l="es"><summary>¿De dónde salen las fuentes? <i class="ph ph-plus" aria-hidden="true"></i></summary><p class="ans">Las fuentes y las reconstrucciones de argumentos siguen los materiales de la cátedra de Filosofía Moderna de la Universidad de Buenos Aires, citados dentro de cada clase. Todo fue escrito con Claude Code y usado en clase.</p></details>
-      </div>
-    </div>
-  </section>
+  /* mate con termo y búho de Minerva */
+  var MAT = { x: 950, b: 1390, h: 330 };
+  sombra('frente', MAT.x + 150, MAT.b, 330);
+  var mate = pieza('frente', 'objeto-mate', MAT.x, MAT.b, MAT.h, 'mate pj', 'button');
+  mate.type = 'button'; mate.dataset.nombre = 'El búho de Minerva'; mate.setAttribute('aria-label', 'El búho de Minerva: abrir su globo');
+  mate.dataset.cabeza = MAT.b - MAT.h + 40; mate.dataset.cx = MAT.x + 110;
 
-  <!-- FINAL CTA -->
-  <section class="sec" id="contact" style="padding-top:0">
-    <div class="wrap">
-      <div class="card cta rv">
-        <h2 class="h2"><span data-l="en">Open the unit and walk down the staircase with your class.</span><span data-l="es">Abrí la unidad y bajá la escalera con tu curso.</span></h2>
-        <div class="actions">
-          <a class="btn btn-primary" href="descartes/"><span data-l="en">Start with the Descartes unit</span><span data-l="es">Empezar con la unidad de Descartes</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost" href="../"><i class="ph ph-arrow-left" aria-hidden="true"></i><span data-l="en">Back to the portfolio</span><span data-l="es">Volver al portfolio</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  /* luz fija a la pantalla */
+  var fibra = document.querySelector('.fibra');
+  document.body.insertBefore(el('div', 'penumbra'), fibra); document.body.insertBefore(el('div', 'luz'), fibra);
+  var punto = el('div', 'punto'); mundo.appendChild(punto);
 
-</main>
+  /* ---------- globo de historieta ---------- */
+  var globo = el('div', 'globo'); globo.hidden = true;
+  globo.innerHTML = '<div class="cuerpo"><p></p></div>' +
+    '<svg class="cola" viewBox="0 0 46 40" aria-hidden="true"><path d="M4 0 L44 0 L8 38 Z" fill="#fff" stroke="#1e1e23" stroke-width="4" stroke-linejoin="round"/>' +
+    '<rect x="0" y="0" width="46" height="5" fill="#fff"/></svg>';
+  mundo.appendChild(globo);
+  function abrirGlobo(b) {
+    var n = b.dataset.nombre, fr = FRASES[n] || [], f = FIJO[n] || [];
+    var kTurn = turno[n] || 0; turno[n] = kTurn + 1;
+    var frase = fr.length ? fr[kTurn % fr.length] : '(frase en borrador)';
+    globo.querySelector('p').innerHTML = '<b>' + n + '</b><span>' + frase + '</span>' +
+      (f[0] ? '<small>' + f[0] + '</small>' : '') +
+      (f[1] ? '<a href="' + f[1] + '" target="_blank" rel="noopener">' + f[2] + '</a>' : '');
+    globo.hidden = false; panel.classList.remove('callado');
+    globo.style.transform = esCel() ? 'scale(' + Math.min(2.4, 260 / (300 * escala)) + ')' : '';
+    var cx = +b.dataset.cx, top = +b.dataset.cabeza;
+    globo.style.left = (cx - 50) + 'px'; globo.style.top = (top - globo.offsetHeight - 42) + 'px';
+    var r = globo.getBoundingClientRect(), sobra = r.right - (window.innerWidth - 8);
+    if (sobra > 0) globo.style.left = (cx - 50 - sobra / escala) + 'px';
+    var g = globo.getBoundingClientRect(), c = panel.getBoundingClientRect();
+    if (g.left < c.right && g.right > c.left && g.top < c.bottom && g.bottom > c.top) panel.classList.add('callado');
+  }
+  mundo.addEventListener('click', function (e) {
+    var b = e.target.closest('.pj');
+    if (b) { abrirGlobo(b); return; }
+    if (!e.target.closest('.globo')) { globo.hidden = true; panel.classList.remove('callado'); }
+    if (!e.target.closest('.ficha') && !e.target.closest('.libro-btn') && !ficha.hidden) { ficha.hidden = true; panel.classList.remove('callado'); }
+  });
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <nav aria-label="Footer">
-      <ul>
-        <li><a href="../"><span data-l="en">Portfolio home</span><span data-l="es">Inicio del portfolio</span></a></li>
-        <li><a href="./" aria-current="page"><span data-l="en">Philosophy collection</span><span data-l="es">Colección de filosofía</span></a></li>
-        <li><a href="mailto:meci.dan@gmail.com">meci.dan@gmail.com</a></li>
-        <li><a href="../legal.html#privacy"><span data-l="en">Privacy</span><span data-l="es">Privacidad</span></a></li>
-        <li><a href="../legal.html#terms"><span data-l="en">Terms</span><span data-l="es">Términos</span></a></li>
-      </ul>
-    </nav>
-    <p class="copyright"><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit;pointer-events:auto">Created by Prof. Dan Mecikovsky</a></p>
-  </div>
-</footer>
+  /* ---------- paradas de la cámara ---------- */
+  var PARADAS = T.paradas || [
+    { sec: 'portada', titulo: 'La pantalla en la <em>mesa</em>',
+      texto: 'Bitácora de una materia asistida con IA. Bajá para recorrer el año: cada proyecto es un paso más en cómo usé la IA generativa para armar clases y actividades. Es interactivo: tocá las figuras del estante para conocer cada proyecto o para escuchar qué tienen para decir sobre la IA. Filosofía, 5.º año de secundaria. El proyecto que entrego es Proyecto Terra; lo demás es el camino que llevó hasta ahí. Para empezar, scrolleá hacia abajo.',
+      d: [-50, 0, 2500, 1500], m: [1200, 760, 1500], punto: [1200, 1072], chico: true, ancho: true },
+    { sec: 'primer semestre · antes de la diplomatura', titulo: 'Las <em>trivias</em>',
+      texto: 'Lo primero que hice, en el primer semestre, antes de empezar la diplomatura: Heráclito y Zenón, Sócrates y Platón, Nicias y Laques. Tocalos para jugarlas.',
+      d: [-60, -250, 1010, 631], m: [395, 120, 790], punto: [400, 352], arriba: true },
+    { sec: 'mayo a junio · el rework, en diciembre', titulo: 'Umbral y las <em>guías</em>',
+      texto: 'El primer proyecto ambicioso: un juego sobre las Meditaciones, con sus guías y su material de estudio. Fue el que me despertó el interés por hacer la diplomatura.',
+      d: [440, -250, 1010, 631], m: [946, 120, 520], punto: [946, 352], arriba: true },
+    { sec: 'a la par de la diplomatura', titulo: 'Proyecto <em>Terra</em>',
+      texto: 'Lo hice mientras cursaba la diplomatura y es el que presento como trabajo final: el proyecto donde fui probando lo que aprendía en la cursada.',
+      d: [1110, -250, 1050, 656], m: [1590, 120, 1000], punto: [1200, 352], globo: 'leviatan', arriba: true, derecha: true },
+    { sec: 'De la mesa a la pantalla', titulo: 'Proyecto <em>Terra</em>', texto: 'Tocá el póster para ir al juego.',
+      d: [30, 330, 680, 425], m: [350, 560, 560], punto: [560, 660], arriba: true, derecha: true },
+    { sec: 'La línea', titulo: 'Nueve pasos, de marzo a <em>noviembre</em>', texto: 'Tocá un paso para leer esa parte de la bitácora.',
+      d: [600, 360, 1200, 750], m: [1200, 520, 1240], punto: [1790, 690], lista: true },
+    { sec: 'El mismo método en otra filosofía', titulo: '<em>Umbral</em>', texto: 'Tocá el póster para jugar a la última versión.',
+      d: [1700, 300, 680, 425], m: [2030, 540, 560], punto: [1830, 655], arriba: true },
+    { sec: 'Cómo se usó la IA', titulo: 'Con qué herramientas <em>trabajé</em>', texto: 'Tocá la laptop.',
+      d: [260, 700, 840, 525], m: [840, 960, 600], punto: [860, 1186], chico: true },
+    { sec: 'el video', titulo: 'Proyecto <em>Terra</em>', texto: 'Tocá el monitor para reproducir el video completo de Proyecto Terra.',
+      d: [1100, 620, 800, 500], m: [1480, 920, 620], punto: [1500, 1166], chico: true },
+    { sec: 'La bitácora', titulo: 'Lo que fui <em>anotando</em>', texto: 'Tocá el anotador para pasar de página.',
+      d: [1140, 1080, 620, 388], m: [1445, 1280, 480], punto: [1690, 1446] },
+    { sec: 'Contacto', titulo: '¿Querés <em>escribirme</em>?', texto: 'Tocá el celular para mandarme un correo si te interesan estos trabajos o querés armar algo juntos.',
+      d: [1560, 1060, 560, 350], m: [1775, 1260, 400], punto: [1770, 1406] },
+    { sec: 'Referencias', titulo: 'Las <em>fuentes</em>', texto: 'Costa, Ferrarelli, Angresano, Mónaco y Sganga, el informe CABA/ITBA y Gualeni. Tocá un libro.',
+      d: [1440, 700, 980, 612], m: [2060, 1000, 500], punto: [2060, 1166], arriba: true },
+    { sec: 'Lo que queda abierto', titulo: '¿Qué gesto frente a la pantalla queremos que aprendan lxs estudiantes en el <em>aula</em>?', texto: '',
+      d: [-50, 0, 2500, 1500], m: [1200, 760, 1500], punto: [1200, 1072], chico: true, menor: true, volver: true }
+  ];
+  var TOCAR = ['.lampara, .mate', '.pj', '.pj', '.pj', '.lamina', '.paso', '.lamina', '.laptop', '.toque-pantalla', '.anotador', '.celular', '.libro-btn', '.lampara, .mate'];
+  var vistas = {};
+  function brillar(n) {
+    if (vistas[n] || reducir || !TOCAR[n]) return; vistas[n] = true;
+    Array.prototype.forEach.call(mundo.querySelectorAll(TOCAR[n]), function (e) {
+      var b = e.getBoundingClientRect();
+      if (b.right < 0 || b.left > window.innerWidth || b.bottom < 0 || b.top > window.innerHeight) return;
+      var marco = /paso|libro-btn|toque-pantalla/.test(e.className);
+      e.classList.add(marco ? 'brilla-marco' : 'brilla');
+      setTimeout(function () { e.classList.remove('brilla', 'brilla-marco'); }, 2600);
+    });
+  }
+  var N = PARADAS.length;
+  var panel = document.getElementById('panel');
+  var cuenta = document.getElementById('cuenta');
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script src="lang.js"></script>
-<script src="walk.js"></script>
-<script src="../assets/site.js"></script>
-<script src="cutouts.js"></script>
+  function camara(p) {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (esCel()) { var s = vw / p.m[2]; return { s: s, wx: p.m[0], wy: p.m[1] }; }
+    var r = p.d, s2 = Math.min(vw / r[2], vh / r[3]);
+    return { s: s2, wx: r[0] + r[2] / 2, wy: r[1] + r[3] / 2 };
+  }
+  function suave(t) { return t * t * (3 - 2 * t); }
+  var actual = -1, escala = 1;
+  function pintar() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var p = Math.max(0, Math.min(N - 1, window.scrollY / vh));
+    var i = Math.floor(p), f = p - i;
+    if (reducir) { i = Math.round(p); f = 0; }
+    var j = Math.min(N - 1, i + 1);
+    var t = suave(Math.max(0, Math.min(1, (f - 0.3) / 0.7)));
+    var a = camara(PARADAS[i]), b = camara(PARADAS[j]);
+    var s = Math.exp(Math.log(a.s) + (Math.log(b.s) - Math.log(a.s)) * t); escala = s;
+    var wx = a.wx + (b.wx - a.wx) * t, wy = a.wy + (b.wy - a.wy) * t;
+    var ay = esCel() ? vh * 0.36 : vh / 2;
+    mundo.style.transform = 'translate(' + (vw / 2 - wx * s) + 'px,' + (ay - wy * s) + 'px) scale(' + s + ')';
+    var dx = wx - W / 2;
+    capas.pared.style.transform = 'translateX(' + (dx * 0.05) + 'px)';
+    capas.frente.style.transform = 'translateX(' + (-dx * 0.06) + 'px)';
+    var kk = Math.round(p);
+    if (kk !== actual) { actual = kk; cambiarParada(kk); }
+  }
+  function cambiarParada(n) {
+    var p = PARADAS[n];
+    panel.classList.remove('visible');
+    setTimeout(function () {
+      panel.classList.toggle('chico', !!p.chico); panel.classList.toggle('arriba', !!p.arriba); panel.classList.toggle('menor', !!p.menor); panel.classList.toggle('derecha', !!p.derecha); panel.classList.toggle('ancho', !!p.ancho);
+      panel.innerHTML = '<p class="hash">## ' + p.sec + '</p><h2>' + p.titulo + '</h2>' + (p.texto ? '<p>' + p.texto + '</p>' : '') +
+        (p.volver ? '<button type="button" class="volver">↑ volver al inicio</button>' : '') +
+        (p.lista && esCel() ? '<div class="chips">' + PASOS.map(function (x, i) { return '<button type="button" data-i="' + i + '">' + x.t + '</button>'; }).join('') + '</div>' : '');
+      panel.classList.add('visible');
+      if (p.globo === 'leviatan') abrirGlobo(lev.el);
+      setTimeout(function () { if (actual === n) brillar(n); }, 900);
+    }, reducir ? 0 : 160);
+    cuenta.textContent = (n + 1) + ' / ' + N;
+    punto.style.left = p.punto[0] + 'px'; punto.style.top = p.punto[1] + 'px';
+    document.body.dataset.parada = n;
+    if (T.colores) document.documentElement.style.setProperty('--escena', T.colores[n % T.colores.length]);
+    globo.hidden = true; panel.classList.remove('callado'); ficha.hidden = true; cerrarHoja(); cerrarCuadro();
+  }
+  window.addEventListener('scroll', pintar, { passive: true });
+  var reposo = 0, tAcomodo = null, acomodando = false;
+  window.addEventListener('scroll', function () {
+    if (andando || acomodando) return;
+    clearTimeout(tAcomodo);
+    tAcomodo = setTimeout(function () {
+      var vh = window.innerHeight, p = window.scrollY / vh;
+      var meta = p > reposo ? Math.ceil(p - 0.1) : Math.floor(p + 0.1);
+      meta = Math.max(0, Math.min(N - 1, meta)); reposo = meta;
+      if (Math.abs(meta * vh - window.scrollY) < 2) return;
+      acomodando = true;
+      window.scrollTo({ top: meta * vh, behavior: reducir ? 'auto' : 'smooth' });
+      setTimeout(function () { acomodando = false; }, 700);
+    }, 170);
+  }, { passive: true });
+  window.addEventListener('resize', pintar);
+  var alto = document.getElementById('alto');
+  for (var q = 0; q < N; q++) alto.appendChild(el('div', 'ancla'));
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest('.chips button'); if (b) abrirPaso(+b.dataset.i);
+    if (e.target.closest('.volver')) {
+      reposo = 0; acomodando = true; clearTimeout(tAcomodo);
+      if (reducir) { window.scrollTo(0, 0); acomodando = false; return; }
+      var y0 = window.scrollY, t0 = performance.now(), dur = 1800;
+      (function paso(ts) {
+        var u = Math.min(1, (ts - t0) / dur), e2 = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        window.scrollTo(0, y0 * (1 - e2));
+        if (u < 1) requestAnimationFrame(paso); else acomodando = false;
+      })(t0);
+    }
+  });
+
+  var mirar = document.getElementById('mirar'), andando = false, ult = 0;
+  function paso(ts) {
+    if (!andando) return;
+    var dt = ult ? ts - ult : 16; ult = ts;
+    window.scrollBy(0, window.innerHeight * dt / 5200);
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) parar();
+    else requestAnimationFrame(paso);
+  }
+  function parar() { andando = false; ult = 0; mirar.textContent = 'mirar ▸'; mirar.setAttribute('aria-pressed', 'false'); }
+  if (reducir) { mirar.hidden = true; }
+  mirar.addEventListener('click', function () {
+    if (andando) { parar(); return; }
+    andando = true; mirar.textContent = 'pausa ❚❚'; mirar.setAttribute('aria-pressed', 'true');
+    requestAnimationFrame(paso);
+  });
+  ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (andando && e.target !== mirar) parar(); }, { passive: true });
+  });
+
+  window.irA = function (n) { reposo = n; window.scrollTo(0, n * window.innerHeight); pintar(); };
+  window.maqueta = { cerrarTodo: function () { globo.hidden = true; panel.classList.remove('callado'); ficha.hidden = true; }, abrirPaso: abrirPaso, desplegarLaptop: desplegarLaptop, abrirFuente: abrirFuente, pasarPagina: function () { ano.click(); } };
+
+  document.getElementById('leer').innerHTML = PARADAS.map(function (p) {
+    return '<section><h2>' + p.sec + ': ' + p.titulo.replace(/<[^>]+>/g, '') + '</h2>' + (p.texto ? '<p>' + p.texto.replace(/<[^>]+>/g, '') + '</p>' : '') + '</section>';
+  }).join('') + '<section><h2>La línea</h2>' + PASOS.map(function (p) { return '<h3>' + p.t + '</h3><p>' + p.p.join(' ') + '</p>'; }).join('') + '</section>';
+
+  pintar();
+})();
+</script>
 </body>
 </html>
