@@ -1,120 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EHOBA walkthrough</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirigiendo a mecidesign.com</title>
+<link rel="canonical" href="https://mecidesign.com/ehoba-walkthrough/">
+<meta http-equiv="refresh" content="0; url=https://mecidesign.com/ehoba-walkthrough/">
+<script>
+  window.location.replace("https://mecidesign.com/ehoba-walkthrough/" + window.location.search + window.location.hash);
+</script>
 <style>
-  h1,h2,h3{font-family:"Newsreader",Georgia,serif}
-  :root{
-    --bg:#08111f;
-    --panel:#101827;
-    --panel-2:#151f33;
-    --ink:#f2f6ff;
-    --muted:#b0bdd0;
-    --line:#26364d;
-    --accent:#8fc7ff;
-    --ok:#8ee0b0;
-    --warn:#f6c66b;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg);color:var(--ink);
-    font-family:"Open Sans","Segoe UI",sans-serif;
-    min-height:100vh;padding:30px;
-  }
-  main{max-width:1120px;margin:0 auto}
-  h1{font-size:clamp(30px,5vw,56px);line-height:1.02;letter-spacing:-.035em;margin-bottom:14px}
-  .lead{max-width:800px;color:var(--muted);font-size:17px;line-height:1.6;margin-bottom:28px}
-  .notice{
-    border:1px solid var(--line);background:#0c1628;border-radius:4px;padding:14px 16px;
-    color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:18px;
-  }
-  .notice strong{color:var(--ok)}
-  .hero{
-    border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel);
-    margin-bottom:18px;
-  }
-  .hero img{display:block;width:100%;height:auto}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
-  .step{
-    border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:18px;
-    min-height:190px;
-  }
-  .num{
-    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:var(--panel-2);color:var(--accent);font-weight:800;margin-bottom:16px;
-    font-family:Consolas,"JetBrains Mono",monospace;
-  }
-  h2{font-size:22px;line-height:1.2;margin-bottom:10px}
-  p{color:var(--muted);font-size:15px;line-height:1.55}
-  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
-  figure{border:1px solid var(--line);background:var(--panel);border-radius:4px;overflow:hidden}
-  figure img{display:block;width:100%;height:auto}
-  figcaption{padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.4}
-  @media(max-width:920px){
-    body{padding:18px}
-    .steps,.gallery{grid-template-columns:1fr}
-  }
-
-  footer{max-width:900px;margin:34px auto 0;padding:16px 20px 30px;border-top:1px solid rgba(128,128,128,.3);font-size:12px;letter-spacing:.06em;opacity:.7}
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; background: #0d0d10; color: #f4f4f6; font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 24px; }
+  a.btn { display: inline-block; padding: 11px 20px; background: #8fc7ff; color: #0a0c10; font-weight: 700; text-decoration: none; border-radius: 8px; }
+  footer { margin-top: 24px; font-size: 13px; color: #9ea4b0; }
+  footer a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
-<main>
-  <h1>EHOBA walkthrough</h1>
-  <p class="lead">A scrubbed walkthrough of a desktop agent for the monthly hotel occupancy survey. It shows the flow from synthetic CSV review to processing, correction review, and generated outputs.</p>
-  <div class="notice"><strong>Privacy status:</strong> this page uses a sandbox with fictional hotel names, fictional 99-series identifiers, and no real survey values. The operational app and real government datasets are not deployed publicly.</div>
-
-  <div class="hero">
-    <img src="ehoba-walkthrough.gif" alt="Animated scrubbed EHOBA walkthrough showing synthetic input review, processing, corrections, and generated outputs">
-  </div>
-
-  <section class="steps" aria-label="Walkthrough steps">
-    <article class="step">
-      <div class="num">1</div>
-      <h2>Review input</h2>
-      <p>A synthetic LimeSurvey-shaped export is checked against a fictional establishment frame before processing.</p>
-    </article>
-    <article class="step">
-      <div class="num">2</div>
-      <h2>Run rules</h2>
-      <p>The processor applies fixed validation rules and writes a repeatable run record.</p>
-    </article>
-    <article class="step">
-      <div class="num">3</div>
-      <h2>Check C4</h2>
-      <p>Correction cases are displayed for review without exposing raw survey values.</p>
-    </article>
-    <article class="step">
-      <div class="num">4</div>
-      <h2>Write outputs</h2>
-      <p>The sandbox run creates PDFs, spreadsheets, text summaries, and history files.</p>
-    </article>
-  </section>
-
-  <section class="gallery" aria-label="Walkthrough frame gallery">
-    <figure>
-      <img src="01-input.png" alt="Synthetic EHOBA input review screen">
-      <figcaption>Input review with fictional hotel names and 99-series identifiers.</figcaption>
-    </figure>
-    <figure>
-      <img src="02-run.png" alt="Synthetic EHOBA processing run screen">
-      <figcaption>Processing run from the sandbox: 4 synthetic establishments processed, 2 C4.</figcaption>
-    </figure>
-    <figure>
-      <img src="03-corrections.png" alt="Synthetic EHOBA correction review screen">
-      <figcaption>Correction review shows rule categories, not raw government survey values.</figcaption>
-    </figure>
-    <figure>
-      <img src="04-output.png" alt="Synthetic EHOBA generated outputs screen">
-      <figcaption>Generated outputs are represented with fictional file names and identifiers only.</figcaption>
-    </figure>
-  </section>
-</main>
-<footer><a href="https://mecidan-design.github.io/" target="_blank" rel="noopener" style="color:inherit;pointer-events:auto">Created by Prof. Dan Mecikovsky</a></footer>
+  <p>Este sitio se mudó a <strong>mecidesign.com</strong>.</p>
+  <a class="btn" href="https://mecidesign.com/ehoba-walkthrough/">Ir ahora</a>
+  <footer><a href="https://mecidesign.com/" target="_blank" rel="noopener">Created by Prof. Dan Mecikovsky</a></footer>
 </body>
 </html>
