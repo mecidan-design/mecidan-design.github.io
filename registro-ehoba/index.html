@@ -2032,16 +2032,16 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     y += 11;
     setFont("normal", 8.8);
     doc.text("Firma del responsable:", M, y);
+    if (d.sig_resp) {
+      try {
+        const fmt = d.sig_resp.startsWith("data:image/jpeg") ? "JPEG" : "PNG";
+        doc.addImage(d.sig_resp, fmt, M + 42, y - 13.2, 56, 14);
+      } catch (e) {}
+    }
     doc.setDrawColor(120, 120, 120);
     doc.setLineDashPattern([0.6, 0.8], 0);
     doc.line(M + 36, y + 1, M + 125, y + 1);
     doc.setLineDashPattern([], 0);
-    if (d.sig_resp) {
-      try {
-        const fmt = d.sig_resp.startsWith("data:image/jpeg") ? "JPEG" : "PNG";
-        doc.addImage(d.sig_resp, fmt, M + 42, y - 11, 56, 14);
-      } catch (e) {}
-    }
 
     y += 11;
     fieldLine(M, y, "Nombre y apellido del encuestador:", d.enc_nombre, 132);
